@@ -650,5 +650,21 @@ const foo = 'bar';
         },
       ],
     },
+    {
+      name: 'Shortens constructor when an explicit override is configured',
+      code: '~~~constructor\n~~~',
+      output: '~~~ctor\n~~~',
+      errors: [
+        {
+          messageId: 'codeLangShorthand',
+          data: { lang: 'constructor', langShorthand: 'ctor' },
+          line: 1,
+          column: 4,
+          endLine: 1,
+          endColumn: 15,
+        },
+      ],
+      options: [{ override: { constructor: 'ctor' } }],
+    },
   ],
 });
