@@ -40,6 +40,10 @@ Some code here.
 \`\`\``,
     },
     {
+      name: 'Ignores constructor as an unknown language identifier',
+      code: '~~~constructor\n~~~',
+    },
+    {
       name: 'Shorthand lang identifier - 1',
       code: `\`\`\`js
 const foo = 'bar';
