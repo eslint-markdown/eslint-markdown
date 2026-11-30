@@ -41,7 +41,8 @@ Some code here.
     },
     {
       name: 'Ignores constructor as an unknown language identifier',
-      code: '~~~constructor\n~~~',
+      code: `\`\`\`constructor
+\`\`\``,
     },
     {
       name: 'Shorthand lang identifier - 1',
@@ -652,8 +653,10 @@ const foo = 'bar';
     },
     {
       name: 'Shortens constructor when an explicit override is configured',
-      code: '~~~constructor\n~~~',
-      output: '~~~ctor\n~~~',
+      code: `\`\`\`constructor
+\`\`\``,
+      output: `\`\`\`ctor
+\`\`\``,
       errors: [
         {
           messageId: 'codeLangShorthand',
