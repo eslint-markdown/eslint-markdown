@@ -205,7 +205,7 @@ export default {
         const langShorthand = mergedLangShorthandMap[normalizedLang];
 
         // If there is no shorthand for the lang, skip it.
-        if (langShorthand === undefined) {
+        if (typeof langShorthand !== 'string') {
           return;
         }
 
