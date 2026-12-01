@@ -7,7 +7,7 @@
 // Import
 // --------------------------------------------------------------------------------
 
-import { URL_RULE_DOCS } from '../core/constants.js';
+import { URL_RULE_DOCS, lineEndingRegex } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
@@ -33,7 +33,7 @@ type MessageIds = 'missing' | 'unexpected';
 // Helper
 // --------------------------------------------------------------------------------
 
-const NEWLINES = {
+const newlines = {
   CR: '\r',
   LF: '\n',
   CRLF: '\r\n',
@@ -89,39 +89,43 @@ export default {
 
     return {
       root() {
-        // Empty files do not need a final newline.
-        if (!text.length) return;
+        const textLength = text.length;
 
-        const finalNewlines = /[\r\n]+$/u.exec(text);
+        // Empty files do not need a final newline and always valid.
+        if (!textLength) return;
 
-        if (mode === 'always' && !finalNewlines) {
-          const loc = sourceCode.getLocFromIndex(text.length);
+        let newlineStartOffset = textLength;
 
+        while (lineEndingRegex.test(text.charAt(newlineStartOffset - 1))) {
+          newlineStartOffset--;
+        }
+
+        const hasFinalNewline = newlineStartOffset < textLength;
+
+        if (mode === 'always' && !hasFinalNewline) {
           context.report({
             loc: {
-              start: loc,
-              end: loc,
+              start: sourceCode.getLocFromIndex(textLength - 1),
+              end: sourceCode.getLocFromIndex(textLength),
             },
 
             messageId: 'missing',
 
             fix(fixer) {
-              return fixer.insertTextAfterRange([0, text.length], NEWLINES[newline]);
+              return fixer.insertTextAfterRange([0, textLength], newlines[newline]);
             },
           });
-        } else if (mode === 'never' && finalNewlines) {
-          const lastNewlineLength = text.endsWith('\r\n') ? 2 : 1;
-
+        } else if (mode === 'never' && hasFinalNewline) {
           context.report({
             loc: {
-              start: sourceCode.getLocFromIndex(text.length - lastNewlineLength),
-              end: sourceCode.getLocFromIndex(text.length),
+              start: sourceCode.getLocFromIndex(newlineStartOffset),
+              end: sourceCode.getLocFromIndex(textLength),
             },
 
             messageId: 'unexpected',
 
             fix(fixer) {
-              return fixer.removeRange([finalNewlines.index, text.length]);
+              return fixer.removeRange([newlineStartOffset, textLength]);
             },
           });
         }

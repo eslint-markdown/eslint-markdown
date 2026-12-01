@@ -88,7 +88,7 @@ For example, to insert CRLF when a final newline is missing:
 
 ## Fix
 
-In `'always'` mode, this rule appends the configured newline after the last character, preserving trailing spaces. In `'never'` mode, it removes all consecutive newlines at the end of the file in one fix, preserving other whitespace and earlier line endings.
+In `'always'` mode, this rule appends the configured newline after the last character, preserving trailing spaces. In `'never'` mode, the diagnostic spans all consecutive newlines at the end of the file. The fix removes those newlines in one edit, preserving other whitespace and earlier line endings.
 
 ## Prior Art
 

@@ -79,6 +79,11 @@ ruleTester('require-eol-last', rule, {
       options: ['never'],
     },
     {
+      name: 'A newline followed by one character is valid in never mode',
+      code: 'foo\nx',
+      options: ['never'],
+    },
+    {
       name: 'Internal CRLFs are valid in never mode',
       code: 'foo\r\nbar',
       options: ['never'],
@@ -129,7 +134,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 1,
-          column: 5,
+          column: 4,
           endLine: 1,
           endColumn: 5,
         },
@@ -143,7 +148,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 2,
-          column: 4,
+          column: 3,
           endLine: 2,
           endColumn: 4,
         },
@@ -157,7 +162,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 1,
-          column: 4,
+          column: 3,
           endLine: 1,
           endColumn: 4,
         },
@@ -172,7 +177,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 1,
-          column: 5,
+          column: 4,
           endLine: 1,
           endColumn: 5,
         },
@@ -187,7 +192,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 1,
-          column: 5,
+          column: 4,
           endLine: 1,
           endColumn: 5,
         },
@@ -202,7 +207,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 2,
-          column: 4,
+          column: 3,
           endLine: 2,
           endColumn: 4,
         },
@@ -217,7 +222,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 2,
-          column: 4,
+          column: 3,
           endLine: 2,
           endColumn: 4,
         },
@@ -232,7 +237,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 2,
-          column: 4,
+          column: 3,
           endLine: 2,
           endColumn: 4,
         },
@@ -247,7 +252,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 2,
-          column: 4,
+          column: 3,
           endLine: 2,
           endColumn: 4,
         },
@@ -284,15 +289,15 @@ ruleTester('require-eol-last', rule, {
       ],
     },
     {
-      name: 'Multiple final CRLFs are removed together and the last is reported',
+      name: 'The diagnostic spans all final CRLFs and the fix removes them together',
       code: 'Text\r\n\r\n',
       output: 'Text',
       options: ['never'],
       errors: [
         {
           messageId: 'unexpected',
-          line: 2,
-          column: 1,
+          line: 1,
+          column: 5,
           endLine: 3,
           endColumn: 1,
         },
@@ -329,15 +334,15 @@ ruleTester('require-eol-last', rule, {
       ],
     },
     {
-      name: 'Multiple final LFs are removed together and the last is reported',
+      name: 'The diagnostic spans all final LFs and the fix removes them together',
       code: 'Text\n\n',
       output: 'Text',
       options: ['never'],
       errors: [
         {
           messageId: 'unexpected',
-          line: 2,
-          column: 1,
+          line: 1,
+          column: 5,
           endLine: 3,
           endColumn: 1,
         },
@@ -366,8 +371,8 @@ ruleTester('require-eol-last', rule, {
       errors: [
         {
           messageId: 'unexpected',
-          line: 2,
-          column: 1,
+          line: 1,
+          column: 5,
           endLine: 3,
           endColumn: 1,
         },
@@ -381,8 +386,8 @@ ruleTester('require-eol-last', rule, {
       errors: [
         {
           messageId: 'unexpected',
-          line: 3,
-          column: 1,
+          line: 1,
+          column: 5,
           endLine: 4,
           endColumn: 1,
         },
@@ -396,7 +401,7 @@ ruleTester('require-eol-last', rule, {
       errors: [
         {
           messageId: 'unexpected',
-          line: 3,
+          line: 1,
           column: 1,
           endLine: 4,
           endColumn: 1,
@@ -426,7 +431,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 1,
-          column: 6,
+          column: 5,
           endLine: 1,
           endColumn: 6,
         },
@@ -440,7 +445,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 1,
-          column: 6,
+          column: 5,
           endLine: 1,
           endColumn: 6,
         },
@@ -454,7 +459,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 3,
-          column: 4,
+          column: 3,
           endLine: 3,
           endColumn: 4,
         },
@@ -469,7 +474,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 3,
-          column: 4,
+          column: 3,
           endLine: 3,
           endColumn: 4,
         },
@@ -483,7 +488,7 @@ ruleTester('require-eol-last', rule, {
         {
           messageId: 'missing',
           line: 1,
-          column: 5,
+          column: 4,
           endLine: 1,
           endColumn: 5,
         },
