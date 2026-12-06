@@ -16,7 +16,6 @@ import consistentHeadingStyle from './consistent-heading-style.js';
 import consistentInlineCodeStyle from './consistent-inline-code-style.js';
 import consistentOrderedListStyle from './consistent-ordered-list-style.js';
 import consistentStrongStyle from './consistent-strong-style.js';
-import consistentTableStyle from './consistent-table-style.js';
 import consistentThematicBreakStyle from './consistent-thematic-break-style.js';
 import consistentUnorderedListStyle from './consistent-unordered-list-style.js';
 import noConsecutiveBlankLine from './no-consecutive-blank-line.js';
@@ -34,6 +33,7 @@ import noShellDollar from './no-shell-dollar.js';
 import noTab from './no-tab.js';
 import noTrailingHeadingPunctuation from './no-trailing-heading-punctuation.js';
 import noUrlTrailingSlash from './no-url-trailing-slash.js';
+import requireBlankLineAround from './require-blank-line-around.js';
 import requireCapitalization from './require-capitalization.js';
 import requireEolLast from './require-eol-last.js';
 import requireHeadingId from './require-heading-id.js';
@@ -52,7 +52,6 @@ export default {
   'consistent-inline-code-style': consistentInlineCodeStyle,
   'consistent-ordered-list-style': consistentOrderedListStyle,
   'consistent-strong-style': consistentStrongStyle,
-  'consistent-table-style': consistentTableStyle,
   'consistent-thematic-break-style': consistentThematicBreakStyle,
   'consistent-unordered-list-style': consistentUnorderedListStyle,
   'no-consecutive-blank-line': noConsecutiveBlankLine,
@@ -70,6 +69,7 @@ export default {
   'no-tab': noTab,
   'no-trailing-heading-punctuation': noTrailingHeadingPunctuation,
   'no-url-trailing-slash': noUrlTrailingSlash,
+  'require-blank-line-around': requireBlankLineAround,
   'require-capitalization': requireCapitalization,
   'require-eol-last': requireEolLast,
   'require-heading-id': requireHeadingId,

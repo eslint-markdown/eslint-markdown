@@ -1,5 +1,5 @@
 /**
- * @fileoverview Test for `consistent-table-style.ts`.
+ * @fileoverview Test for `require-blank-line-around.ts`.
  * @author 이규환(lee-kyu-hwan)
  */
 
@@ -8,13 +8,13 @@
 // --------------------------------------------------------------------------------
 
 import ruleTester from '../tests/rule-tester.js';
-import rule from './consistent-table-style.js';
+import rule from './require-blank-line-around.js';
 
 // --------------------------------------------------------------------------------
 // Test
 // --------------------------------------------------------------------------------
 
-ruleTester('consistent-table-style', rule, {
+ruleTester('require-blank-line-around', rule, {
   valid: [
     {
       name: 'Empty',

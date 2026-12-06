@@ -3,9 +3,7 @@
 
 ## Rule Details
 
-This rule enforces a consistent style for tables in Markdown files. Consistent formatting makes it easier to see where a table begins and ends, and some Markdown parsers fail to parse tables that are not surrounded by blank lines.
-
-Currently, this rule can require a specific number of blank lines above and below each table. A table at the very beginning of a document does not need a blank line above it, and a table at the very end does not need one below it.
+This rule requires a configurable minimum number of blank lines above and below GFM tables. You can configure each side independently. A table at the beginning of a document does not need a blank line above it, and a table at the end does not need one below it.
 
 Text directly below the table rows is parsed as part of the table, so the blank line check starts after it.
 
@@ -20,7 +18,7 @@ This rule only applies to [GFM tables](https://github.github.com/gfm/#tables-ext
 For checks similar to [`MD058` - Tables should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md058.md#md058---tables-should-be-surrounded-by-blank-lines), set both `blankLineAbove` and `blankLineBelow` to `1`:
 
 ```js
-'md/consistent-table-style': ['error', {
+'md/require-blank-line-around': ['error', {
   blankLineAbove: 1,
   blankLineBelow: 1,
 }]
@@ -43,7 +41,7 @@ Examples of **incorrect** code for this rule:
 #### With `{ blankLineAbove: 1 }` Option
 
 ```md eslint-check
-<!-- eslint md/consistent-table-style: ['error', { blankLineAbove: 1 }] -->
+<!-- eslint md/require-blank-line-around: ['error', { blankLineAbove: 1 }] -->
 
 Paragraph
 | Header | Header |
@@ -54,7 +52,7 @@ Paragraph
 #### With `{ blankLineBelow: 1 }` Option
 
 ```md eslint-check
-<!-- eslint md/consistent-table-style: ['error', { blankLineBelow: 1 }] -->
+<!-- eslint md/require-blank-line-around: ['error', { blankLineBelow: 1 }] -->
 
 | Header | Header |
 | ------ | ------ |
@@ -75,7 +73,7 @@ By default, this rule reports nothing. To use this rule, please configure the [`
 :::
 
 ```md eslint-check
-<!-- eslint md/consistent-table-style: 'error' -->
+<!-- eslint md/require-blank-line-around: 'error' -->
 
 Paragraph
 | Header | Header |
@@ -87,7 +85,7 @@ Paragraph
 #### With `{ blankLineAbove: 1 }` Option
 
 ```md eslint-check
-<!-- eslint md/consistent-table-style: ['error', { blankLineAbove: 1 }] -->
+<!-- eslint md/require-blank-line-around: ['error', { blankLineAbove: 1 }] -->
 
 Paragraph
 
@@ -99,7 +97,7 @@ Paragraph
 #### With `{ blankLineBelow: 1 }` Option
 
 ```md eslint-check
-<!-- eslint md/consistent-table-style: ['error', { blankLineBelow: 1 }] -->
+<!-- eslint md/require-blank-line-around: ['error', { blankLineBelow: 1 }] -->
 
 | Header | Header |
 | ------ | ------ |
@@ -111,7 +109,7 @@ Paragraph
 #### With `{ blankLineAbove: 1, blankLineBelow: 1 }` Options
 
 ```md eslint-check
-<!-- eslint md/consistent-table-style: ['error', { blankLineAbove: 1, blankLineBelow: 1 }] -->
+<!-- eslint md/require-blank-line-around: ['error', { blankLineAbove: 1, blankLineBelow: 1 }] -->
 
 Paragraph
 
@@ -125,7 +123,7 @@ Paragraph
 Text directly below the table rows is parsed as a table row, so it is not regarded as content following the table:
 
 ```md eslint-check
-<!-- eslint md/consistent-table-style: ['error', { blankLineBelow: 1 }] -->
+<!-- eslint md/require-blank-line-around: ['error', { blankLineBelow: 1 }] -->
 
 | Header | Header |
 | ------ | ------ |
@@ -136,7 +134,7 @@ Text parsed as a table row
 ## Options
 
 ```js
-'md/consistent-table-style': ['error', {
+'md/require-blank-line-around': ['error', {
   blankLineAbove: false,
   blankLineBelow: false,
 }]

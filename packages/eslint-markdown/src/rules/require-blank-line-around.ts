@@ -1,5 +1,5 @@
 /**
- * @fileoverview Rule to enforce consistent table style.
+ * @fileoverview Rule to require blank lines around tables.
  * @author 이규환(lee-kyu-hwan)
  */
 
@@ -16,7 +16,7 @@ import type { RuleModule } from '../core/types.js';
 // --------------------------------------------------------------------------------
 
 /**
- * Options for the `consistent-table-style` rule.
+ * Options for the `require-blank-line-around` rule.
  */
 type RuleOptions = [
   {
@@ -52,9 +52,9 @@ export default {
     languages: ['markdown/gfm'],
 
     docs: {
-      description: 'Enforce consistent table style',
+      description: 'Require blank lines around tables',
       dialects: ['GFM'],
-      url: URL_RULE_DOCS('consistent-table-style'),
+      url: URL_RULE_DOCS('require-blank-line-around'),
       recommended: false,
       stylistic: true,
     },

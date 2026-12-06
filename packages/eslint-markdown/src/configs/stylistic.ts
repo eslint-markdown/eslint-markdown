@@ -36,7 +36,6 @@ export default function stylistic(plugin: ESLint.Plugin) {
       'md/consistent-inline-code-style': 'error',
       'md/consistent-ordered-list-style': 'error',
       'md/consistent-strong-style': 'error',
-      'md/consistent-table-style': 'error',
       'md/consistent-thematic-break-style': 'error',
       'md/consistent-unordered-list-style': 'error',
       'md/no-consecutive-blank-line': 'error',
@@ -44,6 +43,7 @@ export default function stylistic(plugin: ESLint.Plugin) {
       'md/no-multiple-link-space': 'error',
       'md/no-tab': 'error',
       'md/no-trailing-heading-punctuation': 'error',
+      'md/require-blank-line-around': 'error',
       'md/require-eol-last': 'error',
     },
   } as const satisfies Linter.Config;
