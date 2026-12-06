@@ -1,12 +1,15 @@
 /**
- * @fileoverview Rule to require blank lines around tables.
+ * @fileoverview Rule to require blank lines around selected elements.
  * @author 이규환(lee-kyu-hwan)
+ * @author lumir(lumirlumir)
  */
 
 // --------------------------------------------------------------------------------
 // Import
 // --------------------------------------------------------------------------------
 
+import type { MarkdownRuleVisitor } from '@eslint/markdown';
+import type { Table } from 'mdast';
 import { isBlankLine } from '../core/utils/index.js';
 import { URL_RULE_DOCS } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
@@ -18,28 +21,35 @@ import type { RuleModule } from '../core/types.js';
 /**
  * Options for the `require-blank-line-around` rule.
  */
-type RuleOptions = [
-  {
-    /**
-     * Require a specific number of blank lines above each table.
-     * @default false
-     */
-    blankLineAbove: number | false;
-    /**
-     * Require a specific number of blank lines below each table.
-     * @default false
-     */
-    blankLineBelow: number | false;
-  },
-];
-type MessageIds = 'blankLineAbove' | 'blankLineBelow';
+type RuleOptions = (
+  | string
+  | {
+      /**
+       * An AST selector matching the Markdown nodes to check.
+       */
+      selector: string;
+      /**
+       * Require a specific number of blank lines above each selected element.
+       * @default 1
+       */
+      above?: number | false;
+      /**
+       * Require a specific number of blank lines below each selected element.
+       * @default 1
+       */
+      below?: number | false;
+    }
+)[];
+type MessageIds = 'above' | 'below';
 
 // --------------------------------------------------------------------------------
 // Helper
 // --------------------------------------------------------------------------------
 
-// Matches the first character that is neither whitespace nor a blockquote marker.
-const containerPrefixEndRegex = /[^ \t>]/u;
+const SELECTOR_SCHEMA = { enum: ['table'] };
+const BLANK_LINE_COUNT_SCHEMA = {
+  oneOf: [{ enum: [false] }, { type: 'integer' as const, minimum: 1 }],
+};
 
 // --------------------------------------------------------------------------------
 // Rule Definition
@@ -52,85 +62,80 @@ export default {
     languages: ['markdown/gfm'],
 
     docs: {
-      description: 'Require blank lines around tables',
+      description: 'Require blank lines around selected elements',
       dialects: ['GFM'],
       url: URL_RULE_DOCS('require-blank-line-around'),
       recommended: false,
       stylistic: true,
     },
 
-    schema: [
-      {
-        type: 'object',
-        properties: {
-          blankLineAbove: {
-            oneOf: [
-              {
-                enum: [false],
-              },
-              {
-                type: 'integer',
-                minimum: 1,
-              },
-            ],
+    schema: {
+      type: 'array',
+      items: {
+        oneOf: [
+          SELECTOR_SCHEMA,
+          {
+            type: 'object',
+            properties: {
+              selector: SELECTOR_SCHEMA,
+              above: BLANK_LINE_COUNT_SCHEMA,
+              below: BLANK_LINE_COUNT_SCHEMA,
+            },
+            required: ['selector'],
+            additionalProperties: false,
           },
-          blankLineBelow: {
-            oneOf: [
-              {
-                enum: [false],
-              },
-              {
-                type: 'integer',
-                minimum: 1,
-              },
-            ],
-          },
-        },
-        additionalProperties: false,
+        ],
       },
-    ],
+      minItems: 1,
+      uniqueItems: true,
+    },
 
-    defaultOptions: [
-      {
-        blankLineAbove: false,
-        blankLineBelow: false,
-      },
-    ],
+    defaultOptions: ['table'],
 
     messages: {
-      blankLineAbove:
-        'Table should be surrounded by {{ blankLineAbove }} blank line(s) above.',
-      blankLineBelow:
-        'Table should be surrounded by {{ blankLineBelow }} blank line(s) below.',
+      above: '`{{ selector }}` should be surrounded by {{ above }} blank line(s) above.',
+      below: '`{{ selector }}` should be surrounded by {{ below }} blank line(s) below.',
     },
   },
 
   create(context) {
-    const { sourceCode } = context;
+    const { options, sourceCode } = context;
     const { lines } = sourceCode;
-    const [{ blankLineAbove, blankLineBelow }] = context.options;
 
     let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
 
-    return {
+    const blockquoteListeners: MarkdownRuleVisitor = {
       blockquote() {
         // When entering a `blockquote` node, increase the depth.
         blockquoteDepth++;
       },
 
-      table(node) {
+      'blockquote:exit'() {
+        // When exiting a `blockquote` node, decrease the depth.
+        blockquoteDepth--;
+      },
+    };
+
+    return options.reduce((listeners, option) => {
+      const {
+        selector,
+        above = 1,
+        below = 1,
+      } = typeof option === 'string' ? { selector: option } : option;
+
+      listeners[selector] = (node: Table) => {
         const { start, end } = sourceCode.getLoc(node);
         const nodeStartLineIndex = start.line - 1;
         const nodeEndLineIndex = end.line - 1;
 
         // ------------------------------------------------------------------------
-        // 1. Check blank lines above the table.
+        // 1. Check blank lines above the selected element.
         // ------------------------------------------------------------------------
 
-        if (blankLineAbove !== false) {
+        if (above !== false) {
           for (
-            let i = nodeStartLineIndex - 1; // Start checking from the line above the table.
-            i >= nodeStartLineIndex - blankLineAbove; // Check up to the specified number of blank lines.
+            let i = nodeStartLineIndex - 1; // Start checking from the line above the selected element.
+            i >= nodeStartLineIndex - above; // Check up to the specified number of blank lines.
             i-- // Move upwards through the lines.
           ) {
             const line = lines[i];
@@ -145,7 +150,7 @@ export default {
               continue;
             }
 
-            // Only the first line of the table is reported.
+            // Only the first line of the selected element is reported.
             context.report({
               loc: {
                 start,
@@ -155,10 +160,11 @@ export default {
                 },
               },
 
-              messageId: 'blankLineAbove',
+              messageId: 'above',
 
               data: {
-                blankLineAbove,
+                selector,
+                above,
               },
             });
 
@@ -168,14 +174,13 @@ export default {
         }
 
         // ------------------------------------------------------------------------
-        // 2. Check blank lines below the table.
+        // 2. Check blank lines below the selected element.
         // ------------------------------------------------------------------------
 
-        // NOTE: Lines directly below the table rows are parsed as part of the table, so `end` already covers them.
-        if (blankLineBelow !== false) {
+        if (below !== false) {
           for (
             let i = nodeEndLineIndex + 1; // Start checking from the line below the table.
-            i <= nodeEndLineIndex + blankLineBelow; // Check up to the specified number of blank lines.
+            i <= nodeEndLineIndex + below; // Check up to the specified number of blank lines.
             i++ // Move downwards through the lines.
           ) {
             const line = lines[i];
@@ -190,20 +195,21 @@ export default {
               continue;
             }
 
-            // Only the last line of the table is reported, excluding its container prefix, such as blockquote markers.
             context.report({
+              // Report the last line of the selected element.
               loc: {
                 start: {
                   line: end.line,
-                  column: lines[nodeEndLineIndex].search(containerPrefixEndRegex) + 1,
+                  column: 1,
                 },
                 end,
               },
 
-              messageId: 'blankLineBelow',
+              messageId: 'below',
 
               data: {
-                blankLineBelow,
+                selector,
+                below,
               },
             });
 
@@ -211,12 +217,9 @@ export default {
             break;
           }
         }
-      },
+      };
 
-      'blockquote:exit'() {
-        // When exiting a `blockquote` node, decrease the depth.
-        blockquoteDepth--;
-      },
-    };
+      return listeners;
+    }, blockquoteListeners);
   },
 } as const satisfies RuleModule<RuleOptions, MessageIds>;
