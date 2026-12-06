@@ -212,10 +212,10 @@ export const mdRules = {
   'md/no-url-trailing-slash': 'off',
 
   /**
-   * Require blank lines around tables.
+   * Require blank lines around selected elements.
    * @see https://eslint-markdown.lumir.page/docs/rules/require-blank-line-around
    */
-  'md/require-blank-line-around': ['error', { blankLineAbove: 1, blankLineBelow: 1 }],
+  'md/require-blank-line-around': 'error',
 
   /**
    * Enforce the use of capital letters at the beginning of sentences.
