@@ -18,16 +18,17 @@ import type { RuleModule } from '../core/types.js';
 // Typedef
 // --------------------------------------------------------------------------------
 
+type Selector = (typeof SELECTORS)[number];
 /**
  * Options for the `require-blank-line-around` rule.
  */
 type RuleOptions = (
-  | string
+  | Selector
   | {
       /**
        * An AST selector matching the Markdown nodes to check.
        */
-      selector: string;
+      selector: Selector;
       /**
        * Require a specific number of blank lines above each selected element.
        * @default 1
@@ -46,7 +47,8 @@ type MessageIds = 'above' | 'below';
 // Helper
 // --------------------------------------------------------------------------------
 
-const SELECTOR_SCHEMA = { enum: ['table'] };
+const SELECTORS = ['table'] as const;
+const SELECTOR_SCHEMA = { enum: [...SELECTORS] };
 const BLANK_LINE_COUNT_SCHEMA = {
   oneOf: [{ enum: [false] }, { type: 'integer' as const, minimum: 1 }],
 };
@@ -90,7 +92,7 @@ export default {
       uniqueItems: true,
     },
 
-    defaultOptions: ['table'],
+    defaultOptions: [...SELECTORS],
 
     messages: {
       above: '`{{ selector }}` should be surrounded by {{ above }} blank line(s) above.',
