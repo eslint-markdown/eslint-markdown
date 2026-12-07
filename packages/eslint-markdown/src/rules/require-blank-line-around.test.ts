@@ -541,7 +541,45 @@ Paragraph`,
   ],
 
   invalid: [
-    // `table` - option: `above`
+    // `table`
+    {
+      name: 'Table: paragraph directly above a table in the same nested blockquote',
+      code: `> > Paragraph
+> > | a | b |
+> > | - | - |`,
+      language: 'markdown/gfm',
+      options: ['table'],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 5,
+          endLine: 2,
+          endColumn: 14,
+          data: { selector: 'table', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: paragraph in the outer blockquote directly below a table in a nested blockquote',
+      code: `> > | a | b |
+> > | - | - |
+> Paragraph`,
+      language: 'markdown/gfm',
+      options: ['table'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 14,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+
+    // `table` - `above` option
     {
       name: 'Table: 1 blank line above when 2 are required',
       code: `Paragraph
@@ -562,26 +600,26 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: reports a table only once even if multiple lines above are not blank',
+      name: 'Table: `below: false` only reports the missing blank line above',
       code: `Paragraph
-Paragraph
 | a | b |
-| - | - |`,
+| - | - |
+# Heading`,
       language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 2 }],
+      options: [{ selector: 'table', below: false }],
       errors: [
         {
           messageId: 'above',
-          line: 3,
+          line: 2,
           column: 1,
-          endLine: 3,
+          endLine: 2,
           endColumn: 10,
-          data: { selector: 'table', above: 2 },
+          data: { selector: 'table', above: 1 },
         },
       ],
     },
     {
-      name: 'Table: indented table',
+      name: 'Table: missing blank line above an indented table',
       code: `Paragraph
   | a | b |
   | - | - |`,
@@ -619,63 +657,7 @@ Paragraph
       ],
     },
     {
-      name: 'Table: paragraph directly above a table followed by text parsed as a table row',
-      code: `Paragraph
-| a | b |
-| - | - |
-Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1 }],
-      errors: [
-        {
-          messageId: 'above',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 10,
-          data: { selector: 'table', above: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: `below: false` only reports the missing blank line above',
-      code: `Paragraph
-| a | b |
-| - | - |
-# Heading`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: false }],
-      errors: [
-        {
-          messageId: 'above',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 10,
-          data: { selector: 'table', above: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: with blockquote',
-      code: `> Paragraph
-> | a | b |
-> | - | - |`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1 }],
-      errors: [
-        {
-          messageId: 'above',
-          line: 2,
-          column: 3,
-          endLine: 2,
-          endColumn: 12,
-          data: { selector: 'table', above: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: with blockquote and paragraph outside the blockquote',
+      name: 'Table: paragraph outside the blockquote directly above the table',
       code: `Paragraph
 > | a | b |
 > | - | - |`,
@@ -693,25 +675,7 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: with nested blockquote',
-      code: `> > Paragraph
-> > | a | b |
-> > | - | - |`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1 }],
-      errors: [
-        {
-          messageId: 'above',
-          line: 2,
-          column: 5,
-          endLine: 2,
-          endColumn: 14,
-          data: { selector: 'table', above: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: missing blank line after a paragraph with adjacent blockquote markers',
+      name: 'Table: paragraph directly above a table with adjacent blockquote markers',
       code: `>> Paragraph
 >> | a | b |
 >> | - | - |`,
@@ -729,7 +693,7 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: with list',
+      name: 'Table: paragraph directly above a table in the same list item',
       code: `- Paragraph
   | a | b |
   | - | - |`,
@@ -747,7 +711,7 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: with list item directly above a table in another list item',
+      name: 'Table: list item directly above a table in another list item',
       code: `- Paragraph
 - | a | b |
   | - | - |`,
@@ -765,9 +729,9 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: with list in blockquote',
+      name: 'Table: missing blank line above a table in a list inside a blockquote',
       code: `> - Paragraph
->   | a | b |
+> - | a | b |
 >   | - | - |`,
       language: 'markdown/gfm',
       options: [{ selector: 'table', above: 1 }],
@@ -783,7 +747,7 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: with multiple tables',
+      name: 'Table: missing blank lines above multiple tables',
       code: `Paragraph
 | a |
 | - |
@@ -812,38 +776,82 @@ Paragraph
         },
       ],
     },
-
-    // NOTE: Unlike `markdownlint`, this rule doesn't skip front matter, which matches `consistent-code-style`.
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/lib/markdownlint.mjs#L123-L140
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/lib/markdownlint.mjs#L446-L448
     {
-      name: 'Table: with front matter directly above a table',
-      code: `---
-title: foo
----
+      name: 'Table: heading directly above a table',
+      code: `# Heading
 | a | b |
 | - | - |`,
       language: 'markdown/gfm',
-      languageOptions: {
-        frontmatter: 'yaml',
-      },
       options: [{ selector: 'table', above: 1 }],
       errors: [
         {
           messageId: 'above',
-          line: 4,
+          line: 2,
           column: 1,
-          endLine: 4,
+          endLine: 2,
           endColumn: 10,
           data: { selector: 'table', above: 1 },
         },
       ],
     },
-
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/doc/md058.md
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/test/blanks-around-tables.md
     {
-      name: 'Table: `markdownlint` example',
+      name: 'Table: reports a table only once even if multiple lines above are not blank',
+      code: `Paragraph
+Paragraph
+| a | b |
+| - | - |`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', above: 2 }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 10,
+          data: { selector: 'table', above: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Table: paragraph directly above a table followed by text parsed as a table row',
+      code: `Paragraph
+| a | b |
+| - | - |
+Paragraph`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', above: 1 }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 10,
+          data: { selector: 'table', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: paragraph directly above a table in the same blockquote',
+      code: `> Paragraph
+> | a | b |
+> | - | - |`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', above: 1 }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 3,
+          endLine: 2,
+          endColumn: 12,
+          data: { selector: 'table', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: `markdownlint` example with text directly above a table',
       code: `Text
 | Header | Header |
 | ------ | ------ |
@@ -861,11 +869,10 @@ title: foo
         },
       ],
     },
-
-    // NOTE: Unlike `markdownlint`, this rule doesn't treat HTML comment lines as blank, which matches `consistent-code-style`.
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/lib/md058.mjs#L25
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/helpers/helpers.cjs#L142-L169
     {
+      // NOTE: Unlike `markdownlint`, this rule doesn't treat HTML comment lines as blank, which matches `consistent-code-style`.
+      // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/lib/md058.mjs#L25
+      // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/helpers/helpers.cjs#L142-L169
       name: 'Table: HTML comment directly above a table is not a blank line',
       code: `Text
 <!-- prettier-ignore -->
@@ -887,6 +894,204 @@ title: foo
     },
 
     // `table` - `below` option
+    {
+      name: 'Table: 1 blank line below when 2 are required',
+      code: `| a | b |
+| - | - |
+
+Paragraph`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 2 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 10,
+          data: { selector: 'table', below: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Table: `above: false` only reports the missing blank line below',
+      code: `Paragraph
+| a | b |
+| - | - |
+# Heading`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', above: false }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 10,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: missing blank line below an indented table',
+      code: `  | a | b |
+  | - | - |
+# Heading`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 12,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: reports only the last line of a table with multiple rows',
+      code: `| a | b |
+| - | - |
+| c | d |
+| e | f |
+# Heading`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: paragraph outside the blockquote directly below the table',
+      code: `> | a | b |
+> | - | - |
+Paragraph`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 12,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: heading directly below a table with adjacent blockquote markers',
+      code: `>> | a | b |
+>> | - | - |
+>> # Heading`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 13,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: heading directly below a table in the same list item',
+      code: `- Paragraph
+
+  | a | b |
+  | - | - |
+  # Heading`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 12,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: list item directly below a table in another list item',
+      code: `- | a | b |
+  | - | - |
+- Paragraph`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 12,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: missing blank line below a table in a list inside a blockquote',
+      code: `> - | a | b |
+>   | - | - |
+> - Paragraph`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 14,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: missing blank lines below multiple tables',
+      code: `| a |
+| - |
+# Heading
+
+| b |
+| - |
+# Heading`,
+      language: 'markdown/gfm',
+      options: [{ selector: 'table', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 6,
+          data: { selector: 'table', below: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 6,
+          column: 1,
+          endLine: 6,
+          endColumn: 6,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
     {
       name: 'Table: heading directly below a table',
       code: `| a | b |
@@ -980,136 +1185,7 @@ code
       ],
     },
     {
-      name: 'Table: 1 blank line below when 2 are required',
-      code: `| a | b |
-| - | - |
-
-Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 2 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 10,
-          data: { selector: 'table', below: 2 },
-        },
-      ],
-    },
-    {
-      name: 'Table: indented table',
-      code: `  | a | b |
-  | - | - |
-# Heading`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 12,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: reports only the last line of a table with multiple rows',
-      code: `| a | b |
-| - | - |
-| c | d |
-| e | f |
-# Heading`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 4,
-          column: 1,
-          endLine: 4,
-          endColumn: 10,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: only reports the missing blank line below',
-      code: `Paragraph
-| a | b |
-| - | - |
-# Heading`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: false }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 3,
-          column: 1,
-          endLine: 3,
-          endColumn: 10,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: with blockquote and paragraph outside the blockquote',
-      code: `> | a | b |
-> | - | - |
-Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 12,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: with nested blockquote and paragraph in the outer blockquote',
-      code: `> > | a | b |
-> > | - | - |
-> Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 14,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: missing blank line before a heading with adjacent blockquote markers',
-      code: `>> | a | b |
->> | - | - |
->> # Heading`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 13,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
+      // This differs from `markdownlint`, but I think this behavior is more correct.
       name: 'Table: table after a blockquote is checked at the top level',
       code: `> quote
 
@@ -1130,94 +1206,7 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: with list',
-      code: `- Paragraph
-
-  | a | b |
-  | - | - |
-  # Heading`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 4,
-          column: 1,
-          endLine: 4,
-          endColumn: 12,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: with list item directly below a table in another list item',
-      code: `- | a | b |
-  | - | - |
-- Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 12,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: with list in blockquote',
-      code: `> - | a | b |
->   | - | - |
-> - Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 14,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-    {
-      name: 'Table: with multiple tables',
-      code: `| a |
-| - |
-# Heading
-
-| b |
-| - |
-# Heading`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-      errors: [
-        {
-          messageId: 'below',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 6,
-          data: { selector: 'table', below: 1 },
-        },
-        {
-          messageId: 'below',
-          line: 6,
-          column: 1,
-          endLine: 6,
-          endColumn: 6,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-
-    {
-      name: 'Table: `markdownlint` example',
+      name: 'Table: `markdownlint` example with a blockquote directly below a table',
       code: `| Header | Header |
 | ------ | ------ |
 | Cell   | Cell   |
@@ -1236,7 +1225,7 @@ Paragraph`,
       ],
     },
     {
-      name: 'Table: `markdownlint` example',
+      name: 'Table: `markdownlint` example with a nested blockquote directly below a quoted table',
       code: `> | Header | Header |
 > | ------ | ------ |
 > | Cell   | Cell   |
@@ -1254,11 +1243,10 @@ Paragraph`,
         },
       ],
     },
-
-    // NOTE: Unlike `markdownlint`, this rule doesn't treat HTML comment lines as blank, which matches `consistent-code-style`.
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/lib/md058.mjs#L41
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/helpers/helpers.cjs#L142-L169
     {
+      // NOTE: Unlike `markdownlint`, this rule doesn't treat HTML comment lines as blank, which matches `consistent-code-style`.
+      // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/lib/md058.mjs#L41
+      // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/helpers/helpers.cjs#L142-L169
       name: 'Table: HTML comment directly below a table is not a blank line',
       code: `| Header | Header |
 | ------ | ------ |
@@ -1280,6 +1268,33 @@ Text`,
     },
 
     // `table` - `above` and `below` options (mixed)
+    {
+      name: 'Table: Default options report both missing blank lines around a table',
+      code: `Some text
+| Header | Header |
+| ------ | ------ |
+| Cell   | Cell   |
+> Blockquote`,
+      language: 'markdown/gfm',
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 20,
+          data: { selector: 'table', above: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 20,
+          data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
     {
       name: 'Table: 1 blank line around a table when 2 are required',
       code: `Paragraph
@@ -1411,34 +1426,6 @@ Paragraph
           column: 1,
           endLine: 7,
           endColumn: 10,
-          data: { selector: 'table', below: 1 },
-        },
-      ],
-    },
-
-    {
-      name: 'Table: Default options report both missing blank lines around a table',
-      code: `Some text
-| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |
-> Blockquote`,
-      language: 'markdown/gfm',
-      errors: [
-        {
-          messageId: 'above',
-          line: 2,
-          column: 1,
-          endLine: 2,
-          endColumn: 20,
-          data: { selector: 'table', above: 1 },
-        },
-        {
-          messageId: 'below',
-          line: 4,
-          column: 1,
-          endLine: 4,
-          endColumn: 20,
           data: { selector: 'table', below: 1 },
         },
       ],
@@ -1630,6 +1617,31 @@ a | b
           endLine: 3,
           endColumn: 8,
           data: { selector: 'table', below: 1 },
+        },
+      ],
+    },
+
+    // `table` - `checkAfterFrontmatter` option
+    {
+      name: 'Table: front matter directly above a table',
+      code: `---
+title: foo
+---
+| a | b |
+| - | - |`,
+      language: 'markdown/gfm',
+      languageOptions: {
+        frontmatter: 'yaml',
+      },
+      options: [{ selector: 'table', above: 1 }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'table', above: 1 },
         },
       ],
     },
