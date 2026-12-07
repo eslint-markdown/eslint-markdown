@@ -138,6 +138,102 @@ Paragraph
       language: 'markdown/gfm',
       options: ['table'],
     },
+    {
+      name: 'Table: with blockquote and text parsed as a table row',
+      code: `> | a | b |
+> | - | - |
+> Paragraph`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      name: 'Table: text after adjacent blockquote markers is parsed as a table row',
+      code: `>> | a | b |
+>> | - | - |
+>> Paragraph`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      name: 'Table: with list',
+      code: `- Paragraph
+
+  | a | b |
+  | - | - |
+
+  Paragraph`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      name: 'Table: with list and text parsed as a table row',
+      code: `- Paragraph
+
+  | a | b |
+  | - | - |
+  Paragraph`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      name: 'Table: with list in blockquote',
+      code: `> - Paragraph
+>
+>   | a | b |
+>   | - | - |
+>
+>   Paragraph`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      name: 'Table: with multiple tables',
+      code: `| a |
+| - |
+
+| b |
+| - |
+
+Paragraph
+
+| c |
+| - |`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      // Start and end of file is skipped for blank line check,
+      // so no error is reported.
+      name: 'Table: `markdownlint` example',
+      code: `| Header | Header |
+| ------ | ------ |
+| Cell   | Cell   |`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      name: 'Table: `markdownlint` example',
+      code: `| Header | Header |
+| ------ | ------ |
+| Cell   | Cell   |
+This text is part of the table and the next line is blank
+
+Some text`, // Text immediately following a table is part of the table, so no error is reported.
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
+    {
+      name: 'Table: `markdownlint` example',
+      code: `Some text
+
+| Header | Header |
+| ------ | ------ |
+| Cell   | Cell   |
+
+> Blockquote`,
+      language: 'markdown/gfm',
+      options: ['table'],
+    },
 
     // `table` - `above` option
     {
@@ -253,50 +349,6 @@ Paragraph
 >>
 >> | a | b |
 >> | - | - |`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1 }],
-    },
-    {
-      name: 'Table: with list',
-      code: `- Paragraph
-
-  | a | b |
-  | - | - |`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1 }],
-    },
-    {
-      name: 'Table: with list in blockquote',
-      code: `> - Paragraph
->
->   | a | b |
->   | - | - |`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1 }],
-    },
-    {
-      name: 'Table: with multiple tables',
-      code: `| a |
-| - |
-
-| b |
-| - |
-
-Paragraph
-
-| c |
-| - |`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1 }],
-    },
-
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/doc/md058.md
-    // see: https://github.com/DavidAnson/markdownlint/blob/v0.41.1/test/blanks-around-tables.md
-    {
-      name: 'Table: `markdownlint` example',
-      code: `| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |`, // Start of file is skipped for blank line check, so no error is reported.
       language: 'markdown/gfm',
       options: [{ selector: 'table', above: 1 }],
     },
@@ -419,14 +471,6 @@ Paragraph`,
       options: [{ selector: 'table', below: 1 }],
     },
     {
-      name: 'Table: with blockquote and text parsed as a table row',
-      code: `> | a | b |
-> | - | - |
-> Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-    },
-    {
       name: 'Table: with nested blockquote',
       code: `> > | a | b |
 > > | - | - |
@@ -436,51 +480,11 @@ Paragraph`,
       options: [{ selector: 'table', below: 1 }],
     },
     {
-      name: 'Table: text after adjacent blockquote markers is parsed as a table row',
+      name: 'Table: blank line with adjacent blockquote markers',
       code: `>> | a | b |
 >> | - | - |
+>>
 >> Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-    },
-    {
-      name: 'Table: with list',
-      code: `- Paragraph
-
-  | a | b |
-  | - | - |
-
-  Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-    },
-    {
-      name: 'Table: with list and text parsed as a table row',
-      code: `- Paragraph
-
-  | a | b |
-  | - | - |
-  Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-    },
-    {
-      name: 'Table: with list in blockquote',
-      code: `> - Paragraph
->
->   | a | b |
->   | - | - |
->
->   Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', below: 1 }],
-    },
-
-    {
-      name: 'Table: `markdownlint` example',
-      code: `| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |`, // End of file is skipped for blank line check, so no error is reported.
       language: 'markdown/gfm',
       options: [{ selector: 'table', below: 1 }],
     },
@@ -490,7 +494,7 @@ Paragraph`,
 | ------ | ------ |
 | Cell   | Cell   |
 
-Text`,
+# Blanks Around Tables`,
       language: 'markdown/gfm',
       options: [{ selector: 'table', below: 1 }],
     },
@@ -531,38 +535,6 @@ Paragraph`,
 > | - | - |
 >
 > Paragraph`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1, below: 1 }],
-    },
-
-    {
-      name: 'Table: `markdownlint` example',
-      code: `Some text
-
-| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |
-
-> Blockquote`,
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1, below: 1 }],
-    },
-    {
-      name: 'Table: `markdownlint` example',
-      code: `| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |`, // Start and end of file are skipped for blank line check, so no error is reported.
-      language: 'markdown/gfm',
-      options: [{ selector: 'table', above: 1, below: 1 }],
-    },
-    {
-      name: 'Table: `markdownlint` example',
-      code: `| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |
-This text is part of the table and the next line is blank
-
-Some text`, // Text immediately following a table is part of the table, so no error is reported.
       language: 'markdown/gfm',
       options: [{ selector: 'table', above: 1, below: 1 }],
     },
