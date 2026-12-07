@@ -26,6 +26,23 @@ ruleTester('require-blank-line-around', rule, {
       code: '  ',
     },
 
+    // `list`
+    {
+      name: 'List: nested items and a lazy continuation in a list spanning the document',
+      code: `1. first
+    - nested
+2. second
+lazy continuation`,
+      options: ['list'],
+    },
+    {
+      name: 'List: a blockquote marker supplies the blank line below the list',
+      code: `> - item
+>
+> # Heading`,
+      options: ['list'],
+    },
+
     // `table`
     {
       name: 'Table: The selector string accepts one blank line on each side',
@@ -541,6 +558,52 @@ Paragraph`,
   ],
 
   invalid: [
+    // `list`
+    {
+      name: 'List: missing blank line above an unordered list and below an ordered list',
+      code: `Paragraph
+- first
+
+1. second
+***`,
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 8,
+          data: { selector: 'list', above: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'list', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'List: report the last item when one quoted blank line below the list is too few',
+      code: `> - first
+> - last
+>
+> # Heading`,
+      options: [{ selector: 'list', below: 2 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 9,
+          data: { selector: 'list', below: 2 },
+        },
+      ],
+    },
+
     // `table`
     {
       name: 'Table: paragraph directly above a table in the same nested blockquote',

@@ -9,7 +9,8 @@
 // --------------------------------------------------------------------------------
 
 import type { MarkdownRuleVisitor } from '@eslint/markdown';
-import type { Table } from 'mdast';
+import type { List, Table } from 'mdast';
+import type { Point } from 'unist';
 import { isBlankLine } from '../core/utils/index.js';
 import { URL_RULE_DOCS } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
@@ -47,7 +48,7 @@ type MessageIds = 'above' | 'below';
 // Helper
 // --------------------------------------------------------------------------------
 
-const SELECTORS = ['table'] as const;
+const SELECTORS = ['list', 'table'] as const;
 const SELECTOR_SCHEMA = { enum: [...SELECTORS] };
 const BLANK_LINE_COUNT_SCHEMA = {
   oneOf: [{ enum: [false] }, { type: 'integer' as const, minimum: 1 }],
@@ -61,11 +62,11 @@ export default {
   meta: {
     type: 'layout',
 
-    languages: ['markdown/gfm'],
+    languages: ['markdown/commonmark', 'markdown/gfm'],
 
     docs: {
       description: 'Require blank lines around selected elements',
-      dialects: ['GFM'],
+      dialects: ['CommonMark', 'GFM'],
       url: URL_RULE_DOCS('require-blank-line-around'),
       recommended: false,
       stylistic: true,
@@ -88,11 +89,12 @@ export default {
           },
         ],
       },
-      minItems: 1,
+      // Intentionally allow an empty selector list, matching the behavior of `no-restricted-syntax`.
+      minItems: 0,
       uniqueItems: true,
     },
 
-    defaultOptions: [...SELECTORS],
+    defaultOptions: [],
 
     messages: {
       above: '`{{ selector }}` should be surrounded by {{ above }} blank line(s) above.',
@@ -103,8 +105,45 @@ export default {
   create(context) {
     const { options, sourceCode } = context;
     const { lines } = sourceCode;
+    const normalizedOptions: RuleOptions = options.length ? options : [...SELECTORS];
 
     let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
+
+    const selectorConfig: Record<
+      Selector,
+      {
+        selector: string;
+        getStart: (start: Point) => Point;
+        getEnd: (end: Point) => Point;
+      }
+    > = {
+      list: {
+        selector: 'list:not(list list)', // Skip checking nested lists.
+        getStart(start) {
+          return start;
+        },
+        getEnd(end) {
+          // A list's source range can include trailing blank lines with blockquote markers.
+          let point = end;
+
+          while (isBlankLine(lines[point.line - 1], blockquoteDepth)) {
+            const line = point.line - 1;
+            point = { line, column: lines[line - 1].length + 1 };
+          }
+
+          return point;
+        },
+      },
+      table: {
+        selector: 'table',
+        getStart(start) {
+          return start;
+        },
+        getEnd(end) {
+          return end;
+        },
+      },
+    } as const;
 
     const blockquoteListeners: MarkdownRuleVisitor = {
       blockquote() {
@@ -118,23 +157,26 @@ export default {
       },
     };
 
-    return options.reduce((listeners, option) => {
+    // ESLint merges default options by index. Apply the defaults only when no selectors were supplied.
+    return normalizedOptions.reduce((listeners, option) => {
       const {
         selector,
         above = 1,
         below = 1,
       } = typeof option === 'string' ? { selector: option } : option;
+      const config = selectorConfig[selector];
 
-      listeners[selector] = (node: Table) => {
-        const { start, end } = sourceCode.getLoc(node);
-        const nodeStartLineIndex = start.line - 1;
-        const nodeEndLineIndex = end.line - 1;
+      listeners[config.selector] = (node: List | Table) => {
+        const { start: nodeStart, end: nodeEnd } = sourceCode.getLoc(node);
 
         // ------------------------------------------------------------------------
         // 1. Check blank lines above the selected element.
         // ------------------------------------------------------------------------
 
         if (above !== false) {
+          const start = config.getStart(nodeStart);
+          const nodeStartLineIndex = start.line - 1;
+
           for (
             let i = nodeStartLineIndex - 1; // Start checking from the line above the selected element.
             i >= nodeStartLineIndex - above; // Check up to the specified number of blank lines.
@@ -180,8 +222,11 @@ export default {
         // ------------------------------------------------------------------------
 
         if (below !== false) {
+          const end = config.getEnd(nodeEnd);
+          const nodeEndLineIndex = end.line - 1;
+
           for (
-            let i = nodeEndLineIndex + 1; // Start checking from the line below the table.
+            let i = nodeEndLineIndex + 1; // Start checking from the line below the selected element.
             i <= nodeEndLineIndex + below; // Check up to the specified number of blank lines.
             i++ // Move downwards through the lines.
           ) {
