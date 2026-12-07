@@ -162,5 +162,7 @@ Set this option to `false` to disable the blank line check below tables. Set it 
 
 ## Prior Art
 
+- [`MD022` - Headings should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md022.md#md022---headings-should-be-surrounded-by-blank-lines)
+- [`MD032` - Lists should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md032.md#md032---lists-should-be-surrounded-by-blank-lines)
 - [`MD058` - Tables should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md058.md#md058---tables-should-be-surrounded-by-blank-lines)
 - [`remark-lint-no-missing-blank-lines`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-no-missing-blank-lines#remark-lint-no-missing-blank-lines)
