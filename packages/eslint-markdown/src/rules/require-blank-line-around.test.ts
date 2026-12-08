@@ -555,6 +555,19 @@ Paragraph`,
       language: 'markdown/gfm',
       options: [{ selector: 'table', above: 1, below: 1 }],
     },
+
+    // `thematicBreak`
+    {
+      name: 'Thematic break: accepts a separated break and ignores a Setext heading underline',
+      code: `Title
+---
+Introduction
+
+***
+
+Conclusion`,
+      options: ['thematicBreak'],
+    },
   ],
 
   invalid: [
@@ -566,6 +579,7 @@ Paragraph`,
 
 1. second
 ***`,
+      options: ['list'],
       errors: [
         {
           messageId: 'above',
@@ -1722,6 +1736,32 @@ title: foo
           endLine: 4,
           endColumn: 10,
           data: { selector: 'table', above: 1 },
+        },
+      ],
+    },
+
+    // `thematicBreak`
+    {
+      name: 'Thematic break: reports missing blank lines on both sides by default',
+      code: `Introduction
+***
+Conclusion`,
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'thematicBreak', above: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'thematicBreak', below: 1 },
         },
       ],
     },

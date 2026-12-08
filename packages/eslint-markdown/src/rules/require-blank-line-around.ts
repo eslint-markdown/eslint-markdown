@@ -9,7 +9,7 @@
 // --------------------------------------------------------------------------------
 
 import type { MarkdownRuleVisitor } from '@eslint/markdown';
-import type { List, Table } from 'mdast';
+import type { List, Table, ThematicBreak } from 'mdast';
 import type { Point } from 'unist';
 import { isBlankLine } from '../core/utils/index.js';
 import { URL_RULE_DOCS } from '../core/constants.js';
@@ -48,7 +48,7 @@ type MessageIds = 'above' | 'below';
 // Helper
 // --------------------------------------------------------------------------------
 
-const SELECTORS = ['list', 'table'] as const;
+const SELECTORS = ['list', 'table', 'thematicBreak'] as const;
 const SELECTOR_SCHEMA = { enum: [...SELECTORS] };
 const BLANK_LINE_COUNT_SCHEMA = {
   oneOf: [{ enum: [false] }, { type: 'integer' as const, minimum: 1 }],
@@ -143,6 +143,15 @@ export default {
           return end;
         },
       },
+      thematicBreak: {
+        selector: 'thematicBreak',
+        getStart(start) {
+          return start;
+        },
+        getEnd(end) {
+          return end;
+        },
+      },
     } as const;
 
     const blockquoteListeners: MarkdownRuleVisitor = {
@@ -166,7 +175,7 @@ export default {
       } = typeof option === 'string' ? { selector: option } : option;
       const config = selectorConfig[selector];
 
-      listeners[config.selector] = (node: List | Table) => {
+      listeners[config.selector] = (node: List | Table | ThematicBreak) => {
         const { start: nodeStart, end: nodeEnd } = sourceCode.getLoc(node);
 
         // ------------------------------------------------------------------------
