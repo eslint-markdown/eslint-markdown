@@ -113,15 +113,12 @@ export default {
       Selector,
       {
         selector: string;
-        getStart: (start: Point) => Point;
-        getEnd: (end: Point) => Point;
+        getStart?: (start: Point) => Point;
+        getEnd?: (end: Point) => Point;
       }
     > = {
       list: {
         selector: 'list:not(list list)', // Skip checking nested lists.
-        getStart(start) {
-          return start;
-        },
         getEnd(end) {
           // A list's source range can include trailing blank lines with blockquote markers.
           let point = end;
@@ -134,24 +131,8 @@ export default {
           return point;
         },
       },
-      table: {
-        selector: 'table',
-        getStart(start) {
-          return start;
-        },
-        getEnd(end) {
-          return end;
-        },
-      },
-      thematicBreak: {
-        selector: 'thematicBreak',
-        getStart(start) {
-          return start;
-        },
-        getEnd(end) {
-          return end;
-        },
-      },
+      table: { selector: 'table' },
+      thematicBreak: { selector: 'thematicBreak' },
     } as const;
 
     const blockquoteListeners: MarkdownRuleVisitor = {
@@ -183,7 +164,7 @@ export default {
         // ------------------------------------------------------------------------
 
         if (above !== false) {
-          const start = config.getStart(nodeStart);
+          const start = config.getStart?.(nodeStart) ?? nodeStart;
           const nodeStartLineIndex = start.line - 1;
 
           for (
@@ -231,7 +212,7 @@ export default {
         // ------------------------------------------------------------------------
 
         if (below !== false) {
-          const end = config.getEnd(nodeEnd);
+          const end = config.getEnd?.(nodeEnd) ?? nodeEnd;
           const nodeEndLineIndex = end.line - 1;
 
           for (
