@@ -967,7 +967,7 @@ title = "Example"
       ],
     },
     {
-      name: 'List: report the last item when one quoted blank line below the list is too few - `below: 1`',
+      name: 'List: reports the last item when no blank line separates it from the heading in a blockquote - `below: 1`',
       code: `> - first
 > - last
 > # Heading`,
