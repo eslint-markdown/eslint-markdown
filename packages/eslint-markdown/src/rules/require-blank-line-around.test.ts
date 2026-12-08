@@ -26,6 +26,36 @@ ruleTester('require-blank-line-around', rule, {
       code: '  ',
     },
 
+    // `heading`
+    {
+      name: 'Heading: accepts blank lines around an ATX heading',
+      code: `Introduction
+
+# Overview
+
+Paragraph`,
+      options: ['heading'],
+    },
+    {
+      name: 'Heading: accepts blank lines around a closed ATX heading',
+      code: `Introduction
+
+# Overview #
+
+Paragraph`,
+      options: ['heading'],
+    },
+    {
+      name: 'Heading: accepts blank lines around a Setext heading',
+      code: `Introduction
+
+Details
+-------
+
+Paragraph`,
+      options: ['heading'],
+    },
+
     // `list`
     {
       name: 'List: nested items and a lazy continuation in a list spanning the document',
@@ -41,6 +71,28 @@ lazy continuation`,
 >
 > # Heading`,
       options: ['list'],
+    },
+
+    // `math`
+    {
+      name: 'Math: accepts blank lines around a math block',
+      code: `Introduction
+
+$$
+x = y
+$$
+
+Paragraph`,
+      languageOptions: { math: true },
+      options: ['math'],
+    },
+    {
+      name: 'Math: ignores inline math within a paragraph',
+      code: `Introduction
+The value is $x$.
+Paragraph`,
+      languageOptions: { math: true },
+      options: ['math'],
     },
 
     // `table`
@@ -571,6 +623,105 @@ Conclusion`,
   ],
 
   invalid: [
+    // `heading`
+    {
+      name: 'Heading: reports a missing blank line above an ATX heading by default',
+      code: `Introduction
+# Overview`,
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 11,
+          data: { selector: 'heading', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: reports a missing blank line below an ATX heading',
+      code: `# Overview
+Paragraph`,
+      options: ['heading'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 11,
+          data: { selector: 'heading', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: reports a missing blank line above a closed ATX heading',
+      code: `Introduction
+# Overview #`,
+      options: ['heading'],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 13,
+          data: { selector: 'heading', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: reports a missing blank line below a closed ATX heading',
+      code: `# Overview #
+Paragraph`,
+      options: ['heading'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 13,
+          data: { selector: 'heading', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: reports a missing blank line above a Setext heading',
+      code: `***
+Details
+-------`,
+      options: ['heading'],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 8,
+          data: { selector: 'heading', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: reports a missing blank line below a Setext underline',
+      code: `Details
+-------
+Paragraph`,
+      options: ['heading'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 8,
+          data: { selector: 'heading', below: 1 },
+        },
+      ],
+    },
+
     // `list`
     {
       name: 'List: missing blank line above an unordered list and below an ordered list',
@@ -631,6 +782,46 @@ Conclusion`,
           endLine: 2,
           endColumn: 9,
           data: { selector: 'list', below: 2 },
+        },
+      ],
+    },
+
+    // `math`
+    {
+      name: 'Math: reports a missing blank line above the opening fence by default',
+      code: `Introduction
+$$
+x = y
+$$`,
+      options: ['math'],
+      languageOptions: { math: true },
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 3,
+          data: { selector: 'math', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Math: reports a missing blank line below the closing fence',
+      code: `$$
+x = y
+$$
+Paragraph`,
+      options: ['math'],
+      languageOptions: { math: true },
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 3,
+          data: { selector: 'math', below: 1 },
         },
       ],
     },
