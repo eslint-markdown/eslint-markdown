@@ -55,7 +55,7 @@ type MessageIds = 'above' | 'below';
 // --------------------------------------------------------------------------------
 
 const BASE_SELECTORS = ['heading', 'list', 'math', 'table', 'thematicBreak'] as const;
-const HEADING_DEPTHS = [1, 2, 3, 4, 5, 6] as const;
+const HEADING_DEPTHS = [1, 2, 3, 4, 5, 6] as const satisfies Heading['depth'][];
 const ESQUERY_OPERATORS = ['=', '<', '<=', '>', '>='] as const;
 const HEADING_DEPTH_SELECTORS = ESQUERY_OPERATORS.flatMap(operator =>
   HEADING_DEPTHS.map(depth => `heading[depth${operator}${depth}]` as const),
