@@ -15,7 +15,7 @@
   },
   "devDependencies": {
     "@eslint/config-inspector": "^3.5.0",
-    "@next/eslint-plugin-next": "^16.4.6",
+    "@next/eslint-plugin-next": "^16.5.0",
     "@shikijs/transformers": "^3.20.0",
     "@shikijs/vitepress-twoslash": "^3.20.0",
     "eslint-lumir": "^0.24.0",
