@@ -7,28 +7,12 @@ This rule requires a configurable minimum number of blank lines above and below 
 
 Text directly below the table rows is parsed as part of the table, so the blank line check starts after it.
 
-::: tip NOTE
-
-This rule only applies to [GFM tables](https://github.github.com/gfm/#tables-extension-) and requires the `markdown/gfm` language.
-
-:::
-
 ::: warning Differences from `markdownlint` rule `MD058`
 
-For checks similar to [`MD058` - Tables should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md058.md#md058---tables-should-be-surrounded-by-blank-lines), set both `blankLineAbove` and `blankLineBelow` to `1`:
-
-```js
-'md/require-blank-line-around': ['error', {
-  blankLineAbove: 1,
-  blankLineBelow: 1,
-}]
-```
-
-There are three differences:
+There are two differences:
 
 - This rule does not provide an autofix, while `MD058` can fix some violations.
 - `MD058` treats a line that contains only HTML comments, such as `<!-- prettier-ignore -->`, as blank. This rule only treats whitespace-only lines (and lines with only blockquote markers inside blockquotes) as blank.
-- `MD058` skips front matter, so a table right after it counts as the start of the document. This rule treats front matter as content and requires a blank line between them.
 
 :::
 
@@ -155,10 +139,6 @@ Set this option to `false` to disable the blank line check above tables. Set it 
 Require a specific number of blank lines below each table.
 
 Set this option to `false` to disable the blank line check below tables. Set it to a positive integer to require that many blank lines after every table.
-
-## Further Reading
-
-- [GFM Spec: Tables (extension)](https://github.github.com/gfm/#tables-extension-)
 
 ## Prior Art
 
