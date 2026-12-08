@@ -56,6 +56,37 @@ Paragraph`,
       options: ['heading'],
     },
 
+    // heading - ESQuery Selectors
+    {
+      name: 'Heading: depths below one match no headings',
+      code: `# H1
+## H2
+### H3
+#### H4
+##### H5
+###### H6
+Text`,
+      options: ['heading[depth<1]'],
+    },
+    {
+      name: 'Heading: depths above six match no headings',
+      code: `# H1
+## H2
+### H3
+#### H4
+##### H5
+###### H6
+Text`,
+      options: ['heading[depth>6]'],
+    },
+    {
+      name: 'Heading: a level two heading is outside both configured depth ranges',
+      code: `Introduction
+## Details
+Paragraph`,
+      options: ['heading[depth<2]', 'heading[depth>=3]'],
+    },
+
     // `heading` - `checkAfterFrontmatter` option
     {
       name: 'Heading: accepts a heading directly after YAML front matter by default',
@@ -875,6 +906,590 @@ Paragraph`,
           endLine: 2,
           endColumn: 8,
           data: { selector: 'heading', below: 1 },
+        },
+      ],
+    },
+
+    // heading - ESQuery Selectors
+    {
+      name: 'Heading: heading[depth=1] reports H1 and skips H2',
+      code: `# H1
+Text
+
+## H2
+Text`,
+      options: ['heading[depth=1]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { selector: 'heading[depth=1]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth=2] reports H2 and skips H3',
+      code: `## H2
+Text
+
+### H3
+Text`,
+      options: ['heading[depth=2]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+          data: { selector: 'heading[depth=2]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth=3] reports H3 and skips H4',
+      code: `### H3
+Text
+
+#### H4
+Text`,
+      options: ['heading[depth=3]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 7,
+          data: { selector: 'heading[depth=3]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth=4] reports H4 and skips H5',
+      code: `#### H4
+Text
+
+##### H5
+Text`,
+      options: ['heading[depth=4]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 8,
+          data: { selector: 'heading[depth=4]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth=5] reports H5 and skips H6',
+      code: `##### H5
+Text
+
+###### H6
+Text`,
+      options: ['heading[depth=5]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { selector: 'heading[depth=5]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth=6] reports H6 and skips H5',
+      code: `###### H6
+Text
+
+##### H5
+Text`,
+      options: ['heading[depth=6]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 10,
+          data: { selector: 'heading[depth=6]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<2] reports H1 and skips H2',
+      code: `# H1
+Text
+
+## H2
+Text`,
+      options: ['heading[depth<2]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { selector: 'heading[depth<2]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<3] reports H2 and skips H3',
+      code: `## H2
+Text
+
+### H3
+Text`,
+      options: ['heading[depth<3]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+          data: { selector: 'heading[depth<3]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<4] reports H3 and skips H4',
+      code: `### H3
+Text
+
+#### H4
+Text`,
+      options: ['heading[depth<4]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 7,
+          data: { selector: 'heading[depth<4]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<5] reports H4 and skips H5',
+      code: `#### H4
+Text
+
+##### H5
+Text`,
+      options: ['heading[depth<5]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 8,
+          data: { selector: 'heading[depth<5]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<6] reports H5 and skips H6',
+      code: `##### H5
+Text
+
+###### H6
+Text`,
+      options: ['heading[depth<6]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { selector: 'heading[depth<6]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<=1] reports H1 and skips H2',
+      code: `# H1
+Text
+
+## H2
+Text`,
+      options: ['heading[depth<=1]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { selector: 'heading[depth<=1]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<=2] reports H2 and skips H3',
+      code: `## H2
+Text
+
+### H3
+Text`,
+      options: ['heading[depth<=2]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+          data: { selector: 'heading[depth<=2]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<=3] reports H3 and skips H4',
+      code: `### H3
+Text
+
+#### H4
+Text`,
+      options: ['heading[depth<=3]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 7,
+          data: { selector: 'heading[depth<=3]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<=4] reports H4 and skips H5',
+      code: `#### H4
+Text
+
+##### H5
+Text`,
+      options: ['heading[depth<=4]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 8,
+          data: { selector: 'heading[depth<=4]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<=5] reports H5 and skips H6',
+      code: `##### H5
+Text
+
+###### H6
+Text`,
+      options: ['heading[depth<=5]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { selector: 'heading[depth<=5]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth<=6] reports H6',
+      code: `###### H6
+Text`,
+      options: ['heading[depth<=6]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 10,
+          data: { selector: 'heading[depth<=6]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>1] reports H2 and skips H1',
+      code: `## H2
+Text
+
+# H1
+Text`,
+      options: ['heading[depth>1]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+          data: { selector: 'heading[depth>1]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>2] reports H3 and skips H2',
+      code: `### H3
+Text
+
+## H2
+Text`,
+      options: ['heading[depth>2]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 7,
+          data: { selector: 'heading[depth>2]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>3] reports H4 and skips H3',
+      code: `#### H4
+Text
+
+### H3
+Text`,
+      options: ['heading[depth>3]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 8,
+          data: { selector: 'heading[depth>3]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>4] reports H5 and skips H4',
+      code: `##### H5
+Text
+
+#### H4
+Text`,
+      options: ['heading[depth>4]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { selector: 'heading[depth>4]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>5] reports H6 and skips H5',
+      code: `###### H6
+Text
+
+##### H5
+Text`,
+      options: ['heading[depth>5]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 10,
+          data: { selector: 'heading[depth>5]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>=1] reports H1',
+      code: `# H1
+Text`,
+      options: ['heading[depth>=1]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { selector: 'heading[depth>=1]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>=2] reports H2 and skips H1',
+      code: `## H2
+Text
+
+# H1
+Text`,
+      options: ['heading[depth>=2]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+          data: { selector: 'heading[depth>=2]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>=3] reports H3 and skips H2',
+      code: `### H3
+Text
+
+## H2
+Text`,
+      options: ['heading[depth>=3]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 7,
+          data: { selector: 'heading[depth>=3]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>=4] reports H4 and skips H3',
+      code: `#### H4
+Text
+
+### H3
+Text`,
+      options: ['heading[depth>=4]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 8,
+          data: { selector: 'heading[depth>=4]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>=5] reports H5 and skips H4',
+      code: `##### H5
+Text
+
+#### H4
+Text`,
+      options: ['heading[depth>=5]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { selector: 'heading[depth>=5]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: heading[depth>=6] reports H6 and skips H5',
+      code: `###### H6
+Text
+
+##### H5
+Text`,
+      options: ['heading[depth>=6]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 10,
+          data: { selector: 'heading[depth>=6]', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: requires two blank lines above level one and one above deeper headings',
+      code: `Introduction
+
+Overview
+========
+
+Paragraph
+## Details`,
+      options: [
+        { selector: 'heading[depth=1]', above: 2 },
+        { selector: 'heading[depth>1]', above: 1 },
+      ],
+      errors: [
+        {
+          messageId: 'above',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 9,
+          data: { selector: 'heading[depth=1]', above: 2 },
+        },
+        {
+          messageId: 'above',
+          line: 7,
+          column: 1,
+          endLine: 7,
+          endColumn: 11,
+          data: { selector: 'heading[depth>1]', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: overlapping selectors each report a missing blank line below level two',
+      code: `## Details
+Paragraph`,
+      options: ['heading', 'heading[depth<=2]'],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 11,
+          data: { selector: 'heading', below: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 11,
+          data: { selector: 'heading[depth<=2]', below: 1 },
         },
       ],
     },

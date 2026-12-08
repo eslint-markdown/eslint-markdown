@@ -54,7 +54,13 @@ type MessageIds = 'above' | 'below';
 // Helper
 // --------------------------------------------------------------------------------
 
-const SELECTORS = ['heading', 'list', 'math', 'table', 'thematicBreak'] as const;
+const BASE_SELECTORS = ['heading', 'list', 'math', 'table', 'thematicBreak'] as const;
+const HEADING_DEPTHS = [1, 2, 3, 4, 5, 6] as const;
+const ESQUERY_OPERATORS = ['=', '<', '<=', '>', '>='] as const;
+const HEADING_DEPTH_SELECTORS = ESQUERY_OPERATORS.flatMap(operator =>
+  HEADING_DEPTHS.map(depth => `heading[depth${operator}${depth}]` as const),
+);
+const SELECTORS = [...BASE_SELECTORS, ...HEADING_DEPTH_SELECTORS] as const;
 const SELECTOR_SCHEMA = { enum: [...SELECTORS] };
 const BLANK_LINE_COUNT_SCHEMA = {
   oneOf: [{ enum: [false] }, { type: 'integer' as const, minimum: 1 }],
@@ -112,19 +118,20 @@ export default {
   create(context) {
     const { languageOptions, options, sourceCode } = context;
     const { lines } = sourceCode;
-    const normalizedOptions: RuleOptions = options.length ? options : [...SELECTORS];
+    const normalizedOptions: RuleOptions = options.length ? options : [...BASE_SELECTORS];
 
     let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
 
-    const selectorConfig: Record<
-      Selector,
-      {
-        selector: string;
-        getStart?: (start: Point) => Point;
-        getEnd?: (end: Point) => Point;
-      }
+    const selectorConfig: Partial<
+      Record<
+        Selector,
+        {
+          selector?: string;
+          getStart?: (start: Point) => Point;
+          getEnd?: (end: Point) => Point;
+        }
+      >
     > = {
-      heading: { selector: 'heading' },
       list: {
         selector: 'list:not(list list)', // Skip checking nested lists.
         getEnd(end) {
@@ -139,10 +146,7 @@ export default {
           return point;
         },
       },
-      math: { selector: 'math' },
-      table: { selector: 'table' },
-      thematicBreak: { selector: 'thematicBreak' },
-    } as const;
+    };
 
     const blockquoteListeners: MarkdownRuleVisitor = {
       blockquote() {
@@ -166,7 +170,7 @@ export default {
       } = typeof option === 'string' ? { selector: option } : option;
       const config = selectorConfig[selector];
 
-      listeners[config.selector] = (
+      listeners[config?.selector ?? selector] = (
         node: Heading | List | Math | Table | ThematicBreak,
       ) => {
         const { start: nodeStart, end: nodeEnd } = sourceCode.getLoc(node);
@@ -176,7 +180,7 @@ export default {
         // ------------------------------------------------------------------------
 
         if (above !== false) {
-          const start = config.getStart?.(nodeStart) ?? nodeStart;
+          const start = config?.getStart?.(nodeStart) ?? nodeStart;
           const nodeStartLineIndex = start.line - 1;
 
           const [firstChild] = sourceCode.ast.children;
@@ -230,7 +234,7 @@ export default {
         // ------------------------------------------------------------------------
 
         if (below !== false) {
-          const end = config.getEnd?.(nodeEnd) ?? nodeEnd;
+          const end = config?.getEnd?.(nodeEnd) ?? nodeEnd;
           const nodeEndLineIndex = end.line - 1;
 
           for (
