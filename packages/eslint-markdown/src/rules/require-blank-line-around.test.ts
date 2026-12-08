@@ -56,6 +56,35 @@ Paragraph`,
       options: ['heading'],
     },
 
+    // `heading` - `checkAfterFrontmatter` option
+    {
+      name: 'Heading: accepts a heading directly after YAML front matter by default',
+      code: `---
+title: Example
+---
+# Heading`,
+      languageOptions: { frontmatter: 'yaml' },
+      options: ['heading'],
+    },
+    {
+      name: 'Heading: accepts a heading directly after TOML front matter by default',
+      code: `+++
+title = "Example"
++++
+# Heading`,
+      languageOptions: { frontmatter: 'toml' },
+      options: ['heading'],
+    },
+    {
+      name: 'Heading: accepts a heading directly after JSON front matter by default',
+      code: `---
+{"title": "Example"}
+---
+# Heading`,
+      languageOptions: { frontmatter: 'json' },
+      options: ['heading'],
+    },
+
     // `list`
     {
       name: 'List: nested items and a lazy continuation in a list spanning the document',
@@ -70,6 +99,35 @@ lazy continuation`,
       code: `> - item
 >
 > # Heading`,
+      options: ['list'],
+    },
+
+    // `list` - `checkAfterFrontmatter` option
+    {
+      name: 'List: accepts a list directly after YAML front matter by default',
+      code: `---
+title: Example
+---
+- Item`,
+      languageOptions: { frontmatter: 'yaml' },
+      options: ['list'],
+    },
+    {
+      name: 'List: accepts a list directly after TOML front matter by default',
+      code: `+++
+title = "Example"
++++
+- Item`,
+      languageOptions: { frontmatter: 'toml' },
+      options: ['list'],
+    },
+    {
+      name: 'List: accepts a list directly after JSON front matter by default',
+      code: `---
+{"title": "Example"}
+---
+- Item`,
+      languageOptions: { frontmatter: 'json' },
       options: ['list'],
     },
 
@@ -92,6 +150,41 @@ Paragraph`,
 The value is $x$.
 Paragraph`,
       languageOptions: { math: true },
+      options: ['math'],
+    },
+
+    // `math` - `checkAfterFrontmatter` option
+    {
+      name: 'Math: accepts a math block directly after YAML front matter by default',
+      code: `---
+title: Example
+---
+$$
+x = y
+$$`,
+      languageOptions: { frontmatter: 'yaml', math: true },
+      options: ['math'],
+    },
+    {
+      name: 'Math: accepts a math block directly after TOML front matter by default',
+      code: `+++
+title = "Example"
++++
+$$
+x = y
+$$`,
+      languageOptions: { frontmatter: 'toml', math: true },
+      options: ['math'],
+    },
+    {
+      name: 'Math: accepts a math block directly after JSON front matter by default',
+      code: `---
+{"title": "Example"}
+---
+$$
+x = y
+$$`,
+      languageOptions: { frontmatter: 'json', math: true },
       options: ['math'],
     },
 
@@ -608,6 +701,41 @@ Paragraph`,
       options: [{ selector: 'table', above: 1, below: 1 }],
     },
 
+    // `table` - `checkAfterFrontmatter` option
+    {
+      name: 'Table: accepts a table directly after YAML front matter by default',
+      code: `---
+title: foo
+---
+| a | b |
+| - | - |`,
+      language: 'markdown/gfm',
+      languageOptions: { frontmatter: 'yaml' },
+      options: ['table'],
+    },
+    {
+      name: 'Table: accepts a table directly after TOML front matter by default',
+      code: `+++
+title = "Example"
++++
+| a | b |
+| - | - |`,
+      language: 'markdown/gfm',
+      languageOptions: { frontmatter: 'toml' },
+      options: ['table'],
+    },
+    {
+      name: 'Table: accepts a table directly after JSON front matter by default',
+      code: `---
+{"title": "Example"}
+---
+| a | b |
+| - | - |`,
+      language: 'markdown/gfm',
+      languageOptions: { frontmatter: 'json' },
+      options: ['table'],
+    },
+
     // `thematicBreak`
     {
       name: 'Thematic break: accepts a separated break and ignores a Setext heading underline',
@@ -618,6 +746,35 @@ Introduction
 ***
 
 Conclusion`,
+      options: ['thematicBreak'],
+    },
+
+    // `thematicBreak` - `checkAfterFrontmatter` option
+    {
+      name: 'Thematic break: accepts a thematic break directly after YAML front matter by default',
+      code: `---
+title: Example
+---
+***`,
+      languageOptions: { frontmatter: 'yaml' },
+      options: ['thematicBreak'],
+    },
+    {
+      name: 'Thematic break: accepts a thematic break directly after TOML front matter by default',
+      code: `+++
+title = "Example"
++++
+***`,
+      languageOptions: { frontmatter: 'toml' },
+      options: ['thematicBreak'],
+    },
+    {
+      name: 'Thematic break: accepts a thematic break directly after JSON front matter by default',
+      code: `---
+{"title": "Example"}
+---
+***`,
+      languageOptions: { frontmatter: 'json' },
       options: ['thematicBreak'],
     },
   ],
@@ -722,6 +879,65 @@ Paragraph`,
       ],
     },
 
+    // `heading` - `checkAfterFrontmatter` option
+    {
+      name: 'Heading: reports a heading directly after YAML front matter when the check is enabled',
+      code: `---
+title: Example
+---
+# Heading`,
+      languageOptions: { frontmatter: 'yaml' },
+      options: [{ selector: 'heading', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'heading', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: reports a heading directly after TOML front matter when the check is enabled',
+      code: `+++
+title = "Example"
++++
+# Heading`,
+      languageOptions: { frontmatter: 'toml' },
+      options: [{ selector: 'heading', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'heading', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Heading: reports a heading directly after JSON front matter when the check is enabled',
+      code: `---
+{"title": "Example"}
+---
+# Heading`,
+      languageOptions: { frontmatter: 'json' },
+      options: [{ selector: 'heading', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'heading', above: 1 },
+        },
+      ],
+    },
+
     // `list`
     {
       name: 'List: missing blank line above an unordered list and below an ordered list',
@@ -786,6 +1002,65 @@ Paragraph`,
       ],
     },
 
+    // `list` - `checkAfterFrontmatter` option
+    {
+      name: 'List: reports a list directly after YAML front matter when the check is enabled',
+      code: `---
+title: Example
+---
+- Item`,
+      languageOptions: { frontmatter: 'yaml' },
+      options: [{ selector: 'list', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 7,
+          data: { selector: 'list', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'List: reports a list directly after TOML front matter when the check is enabled',
+      code: `+++
+title = "Example"
++++
+- Item`,
+      languageOptions: { frontmatter: 'toml' },
+      options: [{ selector: 'list', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 7,
+          data: { selector: 'list', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'List: reports a list directly after JSON front matter when the check is enabled',
+      code: `---
+{"title": "Example"}
+---
+- Item`,
+      languageOptions: { frontmatter: 'json' },
+      options: [{ selector: 'list', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 7,
+          data: { selector: 'list', above: 1 },
+        },
+      ],
+    },
+
     // `math`
     {
       name: 'Math: reports a missing blank line above the opening fence by default',
@@ -822,6 +1097,71 @@ Paragraph`,
           endLine: 3,
           endColumn: 3,
           data: { selector: 'math', below: 1 },
+        },
+      ],
+    },
+
+    // `math` - `checkAfterFrontmatter` option
+    {
+      name: 'Math: reports a math block directly after YAML front matter when the check is enabled',
+      code: `---
+title: Example
+---
+$$
+x = y
+$$`,
+      languageOptions: { frontmatter: 'yaml', math: true },
+      options: [{ selector: 'math', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 3,
+          data: { selector: 'math', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Math: reports a math block directly after TOML front matter when the check is enabled',
+      code: `+++
+title = "Example"
++++
+$$
+x = y
+$$`,
+      languageOptions: { frontmatter: 'toml', math: true },
+      options: [{ selector: 'math', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 3,
+          data: { selector: 'math', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Math: reports a math block directly after JSON front matter when the check is enabled',
+      code: `---
+{"title": "Example"}
+---
+$$
+x = y
+$$`,
+      languageOptions: { frontmatter: 'json', math: true },
+      options: [{ selector: 'math', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 3,
+          data: { selector: 'math', above: 1 },
         },
       ],
     },
@@ -1908,7 +2248,7 @@ a | b
 
     // `table` - `checkAfterFrontmatter` option
     {
-      name: 'Table: front matter directly above a table',
+      name: 'Table: reports a table directly after YAML front matter when the check is enabled',
       code: `---
 title: foo
 ---
@@ -1918,7 +2258,53 @@ title: foo
       languageOptions: {
         frontmatter: 'yaml',
       },
-      options: [{ selector: 'table', above: 1 }],
+      options: [{ selector: 'table', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'table', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: reports a table directly after TOML front matter when the check is enabled',
+      code: `+++
+title = "Example"
++++
+| a | b |
+| - | - |`,
+      language: 'markdown/gfm',
+      languageOptions: {
+        frontmatter: 'toml',
+      },
+      options: [{ selector: 'table', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 10,
+          data: { selector: 'table', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Table: reports a table directly after JSON front matter when the check is enabled',
+      code: `---
+{"title": "Example"}
+---
+| a | b |
+| - | - |`,
+      language: 'markdown/gfm',
+      languageOptions: {
+        frontmatter: 'json',
+      },
+      options: [{ selector: 'table', checkAfterFrontmatter: true }],
       errors: [
         {
           messageId: 'above',
@@ -1953,6 +2339,65 @@ Conclusion`,
           endLine: 2,
           endColumn: 4,
           data: { selector: 'thematicBreak', below: 1 },
+        },
+      ],
+    },
+
+    // `thematicBreak` - `checkAfterFrontmatter` option
+    {
+      name: 'Thematic break: reports a thematic break directly after YAML front matter when the check is enabled',
+      code: `---
+title: Example
+---
+***`,
+      languageOptions: { frontmatter: 'yaml' },
+      options: [{ selector: 'thematicBreak', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 4,
+          data: { selector: 'thematicBreak', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Thematic break: reports a thematic break directly after TOML front matter when the check is enabled',
+      code: `+++
+title = "Example"
++++
+***`,
+      languageOptions: { frontmatter: 'toml' },
+      options: [{ selector: 'thematicBreak', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 4,
+          data: { selector: 'thematicBreak', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Thematic break: reports a thematic break directly after JSON front matter when the check is enabled',
+      code: `---
+{"title": "Example"}
+---
+***`,
+      languageOptions: { frontmatter: 'json' },
+      options: [{ selector: 'thematicBreak', checkAfterFrontmatter: true }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 4,
+          data: { selector: 'thematicBreak', above: 1 },
         },
       ],
     },

@@ -41,6 +41,11 @@ type RuleOptions = (
        * @default 1
        */
       below?: number | false;
+      /**
+       * Check for blank lines between front matter and the selected element.
+       * @default false
+       */
+      checkAfterFrontmatter?: boolean;
     }
 )[];
 type MessageIds = 'above' | 'below';
@@ -84,6 +89,7 @@ export default {
               selector: SELECTOR_SCHEMA,
               above: BLANK_LINE_COUNT_SCHEMA,
               below: BLANK_LINE_COUNT_SCHEMA,
+              checkAfterFrontmatter: { type: 'boolean' },
             },
             required: ['selector'],
             additionalProperties: false,
@@ -104,7 +110,7 @@ export default {
   },
 
   create(context) {
-    const { options, sourceCode } = context;
+    const { languageOptions, options, sourceCode } = context;
     const { lines } = sourceCode;
     const normalizedOptions: RuleOptions = options.length ? options : [...SELECTORS];
 
@@ -156,6 +162,7 @@ export default {
         selector,
         above = 1,
         below = 1,
+        checkAfterFrontmatter = false,
       } = typeof option === 'string' ? { selector: option } : option;
       const config = selectorConfig[selector];
 
@@ -172,17 +179,23 @@ export default {
           const start = config.getStart?.(nodeStart) ?? nodeStart;
           const nodeStartLineIndex = start.line - 1;
 
+          const [firstChild] = sourceCode.ast.children;
+          const firstLineIndex =
+            !checkAfterFrontmatter && firstChild.type === languageOptions.frontmatter
+              ? sourceCode.getLoc(firstChild).end.line
+              : 0;
+
           for (
             let i = nodeStartLineIndex - 1; // Start checking from the line above the selected element.
             i >= nodeStartLineIndex - above; // Check up to the specified number of blank lines.
             i-- // Move upwards through the lines.
           ) {
-            const line = lines[i];
-
-            // If the line is `undefined`, it means we've reached the beginning of the file.
-            if (line === undefined) {
+            // Stop at the start of the file or just after front matter.
+            if (i < firstLineIndex) {
               break;
             }
+
+            const line = lines[i];
 
             // If the line is blank, continue checking the next line. If it's not blank, report the issue.
             if (isBlankLine(line, blockquoteDepth)) {
@@ -225,12 +238,12 @@ export default {
             i <= nodeEndLineIndex + below; // Check up to the specified number of blank lines.
             i++ // Move downwards through the lines.
           ) {
-            const line = lines[i];
-
-            // If the line is `undefined`, it means we've reached the end of the file.
-            if (line === undefined) {
+            // Stop at the end of the file.
+            if (i >= lines.length) {
               break;
             }
+
+            const line = lines[i];
 
             // If the line is blank, continue checking the next line. If it's not blank, report the issue.
             if (isBlankLine(line, blockquoteDepth)) {
