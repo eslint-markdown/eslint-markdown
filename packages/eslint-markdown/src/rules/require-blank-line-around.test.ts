@@ -586,7 +586,24 @@ Paragraph`,
       ],
     },
     {
-      name: 'List: report the last item when one quoted blank line below the list is too few',
+      name: 'List: report the last item when one quoted blank line below the list is too few - `below: 1`',
+      code: `> - first
+> - last
+> # Heading`,
+      options: [{ selector: 'list', below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 9,
+          data: { selector: 'list', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'List: report the last item when one quoted blank line below the list is too few - `below: 2`',
       code: `> - first
 > - last
 >
