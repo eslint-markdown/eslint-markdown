@@ -3,18 +3,9 @@
 
 ## Rule Details
 
-This rule requires a configurable minimum number of blank lines above and below GFM tables. You can configure each side independently. A table at the beginning of a document does not need a blank line above it, and a table at the end does not need one below it.
+This rule requires a configurable minimum number of blank lines above and below selected Markdown elements. You can configure each side independently.
 
-Text directly below the table rows is parsed as part of the table, so the blank line check starts after it.
-
-::: warning Differences from `markdownlint` rule `MD058`
-
-There are two differences:
-
-- This rule does not provide an autofix, while `MD058` can fix some violations.
-- `MD058` treats a line that contains only HTML comments, such as `<!-- prettier-ignore -->`, as blank. This rule only treats whitespace-only lines (and lines with only blockquote markers inside blockquotes) as blank.
-
-:::
+An element at the beginning of a document does not need a blank line above it, and an element at the end does not need one below it.
 
 ## Examples
 
@@ -22,26 +13,134 @@ There are two differences:
 
 Examples of **incorrect** code for this rule:
 
-#### With `{ blankLineAbove: 1 }` Option
+#### Default
 
 ```md eslint-check
-<!-- eslint md/require-blank-line-around: ['error', { blankLineAbove: 1 }] -->
+<!-- eslint md/require-blank-line-around: 'error' -->
+
+Try this geometry exercise.
+## Rectangle area
+Find the area of a rectangle from its length and width.
+
+Start with these measurements.
+- Length of 4 cm
+- Width of 3 cm
+> Use the same unit for both sides.
+
+Multiply the length by the width.
+$$
+A = 4 \times 3
+$$
+The area is 12 cm².
+
+Record the result in a table.
+| Length | Width | Area   |
+| ------ | ----- | ------ |
+| 4 cm   | 3 cm  | 12 cm² |
+> Each row represents one rectangle.
+
+This completes the first calculation.
+***
+Repeat the exercise with a longer rectangle.
+```
+
+#### With `'heading'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'heading'] -->
+
+Overview
+# Heading
+Introduction
+```
+
+#### With `'list'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'list'] -->
+
+Shopping list
+- Apples
+- Oranges
+> Choose fresh fruit.
+```
+
+#### With `'math'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'math'] -->
+
+The equation is
+$$
+x = y
+$$
+Both variables have the same value.
+```
+
+#### With `'table'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'table'] -->
 
 Paragraph
 | Header | Header |
 | ------ | ------ |
 | Cell   | Cell   |
+Text parsed as a table row
+> Blockquote
 ```
 
-#### With `{ blankLineBelow: 1 }` Option
+#### With `'thematicBreak'` Selector
 
 ```md eslint-check
-<!-- eslint md/require-blank-line-around: ['error', { blankLineBelow: 1 }] -->
+<!-- eslint md/require-blank-line-around: ['error', 'thematicBreak'] -->
 
+First paragraph.
+***
+Second paragraph.
+```
+
+#### With `{ selector: 'heading', above: false }` Option
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', { selector: 'heading', above: false }] -->
+
+Introduction
+## Setup
+Installation steps
+```
+
+#### With `{ selector: 'table', below: false }` Option
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', { selector: 'table', below: false }] -->
+
+Paragraph
 | Header | Header |
 | ------ | ------ |
 | Cell   | Cell   |
 > Blockquote
+```
+
+#### With `'heading[depth=2]'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'heading[depth=2]'] -->
+
+# Guide
+Introduction
+## Setup
+Installation steps
+```
+
+#### With `'heading[depth>=3]'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'heading[depth>=3]'] -->
+
+See the example below.
+#### Example
+This is a fourth-level heading.
 ```
 
 ### :white_check_mark: Correct {#correct}
@@ -50,95 +149,196 @@ Examples of **correct** code for this rule:
 
 #### Default
 
-::: warning
-
-By default, this rule reports nothing. To use this rule, please configure the [`blankLineAbove`](#blanklineabove) or [`blankLineBelow`](#blanklinebelow) options.
-
-:::
-
 ```md eslint-check
 <!-- eslint md/require-blank-line-around: 'error' -->
 
+Try this geometry exercise.
+
+## Rectangle area
+
+Find the area of a rectangle from its length and width.
+
+Start with these measurements.
+
+- Length of 4 cm
+- Width of 3 cm
+
+> Use the same unit for both sides.
+
+Multiply the length by the width.
+
+$$
+A = 4 \times 3
+$$
+
+The area is 12 cm².
+
+Record the result in a table.
+
+| Length | Width | Area   |
+| ------ | ----- | ------ |
+| 4 cm   | 3 cm  | 12 cm² |
+
+> Each row represents one rectangle.
+
+This completes the first calculation.
+
+***
+
+Repeat the exercise with a longer rectangle.
+```
+
+#### With `'heading'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'heading'] -->
+
+Overview
+
+# Heading
+
+Introduction
+```
+
+#### With `'list'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'list'] -->
+
+Shopping list
+
+- Apples
+- Oranges
+
+> Choose fresh fruit.
+```
+
+#### With `'math'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'math'] -->
+
+The equation is
+
+$$
+x = y
+$$
+
+Both variables have the same value.
+```
+
+#### With `'table'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'table'] -->
+
 Paragraph
-| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |
-> Blockquote
-```
-
-#### With `{ blankLineAbove: 1 }` Option
-
-```md eslint-check
-<!-- eslint md/require-blank-line-around: ['error', { blankLineAbove: 1 }] -->
-
-Paragraph
-
-| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |
-```
-
-#### With `{ blankLineBelow: 1 }` Option
-
-```md eslint-check
-<!-- eslint md/require-blank-line-around: ['error', { blankLineBelow: 1 }] -->
-
-| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |
-
-> Blockquote
-```
-
-#### With `{ blankLineAbove: 1, blankLineBelow: 1 }` Options
-
-```md eslint-check
-<!-- eslint md/require-blank-line-around: ['error', { blankLineAbove: 1, blankLineBelow: 1 }] -->
-
-Paragraph
-
-| Header | Header |
-| ------ | ------ |
-| Cell   | Cell   |
-
-> Blockquote
-```
-
-Text directly below the table rows is parsed as a table row, so it is not regarded as content following the table:
-
-```md eslint-check
-<!-- eslint md/require-blank-line-around: ['error', { blankLineBelow: 1 }] -->
 
 | Header | Header |
 | ------ | ------ |
 | Cell   | Cell   |
 Text parsed as a table row
+
+> Blockquote
+```
+
+::: warning
+
+Text directly below the table rows is parsed as a table row, so the blank line goes between that row and the blockquote.
+
+:::
+
+#### With `'thematicBreak'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'thematicBreak'] -->
+
+First paragraph.
+
+***
+
+Second paragraph.
+```
+
+#### With `{ selector: 'heading', above: false }` Option
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', { selector: 'heading', above: false }] -->
+
+Introduction
+## Setup
+
+Installation steps
+```
+
+#### With `{ selector: 'table', below: false }` Option
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', { selector: 'table', below: false }] -->
+
+Paragraph
+
+| Header | Header |
+| ------ | ------ |
+| Cell   | Cell   |
+> Blockquote
+```
+
+#### With `'heading[depth=2]'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'heading[depth=2]'] -->
+
+# Guide
+Introduction
+
+## Setup
+
+Installation steps
+```
+
+#### With `'heading[depth>=3]'` Selector
+
+```md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'heading[depth>=3]'] -->
+
+See the example below.
+
+#### Example
+
+This is a fourth-level heading.
 ```
 
 ## Options
 
+Like ESLint's [`no-restricted-syntax`](https://eslint.org/docs/latest/rules/no-restricted-syntax#options), this rule accepts a list of [AST selector](https://eslint.org/docs/latest/extend/selectors) strings. The default list is shown below:
+
 ```js
-'md/require-blank-line-around': ['error', {
-  blankLineAbove: false,
-  blankLineBelow: false,
-}]
+'md/require-blank-line-around': ['error', 'heading', 'list', 'math', 'table', 'thematicBreak']
 ```
 
-### `blankLineAbove`
+Selectors match Markdown AST nodes. For example, `'heading'` selects all headings, while `'heading[depth=2]'` selects only second-level headings. Use [ESLint Code Explorer](https://explorer.eslint.org) with Markdown selected to inspect node types and properties.
 
-> Type: `number | false` / Default: `false`
+Alternatively, each option can be an object with:
 
-Require a specific number of blank lines above each table.
+- `selector` (required): The AST selector to check.
+- `above` (optional): The minimum number of blank lines above the selected element (default `1`).
+- `below` (optional): The minimum number of blank lines below the selected element (default `1`).
+- `checkAfterFrontmatter` (optional): Whether to apply the `above` check after front matter (default `false`).
 
-Set this option to `false` to disable the blank line check above tables. Set it to a positive integer to require that many blank lines before every table.
+Blank line counts must be positive integers. Set either count to `false` to disable that check. String and object options can be mixed:
 
-### `blankLineBelow`
-
-> Type: `number | false` / Default: `false`
-
-Require a specific number of blank lines below each table.
-
-Set this option to `false` to disable the blank line check below tables. Set it to a positive integer to require that many blank lines after every table.
+```js
+'md/require-blank-line-around': ['error',
+  'heading[depth=2]',
+  {
+    selector: 'table',
+    above: 1,
+    below: false,
+    checkAfterFrontmatter: false,
+  },
+]
+```
 
 ## Prior Art
 
