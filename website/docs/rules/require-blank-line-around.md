@@ -77,6 +77,10 @@ $$
 Both variables have the same value.
 ```
 
+::: tip NOTE
+The `'math'` selector requires enabling math parsing with [`languageOptions: { math: true }`](https://github.com/eslint/markdown#enabling-math-latex-in-both-commonmark-and-gfm).
+:::
+
 #### With `'table'` Selector
 
 ```md eslint-check
@@ -227,6 +231,10 @@ $$
 Both variables have the same value.
 ```
 
+::: tip NOTE
+The `'math'` selector requires enabling math parsing with [`languageOptions: { math: true }`](https://github.com/eslint/markdown#enabling-math-latex-in-both-commonmark-and-gfm).
+:::
+
 #### With `'table'` Selector
 
 ```md eslint-check
@@ -311,11 +319,17 @@ This is a fourth-level heading.
 
 ## Options
 
-Like ESLint's [`no-restricted-syntax`](https://eslint.org/docs/latest/rules/no-restricted-syntax#options), this rule accepts a list of [AST selector](https://eslint.org/docs/latest/extend/selectors) strings. The default list is shown below:
+Like ESLint's [`no-restricted-syntax`](https://eslint.org/docs/latest/rules/no-restricted-syntax#options), this rule accepts a list drawn from a limited set of [AST selector](https://eslint.org/docs/latest/extend/selectors) strings. The default list is shown below:
 
 ```js
 'md/require-blank-line-around': ['error', 'heading', 'list', 'math', 'table', 'thematicBreak']
 ```
+
+::: details Supported selectors
+
+`heading`, `list`, `math`, `table`, `thematicBreak`, `heading[depth=1]`, `heading[depth=2]`, `heading[depth=3]`, `heading[depth=4]`, `heading[depth=5]`, `heading[depth=6]`, `heading[depth<1]`, `heading[depth<2]`, `heading[depth<3]`, `heading[depth<4]`, `heading[depth<5]`, `heading[depth<6]`, `heading[depth<=1]`, `heading[depth<=2]`, `heading[depth<=3]`, `heading[depth<=4]`, `heading[depth<=5]`, `heading[depth<=6]`, `heading[depth>1]`, `heading[depth>2]`, `heading[depth>3]`, `heading[depth>4]`, `heading[depth>5]`, `heading[depth>6]`, `heading[depth>=1]`, `heading[depth>=2]`, `heading[depth>=3]`, `heading[depth>=4]`, `heading[depth>=5]`, `heading[depth>=6]`
+
+:::
 
 Selectors match Markdown AST nodes. For example, `'heading'` selects all headings, while `'heading[depth=2]'` selects only second-level headings. Use [ESLint Code Explorer](https://explorer.eslint.org) with Markdown selected to inspect node types and properties.
 
