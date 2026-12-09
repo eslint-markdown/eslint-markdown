@@ -40,6 +40,16 @@ Some code here.
 \`\`\``,
     },
     {
+      name: 'Ignores constructor as an unknown language identifier',
+      code: `\`\`\`constructor
+\`\`\``,
+    },
+    {
+      name: 'Ignores __proto__ as an unknown language identifier',
+      code: `\`\`\`__proto__
+\`\`\``,
+    },
+    {
       name: 'Shorthand lang identifier - 1',
       code: `\`\`\`js
 const foo = 'bar';
@@ -645,6 +655,42 @@ const foo = 'bar';
           },
         },
       ],
+    },
+    {
+      name: 'Shortens constructor when an explicit override is configured',
+      code: `\`\`\`constructor
+\`\`\``,
+      output: `\`\`\`ctor
+\`\`\``,
+      errors: [
+        {
+          messageId: 'codeLangShorthand',
+          data: { lang: 'constructor', langShorthand: 'ctor' },
+          line: 1,
+          column: 4,
+          endLine: 1,
+          endColumn: 15,
+        },
+      ],
+      options: [{ override: { constructor: 'ctor' } }],
+    },
+    {
+      name: 'Shortens __proto__ when an explicit override is configured',
+      code: `\`\`\`__proto__
+\`\`\``,
+      output: `\`\`\`proto
+\`\`\``,
+      errors: [
+        {
+          messageId: 'codeLangShorthand',
+          data: { lang: '__proto__', langShorthand: 'proto' },
+          line: 1,
+          column: 4,
+          endLine: 1,
+          endColumn: 13,
+        },
+      ],
+      options: [{ override: { ['__proto__']: 'proto' } }],
     },
   ],
 });
