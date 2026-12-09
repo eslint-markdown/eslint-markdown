@@ -340,6 +340,10 @@ Blank line counts must be positive integers. Set either count to `false` to disa
 ]
 ```
 
+## When Not To Use It
+
+You can disable this rule if your style guide does not require blank lines around Markdown elements.
+
 ## Prior Art
 
 - [`MD022` - Headings should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md022.md#md022---headings-should-be-surrounded-by-blank-lines)
