@@ -64,6 +64,7 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@lumir/typescript7": "npm:typescript@7.0.2",
     "@types/node": "~20.19.43",
     "@vitest/coverage-v8": "^4.1.12",
     "editorconfig-checker": "^6.2.0",
@@ -75,7 +76,7 @@
     "lint-staged": "^16.4.0",
     "npm-run-all2": "^8.0.4",
     "prettier": "^3.10.2",
-    "typescript": "^6.0.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vitest": "^4.1.12"
   }
 }
