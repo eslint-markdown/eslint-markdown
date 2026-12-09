@@ -30,6 +30,7 @@ export default function recommended(plugin: ESLint.Plugin) {
     language: 'markdown/gfm',
     rules: {
       'md/code-lang-shorthand': 'error',
+      'md/no-blockquote-blank-line': 'error',
       'md/no-control-character': 'error',
       'md/no-curly-quote': 'error',
       'md/no-double-space': 'error',
