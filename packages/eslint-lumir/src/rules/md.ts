@@ -98,6 +98,12 @@ export const mdRules = {
   'md/consistent-unordered-list-style': ['error', { style: '-' }],
 
   /**
+   * Disallow blank lines between consecutive blockquotes.
+   * @see https://eslint-markdown.lumir.page/docs/rules/no-blockquote-blank-line
+   */
+  'md/no-blockquote-blank-line': 'error',
+
+  /**
    * Disallow consecutive blank lines.
    * @see https://eslint-markdown.lumir.page/docs/rules/no-consecutive-blank-line
    */
