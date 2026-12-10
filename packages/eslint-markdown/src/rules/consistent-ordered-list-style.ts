@@ -100,7 +100,7 @@ export default {
       endOffset: number;
       endColumn: number;
       number: number;
-      paddingChar: '0' | ' ';
+      zeroPaddingWidth: number;
     }[][] = [];
 
     return {
@@ -122,7 +122,7 @@ export default {
           endOffset: nodeStartOffset + orderedListPrefix.length,
           endColumn: start.column + orderedListPrefix.length,
           number: Number(orderedListPrefix),
-          paddingChar: match.groups?.padding ? '0' : ' ',
+          zeroPaddingWidth: match.groups?.padding ? orderedListPrefix.length : 0,
         });
       },
 
@@ -132,11 +132,10 @@ export default {
         const [firstOrderedListPrefix, secondOrderedListPrefix] = orderedListPrefixes;
         const hasMultipleItems = orderedListPrefixes.length > 1;
         const isRightAligned =
-          (hasMultipleItems || firstOrderedListPrefix.paddingChar === '0') &&
+          hasMultipleItems &&
           orderedListPrefixes.every(
             ({ endColumn }) => endColumn === firstOrderedListPrefix.endColumn,
           );
-        const padding = isRightAligned ? firstOrderedListPrefix.paddingChar : '';
 
         let orderedListStyle = style;
 
@@ -158,9 +157,9 @@ export default {
 
         for (const { startOffset, endOffset, number } of orderedListPrefixes) {
           if (number !== expectedOrderedListPrefixNumber) {
-            const expectedOrderedListPrefix = String(
-              expectedOrderedListPrefixNumber,
-            ).padStart(endOffset - startOffset, padding);
+            const expectedOrderedListPrefix = String(expectedOrderedListPrefixNumber)
+              .padStart(firstOrderedListPrefix.zeroPaddingWidth, '0')
+              .padStart(isRightAligned ? endOffset - startOffset : 0, ' ');
 
             context.report({
               loc: {
