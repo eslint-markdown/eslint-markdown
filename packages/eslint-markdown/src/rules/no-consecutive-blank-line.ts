@@ -29,6 +29,11 @@ type RuleOptions = [
      */
     max: number;
     /**
+     * `true` allows consecutive blank lines in blockquotes.
+     * @default true
+     */
+    skipBlockquote: boolean;
+    /**
      * `true` allows consecutive blank lines in all code blocks, while `string[]` allows consecutive blank lines only in code blocks for the specified languages.
      * @default true
      */
@@ -70,6 +75,9 @@ export default {
             type: 'integer',
             minimum: 1,
           },
+          skipBlockquote: {
+            type: 'boolean',
+          },
           skipCode: {
             oneOf: [
               {
@@ -95,6 +103,7 @@ export default {
     defaultOptions: [
       {
         max: 1,
+        skipBlockquote: true,
         skipCode: true,
         skipMath: true,
       },
@@ -108,12 +117,24 @@ export default {
 
   create(context) {
     const { options, sourceCode } = context;
-    const [{ max, skipCode, skipMath }] = options;
+    const [{ max, skipBlockquote, skipCode, skipMath }] = options;
     const { lines, text } = sourceCode;
 
     const skipRanges = new SkipRanges();
+    const blockquoteDepthAtLine: number[] = [];
+    let blockquoteDepth = -1; // Depth 0 is the outermost blockquote.
 
     return {
+      blockquote(node) {
+        if (skipBlockquote) return;
+        blockquoteDepthAtLine[sourceCode.getLoc(node).start.line] = ++blockquoteDepth;
+      },
+
+      'blockquote:exit'(node) {
+        if (skipBlockquote) return;
+        blockquoteDepthAtLine[sourceCode.getLoc(node).end.line + 1] = --blockquoteDepth;
+      },
+
       code(node) {
         if (
           Array.isArray(skipCode) ? node.lang && skipCode.includes(node.lang) : skipCode
@@ -138,9 +159,15 @@ export default {
             column: 1,
           } as const;
 
+          const depth = blockquoteDepthAtLine[startLoc.line];
+          if (depth !== undefined) {
+            blockquoteDepth = depth;
+            consecutiveBlankLineCount = 0;
+          }
+
           if (
             skipRanges.includes(sourceCode.getIndexFromLoc(startLoc)) ||
-            !isBlankLine(lines[currentLineIdx])
+            !isBlankLine(lines[currentLineIdx], blockquoteDepth)
           ) {
             consecutiveBlankLineCount = 0;
           } else {
