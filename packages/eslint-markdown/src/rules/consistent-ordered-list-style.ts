@@ -46,7 +46,7 @@ const ORDERED_LIST_STYLE = ['one', 'ordered', 'zero'] as const;
  * Ordered list start numbers must be nine digits or less.
  * @see https://spec.commonmark.org/0.31.2/#example-265
  */
-const orderedListPrefixRegex = /^\d{1,9}/u;
+const orderedListPrefixRegex = /^(?:(?<padding>0)\d{1,8}|\d{1,9})/u;
 
 // --------------------------------------------------------------------------------
 // Rule Definition
@@ -100,6 +100,7 @@ export default {
       endOffset: number;
       endColumn: number;
       number: number;
+      paddingChar: '0' | ' ';
     }[][] = [];
 
     return {
@@ -121,6 +122,7 @@ export default {
           endOffset: nodeStartOffset + orderedListPrefix.length,
           endColumn: start.column + orderedListPrefix.length,
           number: Number(orderedListPrefix),
+          paddingChar: match.groups?.padding ? '0' : ' ',
         });
       },
 
@@ -130,13 +132,11 @@ export default {
         const [firstOrderedListPrefix, secondOrderedListPrefix] = orderedListPrefixes;
         const hasMultipleItems = orderedListPrefixes.length > 1;
         const isRightAligned =
-          hasMultipleItems &&
+          (hasMultipleItems || firstOrderedListPrefix.paddingChar === '0') &&
           orderedListPrefixes.every(
             ({ endColumn }) => endColumn === firstOrderedListPrefix.endColumn,
           );
-        const paddingChar =
-          sourceCode.text[firstOrderedListPrefix.startOffset] === '0' ? '0' : ' ';
-        const padding = isRightAligned ? paddingChar : '';
+        const padding = isRightAligned ? firstOrderedListPrefix.paddingChar : '';
 
         let orderedListStyle = style;
 
