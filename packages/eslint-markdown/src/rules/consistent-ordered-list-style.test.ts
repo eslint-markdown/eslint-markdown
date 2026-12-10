@@ -153,6 +153,7 @@ Paragraph
     {
       name: '`one-or-ordered` style - single item does not start with `1`',
       code: '2. First',
+      output: '1. First',
       errors: [
         {
           messageId: 'style',
@@ -167,6 +168,8 @@ Paragraph
     {
       name: '`one-or-ordered` style - infers `one` from the second prefix',
       code: `2. First
+1. Second`,
+      output: `1. First
 1. Second`,
       errors: [
         {
@@ -184,6 +187,9 @@ Paragraph
       code: `0. First
 0. Second
 0. Third`,
+      output: `0. First
+1. Second
+2. Third`,
       errors: [
         {
           messageId: 'style',
@@ -208,6 +214,9 @@ Paragraph
       code: `1. First
 3. Second
 4. Third`,
+      output: `1. First
+2. Second
+3. Third`,
       errors: [
         {
           messageId: 'style',
@@ -232,6 +241,9 @@ Paragraph
       code: `1. First
 1. Second
 2. Third`,
+      output: `1. First
+1. Second
+1. Third`,
       errors: [
         {
           messageId: 'style',
@@ -249,6 +261,10 @@ Paragraph
     1. Nested first
     3. Nested second
 1. Outer second`,
+      output: `1. Outer first
+    1. Nested first
+    2. Nested second
+1. Outer second`,
       errors: [
         {
           messageId: 'style',
@@ -265,6 +281,7 @@ Paragraph
     {
       name: '`one` style - single item does not start with `1`',
       code: '2. First',
+      output: '1. First',
       options: [{ style: 'one' }],
       errors: [
         {
@@ -282,6 +299,9 @@ Paragraph
       code: `1. First
 2. Second
 3. Third`,
+      output: `1. First
+1. Second
+1. Third`,
       options: [{ style: 'one' }],
       errors: [
         {
@@ -306,6 +326,8 @@ Paragraph
       name: '`one` style - multi-digit prefixes report the entire number',
       code: `1. First
 10. Second`,
+      output: `1. First
+1. Second`,
       options: [{ style: 'one' }],
       errors: [
         {
@@ -323,6 +345,7 @@ Paragraph
     {
       name: '`ordered` style - single item does not start with `1`',
       code: '0. First',
+      output: '1. First',
       options: [{ style: 'ordered' }],
       errors: [
         {
@@ -340,6 +363,9 @@ Paragraph
       code: `1. First
 1. Second
 1. Third`,
+      output: `1. First
+2. Second
+3. Third`,
       options: [{ style: 'ordered' }],
       errors: [
         {
@@ -364,6 +390,8 @@ Paragraph
       name: '`ordered` style - single item does not start with `1`',
       code: `2. hi
 3. hi`,
+      output: `1. hi
+2. hi`,
       options: [{ style: 'ordered' }],
       errors: [
         {
@@ -390,6 +418,10 @@ Paragraph
     1. Nested first
     3. Nested second
 1. Outer second`,
+      output: `1. Outer first
+    1. Nested first
+    2. Nested second
+2. Outer second`,
       options: [{ style: 'ordered' }],
       errors: [
         {
@@ -414,6 +446,8 @@ Paragraph
       name: '`ordered` style - Ordered lists in blockquotes report the prefix location',
       code: `> 1. First
 > 3. Second`,
+      output: `> 1. First
+> 2. Second`,
       errors: [
         {
           messageId: 'style',
@@ -425,11 +459,48 @@ Paragraph
         },
       ],
     },
+    {
+      name: '`ordered` style - preserves leading zeros and parenthesis delimiters',
+      code: `01) First
+09) Second`,
+      output: `01) First
+02) Second`,
+      options: [{ style: 'ordered' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 3,
+          data: { style: 'ordered' },
+        },
+      ],
+    },
+    {
+      name: '`ordered` style - preserves right-aligned markers',
+      code: ` 1. First
+10. Second`,
+      output: ` 1. First
+ 2. Second`,
+      options: [{ style: 'ordered' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 3,
+          data: { style: 'ordered' },
+        },
+      ],
+    },
 
     // `zero` style
     {
       name: '`zero` style - single item does not start with `0`',
       code: '1. First',
+      output: '0. First',
       options: [{ style: 'zero' }],
       errors: [
         {
@@ -447,6 +518,9 @@ Paragraph
       code: `0. First
 1. Second
 2. Third`,
+      output: `0. First
+0. Second
+0. Third`,
       options: [{ style: 'zero' }],
       errors: [
         {

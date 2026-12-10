@@ -3,8 +3,6 @@
  * @author Ga eun Lee(tooth-is-silver)
  */
 
-// TODO: add auto-fix
-
 // --------------------------------------------------------------------------------
 // Import
 // --------------------------------------------------------------------------------
@@ -68,6 +66,8 @@ export default {
       stylistic: true,
     },
 
+    fixable: 'code',
+
     schema: [
       {
         type: 'object',
@@ -98,6 +98,7 @@ export default {
     const orderedListPrefixesStack: {
       startOffset: number;
       endOffset: number;
+      endColumn: number;
       number: number;
     }[][] = [];
 
@@ -108,6 +109,7 @@ export default {
 
       'list[ordered=true] > listItem'(node: ListItem) {
         const [nodeStartOffset] = sourceCode.getRange(node);
+        const { start } = sourceCode.getLoc(node);
 
         // `match` is never `null` because this visitor only runs for
         // ordered list items, whose source text starts with a numeric marker.
@@ -117,6 +119,7 @@ export default {
         orderedListPrefixesStack[orderedListPrefixesStack.length - 1].push({
           startOffset: nodeStartOffset,
           endOffset: nodeStartOffset + orderedListPrefix.length,
+          endColumn: start.column + orderedListPrefix.length,
           number: Number(orderedListPrefix),
         });
       },
@@ -126,6 +129,14 @@ export default {
         const orderedListPrefixes = orderedListPrefixesStack.pop()!;
         const [firstOrderedListPrefix, secondOrderedListPrefix] = orderedListPrefixes;
         const hasMultipleItems = orderedListPrefixes.length > 1;
+        const isRightAligned =
+          hasMultipleItems &&
+          orderedListPrefixes.every(
+            ({ endColumn }) => endColumn === firstOrderedListPrefix.endColumn,
+          );
+        const paddingChar =
+          sourceCode.text[firstOrderedListPrefix.startOffset] === '0' ? '0' : ' ';
+        const padding = isRightAligned ? paddingChar : '';
 
         let orderedListStyle = style;
 
@@ -147,6 +158,10 @@ export default {
 
         for (const { startOffset, endOffset, number } of orderedListPrefixes) {
           if (number !== expectedOrderedListPrefixNumber) {
+            const expectedOrderedListPrefix = String(
+              expectedOrderedListPrefixNumber,
+            ).padStart(endOffset - startOffset, padding);
+
             context.report({
               loc: {
                 start: sourceCode.getLocFromIndex(startOffset),
@@ -157,6 +172,13 @@ export default {
 
               data: {
                 style: orderedListStyle,
+              },
+
+              fix(fixer) {
+                return fixer.replaceTextRange(
+                  [startOffset, endOffset],
+                  expectedOrderedListPrefix,
+                );
               },
             });
           }
