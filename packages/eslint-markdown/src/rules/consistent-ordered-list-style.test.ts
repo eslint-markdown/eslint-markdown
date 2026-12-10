@@ -479,10 +479,8 @@ Paragraph
     },
     {
       name: '`ordered` style - preserves right-aligned markers',
-      code: ` 1. First
-10. Second`,
-      output: ` 1. First
- 2. Second`,
+      code: ' 1. First\n10. Second',
+      output: ' 1. First\n 2. Second',
       options: [{ style: 'ordered' }],
       errors: [
         {

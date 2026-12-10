@@ -1,6 +1,5 @@
 {
   "Exclude": [
-    "packages/eslint-markdown/src/rules/consistent-ordered-list-style.test.ts",
     "website/docs/rules/no-control-character.md",
     "website/docs/rules/no-irregular-whitespace.md"
   ]
