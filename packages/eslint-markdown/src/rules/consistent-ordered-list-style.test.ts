@@ -305,6 +305,30 @@ Paragraph
       ],
     },
     {
+      name: '`one-or-ordered` style - uses the first prefix width when renumbering an unpadded item',
+      code: ' 01. First\n 03. Second\n100. Third',
+      // The `output` differs from `markdownlint`, but I believe this fix is more accurate.
+      output: ' 01. First\n 02. Second\n 03. Third',
+      errors: [
+        {
+          messageId: 'style',
+          line: 2,
+          column: 2,
+          endLine: 2,
+          endColumn: 4,
+          data: { style: 'ordered' },
+        },
+        {
+          messageId: 'style',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { style: 'ordered' },
+        },
+      ],
+    },
+    {
       name: '`one-or-ordered` style - removes leading zeros when renumbering after an unpadded first item',
       code: `1. First
 009. Second`,
