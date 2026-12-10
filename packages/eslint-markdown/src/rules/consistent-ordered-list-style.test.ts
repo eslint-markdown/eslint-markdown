@@ -563,6 +563,22 @@ Paragraph
       ],
     },
     {
+      name: '`ordered` style - preserves both leading zeros and right alignment when shortening a marker',
+      code: ' 01. First\n100. Second',
+      output: ' 01. First\n 02. Second',
+      options: [{ style: 'ordered' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { style: 'ordered' },
+        },
+      ],
+    },
+    {
       name: '`ordered` style - preserves space padding in a list starting at zero',
       code: ' 0. First\n10. Second',
       // The `output` differs from `markdownlint`, but I believe this fix is more accurate.
