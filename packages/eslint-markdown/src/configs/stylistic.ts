@@ -44,6 +44,8 @@ export default function stylistic(plugin: ESLint.Plugin) {
       'md/no-multiple-list-space': 'error',
       'md/no-tab': 'error',
       'md/no-trailing-heading-punctuation': 'error',
+      'md/require-blank-line-around': 'error',
+      'md/require-eol-last': 'error',
     },
   } as const satisfies Linter.Config;
 }

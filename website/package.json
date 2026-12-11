@@ -15,14 +15,14 @@
   },
   "devDependencies": {
     "@eslint/config-inspector": "^3.5.0",
-    "@next/eslint-plugin-next": "^16.4.4",
+    "@next/eslint-plugin-next": "^16.5.1",
     "@shikijs/transformers": "^3.20.0",
     "@shikijs/vitepress-twoslash": "^3.20.0",
-    "eslint-lumir": "^0.22.0",
-    "eslint-markdown": "^0.22.0",
-    "eslint-markdown-parser": "^0.22.0",
+    "eslint-lumir": "^0.25.0",
+    "eslint-markdown": "^0.25.0",
+    "eslint-markdown-parser": "^0.25.0",
     "twoslash-eslint": "^0.3.4",
     "vitepress": "2.0.0-alpha.17",
-    "vitepress-plugin-group-icons": "^1.8.1"
+    "vitepress-plugin-group-icons": "^1.8.2"
   }
 }

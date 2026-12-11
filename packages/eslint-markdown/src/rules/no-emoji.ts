@@ -37,7 +37,7 @@ type RuleOptions = [
     style: 'emoji' | 'gemoji';
   },
 ];
-type MessageIds = 'noEmoji';
+type MessageIds = 'noEmoji' | 'suggestRemove';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -63,6 +63,8 @@ export default {
       recommended: false,
       stylistic: false,
     },
+
+    hasSuggestions: true,
 
     schema: [
       {
@@ -92,6 +94,7 @@ export default {
 
     messages: {
       noEmoji: 'Emojis are not allowed.',
+      suggestRemove: 'Remove emoji `{{ emoji }}`.',
     },
   },
 
@@ -121,6 +124,18 @@ export default {
             },
 
             messageId: 'noEmoji',
+
+            suggest: [
+              {
+                messageId: 'suggestRemove',
+
+                data: { emoji },
+
+                fix(fixer) {
+                  return fixer.removeRange([startOffset, endOffset]);
+                },
+              },
+            ],
           });
         }
       },

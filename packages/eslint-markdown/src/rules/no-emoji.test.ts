@@ -104,6 +104,13 @@ ruleTester('no-emoji', rule, {
           column: 8,
           endLine: 1,
           endColumn: 10,
+          suggestions: [
+            {
+              output: 'Hello, !',
+              messageId: 'suggestRemove',
+              data: { emoji: '😊' },
+            },
+          ],
         },
       ],
     },
@@ -118,6 +125,13 @@ ruleTester('no-emoji', rule, {
           column: 8,
           endLine: 1,
           endColumn: 13,
+          suggestions: [
+            {
+              output: 'Hello, !',
+              messageId: 'suggestRemove',
+              data: { emoji: '🙇‍♂️' },
+            },
+          ],
         },
       ],
     },
@@ -133,6 +147,14 @@ ruleTester('no-emoji', rule, {
           column: 5,
           endLine: 1,
           endColumn: 7,
+          suggestions: [
+            {
+              output: `Hi,\u0020
+🦄!`,
+              messageId: 'suggestRemove',
+              data: { emoji: '😊' },
+            },
+          ],
         },
         {
           messageId: 'noEmoji',
@@ -140,6 +162,14 @@ ruleTester('no-emoji', rule, {
           column: 1,
           endLine: 2,
           endColumn: 3,
+          suggestions: [
+            {
+              output: `Hi, 😊
+!`,
+              messageId: 'suggestRemove',
+              data: { emoji: '🦄' },
+            },
+          ],
         },
       ],
     },
@@ -154,6 +184,14 @@ ruleTester('no-emoji', rule, {
           column: 5,
           endLine: 1,
           endColumn: 7,
+          suggestions: [
+            {
+              output: `Hi,\u0020
+  🦄!`,
+              messageId: 'suggestRemove',
+              data: { emoji: '😊' },
+            },
+          ],
         },
         {
           messageId: 'noEmoji',
@@ -161,6 +199,14 @@ ruleTester('no-emoji', rule, {
           column: 3,
           endLine: 2,
           endColumn: 5,
+          suggestions: [
+            {
+              output: `Hi, 😊
+  !`,
+              messageId: 'suggestRemove',
+              data: { emoji: '🦄' },
+            },
+          ],
         },
       ],
     },
@@ -182,6 +228,13 @@ ruleTester('no-emoji', rule, {
           column: 15,
           endLine: 1,
           endColumn: 17,
+          suggestions: [
+            {
+              output: 'Hello, 😄 and !',
+              messageId: 'suggestRemove',
+              data: { emoji: '🦄' },
+            },
+          ],
         },
       ],
     },
@@ -201,6 +254,13 @@ ruleTester('no-emoji', rule, {
           column: 8,
           endLine: 1,
           endColumn: 10,
+          suggestions: [
+            {
+              output: 'Hello, !',
+              messageId: 'suggestRemove',
+              data: { emoji: '😃' },
+            },
+          ],
         },
       ],
     },
@@ -220,6 +280,13 @@ ruleTester('no-emoji', rule, {
           column: 8,
           endLine: 1,
           endColumn: 15,
+          suggestions: [
+            {
+              output: 'Hello, !',
+              messageId: 'suggestRemove',
+              data: { emoji: ':smile:' },
+            },
+          ],
         },
       ],
     },
@@ -239,6 +306,13 @@ ruleTester('no-emoji', rule, {
           column: 1,
           endLine: 1,
           endColumn: 8,
+          suggestions: [
+            {
+              output: ':+1:',
+              messageId: 'suggestRemove',
+              data: { emoji: ':smile:' },
+            },
+          ],
         },
         {
           messageId: 'noEmoji',
@@ -246,12 +320,20 @@ ruleTester('no-emoji', rule, {
           column: 8,
           endLine: 1,
           endColumn: 12,
+          suggestions: [
+            {
+              output: ':smile:',
+              messageId: 'suggestRemove',
+              data: { emoji: ':+1:' },
+            },
+          ],
         },
       ],
     },
     {
       name: "`style: 'gemoji'`: Disallow multi-line emoji shortcodes",
-      code: `Hi, :smile:\n  :+1:!`,
+      code: `Hi, :smile:
+  :+1:!`,
       options: [
         {
           style: 'gemoji',
@@ -264,6 +346,14 @@ ruleTester('no-emoji', rule, {
           column: 5,
           endLine: 1,
           endColumn: 12,
+          suggestions: [
+            {
+              output: `Hi,\u0020
+  :+1:!`,
+              messageId: 'suggestRemove',
+              data: { emoji: ':smile:' },
+            },
+          ],
         },
         {
           messageId: 'noEmoji',
@@ -271,6 +361,14 @@ ruleTester('no-emoji', rule, {
           column: 3,
           endLine: 2,
           endColumn: 7,
+          suggestions: [
+            {
+              output: `Hi, :smile:
+  !`,
+              messageId: 'suggestRemove',
+              data: { emoji: ':+1:' },
+            },
+          ],
         },
       ],
     },
@@ -290,6 +388,13 @@ ruleTester('no-emoji', rule, {
           column: 20,
           endLine: 1,
           endColumn: 24,
+          suggestions: [
+            {
+              output: 'Hello, :smile: and !',
+              messageId: 'suggestRemove',
+              data: { emoji: ':+1:' },
+            },
+          ],
         },
       ],
     },
