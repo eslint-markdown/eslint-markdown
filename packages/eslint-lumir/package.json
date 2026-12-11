@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "eslint-lumir",
-  "version": "0.24.0",
+  "version": "0.25.0",
   "type": "module",
   "sideEffects": false,
   "description": "Lumir's ESLint config preset",
@@ -145,14 +145,14 @@
     "@eslint/markdown": "^9.0.0",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "eslint-markdown": "^0.24.0",
+    "eslint-markdown": "^0.25.0",
     "eslint-plugin-import-lite": "^0.6.0",
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-n": "^18.6.0",
     "globals": "^17.15.0"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.5.0",
+    "@next/eslint-plugin-next": "^16.5.1",
     "@types/aria-query": "^5.0.4",
     "@typescript-eslint/utils": "^8.74.0",
     "eslint": "^10.15.0"

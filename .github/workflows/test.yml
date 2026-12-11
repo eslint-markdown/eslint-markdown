@@ -40,14 +40,24 @@ jobs:
           - 9.x
           - 8.x
         exclude:
+          # Node.js
           - runner-image: macos-latest
             node-version: 22.13.0
+          - runner-image: macos-latest
+            node-version: 20.x
           - runner-image: macos-latest
             node-version: 20.19.0
           - runner-image: windows-latest
             node-version: 22.13.0
           - runner-image: windows-latest
+            node-version: 20.x
+          - runner-image: windows-latest
             node-version: 20.19.0
+          # ESLint
+          - runner-image: macos-latest
+            eslint-version: 9.x
+          - runner-image: windows-latest
+            eslint-version: 9.x
         include:
           - runner-image: ubuntu-latest
             node-version: 26.x # TODO: Temporary fix for `latest` tag
