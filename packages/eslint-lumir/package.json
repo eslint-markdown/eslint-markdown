@@ -152,7 +152,7 @@
     "globals": "^17.15.0"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.5.0",
+    "@next/eslint-plugin-next": "^16.5.1",
     "@types/aria-query": "^5.0.4",
     "@typescript-eslint/utils": "^8.74.0",
     "eslint": "^10.15.0"
