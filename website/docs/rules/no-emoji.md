@@ -112,6 +112,10 @@ Specifies which style of emojis to disallow.
 - `'emoji'`: Disallows raw Unicode emojis (e.g. `😃`).
 - `'gemoji'`: Disallows shortcode style emojis (e.g. `:smiley:`).
 
+## Suggestion
+
+This rule provides suggestions to remove each reported emoji or shortcode.
+
 ## Limitations
 
 The `'emoji'` style uses `/\p{RGI_Emoji}/gv` internally to match emojis. Unicode property escapes rely on the Unicode data/version supported by the runtime, so matches can vary across environments. Also, `RGI_Emoji` targets only Unicode's "Recommended for General Interchange" emoji set, so it may not match some non-RGI or emoji-like sequences.

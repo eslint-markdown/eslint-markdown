@@ -141,6 +141,10 @@ When `style` is set to `'ordered'`, the rule requires prefixes to increase seque
 
 When `style` is set to `'zero'`, the rule requires every prefix to be `0`.
 
+## Fix
+
+This rule fixes list numbering to match the configured style.
+
 ## Prior Art
 
 - [`MD029` - Ordered list item prefix](https://github.com/DavidAnson/markdownlint/blob/main/doc/md029.md#md029---ordered-list-item-prefix)

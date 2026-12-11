@@ -174,6 +174,12 @@ export const mdRules = {
   'md/no-multiple-atx-heading-space': ['error', { checkClosedHeading: true }],
 
   /**
+   * Disallow multiple spaces around link text.
+   * @see https://eslint-markdown.lumir.page/docs/rules/no-multiple-link-space
+   */
+  'md/no-multiple-link-space': 'error',
+
+  /**
    * Disallow dollar signs before commands without showing output.
    * @see https://eslint-markdown.lumir.page/docs/rules/no-shell-dollar
    */
@@ -206,10 +212,22 @@ export const mdRules = {
   'md/no-url-trailing-slash': 'off',
 
   /**
+   * Require blank lines around selected elements.
+   * @see https://eslint-markdown.lumir.page/docs/rules/require-blank-line-around
+   */
+  'md/require-blank-line-around': 'error',
+
+  /**
    * Enforce the use of capital letters at the beginning of sentences.
    * @see https://eslint-markdown.lumir.page/docs/rules/require-capitalization
    */
   'md/require-capitalization': 'off',
+
+  /**
+   * Require or disallow a newline at the end of files.
+   * @see https://eslint-markdown.lumir.page/docs/rules/require-eol-last
+   */
+  'md/require-eol-last': 'error',
 
   /**
    * Enforce the use of heading IDs.

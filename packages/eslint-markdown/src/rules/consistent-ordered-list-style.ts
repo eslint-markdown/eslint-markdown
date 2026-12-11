@@ -3,8 +3,6 @@
  * @author Ga eun Lee(tooth-is-silver)
  */
 
-// TODO: add auto-fix
-
 // --------------------------------------------------------------------------------
 // Import
 // --------------------------------------------------------------------------------
@@ -48,7 +46,7 @@ const ORDERED_LIST_STYLE = ['one', 'ordered', 'zero'] as const;
  * Ordered list start numbers must be nine digits or less.
  * @see https://spec.commonmark.org/0.31.2/#example-265
  */
-const orderedListPrefixRegex = /^\d{1,9}/u;
+const orderedListPrefixRegex = /^(?:(?<padding>0)\d{1,8}|\d{1,9})/u;
 
 // --------------------------------------------------------------------------------
 // Rule Definition
@@ -67,6 +65,8 @@ export default {
       recommended: false,
       stylistic: true,
     },
+
+    fixable: 'code',
 
     schema: [
       {
@@ -98,7 +98,9 @@ export default {
     const orderedListPrefixesStack: {
       startOffset: number;
       endOffset: number;
+      endColumn: number;
       number: number;
+      zeroPaddingWidth: number;
     }[][] = [];
 
     return {
@@ -108,6 +110,7 @@ export default {
 
       'list[ordered=true] > listItem'(node: ListItem) {
         const [nodeStartOffset] = sourceCode.getRange(node);
+        const { start } = sourceCode.getLoc(node);
 
         // `match` is never `null` because this visitor only runs for
         // ordered list items, whose source text starts with a numeric marker.
@@ -117,7 +120,9 @@ export default {
         orderedListPrefixesStack[orderedListPrefixesStack.length - 1].push({
           startOffset: nodeStartOffset,
           endOffset: nodeStartOffset + orderedListPrefix.length,
+          endColumn: start.column + orderedListPrefix.length,
           number: Number(orderedListPrefix),
+          zeroPaddingWidth: match.groups?.padding ? orderedListPrefix.length : 0,
         });
       },
 
@@ -126,6 +131,11 @@ export default {
         const orderedListPrefixes = orderedListPrefixesStack.pop()!;
         const [firstOrderedListPrefix, secondOrderedListPrefix] = orderedListPrefixes;
         const hasMultipleItems = orderedListPrefixes.length > 1;
+        const isRightAligned =
+          hasMultipleItems &&
+          orderedListPrefixes.every(
+            ({ endColumn }) => endColumn === firstOrderedListPrefix.endColumn,
+          );
 
         let orderedListStyle = style;
 
@@ -147,6 +157,10 @@ export default {
 
         for (const { startOffset, endOffset, number } of orderedListPrefixes) {
           if (number !== expectedOrderedListPrefixNumber) {
+            const expectedOrderedListPrefix = String(expectedOrderedListPrefixNumber)
+              .padStart(firstOrderedListPrefix.zeroPaddingWidth, '0')
+              .padStart(isRightAligned ? endOffset - startOffset : 0, ' ');
+
             context.report({
               loc: {
                 start: sourceCode.getLocFromIndex(startOffset),
@@ -157,6 +171,13 @@ export default {
 
               data: {
                 style: orderedListStyle,
+              },
+
+              fix(fixer) {
+                return fixer.replaceTextRange(
+                  [startOffset, endOffset],
+                  expectedOrderedListPrefix,
+                );
               },
             });
           }

@@ -29,11 +29,14 @@ import noGitConflictMarker from './no-git-conflict-marker.js';
 import noIrregularDash from './no-irregular-dash.js';
 import noIrregularWhitespace from './no-irregular-whitespace.js';
 import noMultipleAtxHeadingSpace from './no-multiple-atx-heading-space.js';
+import noMultipleLinkSpace from './no-multiple-link-space.js';
 import noShellDollar from './no-shell-dollar.js';
 import noTab from './no-tab.js';
 import noTrailingHeadingPunctuation from './no-trailing-heading-punctuation.js';
 import noUrlTrailingSlash from './no-url-trailing-slash.js';
+import requireBlankLineAround from './require-blank-line-around.js';
 import requireCapitalization from './require-capitalization.js';
+import requireEolLast from './require-eol-last.js';
 import requireHeadingId from './require-heading-id.js';
 import requireImageTitle from './require-image-title.js';
 import requireLinkTitle from './require-link-title.js';
@@ -63,11 +66,14 @@ export default {
   'no-irregular-dash': noIrregularDash,
   'no-irregular-whitespace': noIrregularWhitespace,
   'no-multiple-atx-heading-space': noMultipleAtxHeadingSpace,
+  'no-multiple-link-space': noMultipleLinkSpace,
   'no-shell-dollar': noShellDollar,
   'no-tab': noTab,
   'no-trailing-heading-punctuation': noTrailingHeadingPunctuation,
   'no-url-trailing-slash': noUrlTrailingSlash,
+  'require-blank-line-around': requireBlankLineAround,
   'require-capitalization': requireCapitalization,
+  'require-eol-last': requireEolLast,
   'require-heading-id': requireHeadingId,
   'require-image-title': requireImageTitle,
   'require-link-title': requireLinkTitle,

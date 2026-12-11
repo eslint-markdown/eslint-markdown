@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "eslint-markdown-monorepo",
-  "version": "0.21.0",
+  "version": "0.25.0",
   "type": "module",
   "packageManager": "npm@10.9.2",
   "engines": {
@@ -64,18 +64,19 @@
     "esbuild": true
   },
   "devDependencies": {
+    "@lumir/typescript7": "npm:typescript@7.0.2",
     "@types/node": "~20.19.43",
-    "@vitest/coverage-v8": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.12",
     "editorconfig-checker": "^6.2.0",
-    "eslint": "^10.13.0",
+    "eslint": "^10.15.0",
     "eslint-lumir": "file:packages/eslint-lumir",
     "eslint-markdown": "file:packages/eslint-markdown",
     "husky": "^9.1.7",
     "jiti": "^2.7.0",
     "lint-staged": "^16.4.0",
     "npm-run-all2": "^8.0.4",
-    "prettier": "^3.9.10",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.9"
+    "prettier": "^3.10.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vitest": "^4.1.12"
   }
 }
