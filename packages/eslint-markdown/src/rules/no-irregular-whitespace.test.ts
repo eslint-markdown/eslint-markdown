@@ -159,6 +159,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+000C',
           },
+          suggestions: [
+            {
+              output: `
+12\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+000C' },
+            },
+            {
+              output: `
+1 2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+000C' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -169,6 +187,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+000B',
           },
+          suggestions: [
+            {
+              output: `
+1\f23\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+000B' },
+            },
+            {
+              output: `
+1\f2 3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+000B' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -179,6 +215,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+0085',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v34\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+0085' },
+            },
+            {
+              output: `
+1\f2\v3 4\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+0085' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -189,6 +243,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+FEFF',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u008545\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+FEFF' },
+            },
+            {
+              output: `
+1\f2\v3\u00854 5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+FEFF' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -199,6 +271,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+00A0',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff56\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+00A0' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5 6\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+00A0' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -209,6 +299,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+1680',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a067\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+1680' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06 7\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+1680' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -219,6 +327,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+180E',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u168078\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+180E' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807 8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+180E' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -229,6 +355,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2000',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e89\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2000' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8 9\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2000' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -239,6 +383,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2001',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u200090\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2001' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009 0\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2001' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -249,6 +411,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2002',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2002' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u0020
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2002' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -259,6 +439,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2003',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+12\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2003' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1 2\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2003' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -269,6 +467,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2004',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u200323\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2004' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032 3\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2004' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -279,6 +495,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2005',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u200434\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2005' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043 4\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2005' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -289,6 +523,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2006',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u200545\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2006' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054 5\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2006' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -299,6 +551,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2007',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u200656\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2007' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065 6\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2007' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -309,6 +579,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2008',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u200767\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2008' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076 7\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2008' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -319,6 +607,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2009',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u200878\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087 8\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -329,6 +635,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+200A',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u200989\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+200A' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098 9\u200b0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+200A' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -339,6 +663,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+200B',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a90\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9 0\u202f
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -349,6 +691,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+202F',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+202F' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u0020
+1\u205f2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+202F' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -359,6 +719,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+205F',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+12\u30003\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+205F' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1 2\u30003\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+205F' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -369,6 +747,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+3000',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f23\u20284\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+3000' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2 3\u20284\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+3000' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -379,6 +775,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2028',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u300034\u2029`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2028' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003 4\u2029`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2028' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -389,6 +803,24 @@ $$`,
           data: {
             irregularWhitespace: 'U+2029',
           },
+          suggestions: [
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2029' },
+            },
+            {
+              output: `
+1\f2\v3\u00854\ufeff5\u00a06\u16807\u180e8\u20009\u20010\u2002
+1\u20032\u20043\u20054\u20065\u20076\u20087\u20098\u200a9\u200b0\u202f
+1\u205f2\u30003\u20284 `,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2029' },
+            },
+          ],
         },
       ],
     },
@@ -405,6 +837,64 @@ $$`,
           data: {
             irregularWhitespace: 'U+000B',
           },
+          suggestions: [
+            {
+              output: '`\v`',
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+000B' },
+            },
+            {
+              output: '`\v` ',
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+000B' },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: 'Suggestions change only the reported character in adjacent irregular whitespace',
+      code: 'Mark\u200B\u00A0down',
+      errors: [
+        {
+          messageId: 'noIrregularWhitespace',
+          line: 1,
+          column: 5,
+          endLine: 1,
+          endColumn: 6,
+          data: { irregularWhitespace: 'U+200B' },
+          suggestions: [
+            {
+              output: 'Mark\u00A0down',
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+            {
+              output: 'Mark \u00A0down',
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+          ],
+        },
+        {
+          messageId: 'noIrregularWhitespace',
+          line: 1,
+          column: 6,
+          endLine: 1,
+          endColumn: 7,
+          data: { irregularWhitespace: 'U+00A0' },
+          suggestions: [
+            {
+              output: 'Mark\u200Bdown',
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+00A0' },
+            },
+            {
+              output: 'Mark\u200B down',
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+00A0' },
+            },
+          ],
         },
       ],
     },
@@ -423,6 +913,18 @@ $$`,
           data: {
             irregularWhitespace: 'U+1680',
           },
+          suggestions: [
+            {
+              output: '1\u00852\u00A03',
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+1680' },
+            },
+            {
+              output: '1\u00852\u00A03 ',
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+1680' },
+            },
+          ],
         },
       ],
       options: [
@@ -447,6 +949,24 @@ console.log(\u200b'Hello World');
           data: {
             irregularWhitespace: 'U+200B',
           },
+          suggestions: [
+            {
+              output: `
+\`\`\`js
+console.log('Hello World');
+\`\`\``,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+            {
+              output: `
+\`\`\`js
+console.log( 'Hello World');
+\`\`\``,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+          ],
         },
       ],
       options: [
@@ -472,6 +992,26 @@ Foo\u00a0Bar
           data: {
             irregularWhitespace: 'U+00A0',
           },
+          suggestions: [
+            {
+              output: `\`\`\`md
+FooBar
+\`\`\`
+
+    code block with\u2000NQSP`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+00A0' },
+            },
+            {
+              output: `\`\`\`md
+Foo Bar
+\`\`\`
+
+    code block with\u2000NQSP`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+00A0' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -482,6 +1022,26 @@ Foo\u00a0Bar
           data: {
             irregularWhitespace: 'U+2000',
           },
+          suggestions: [
+            {
+              output: `\`\`\`md
+Foo\u00a0Bar
+\`\`\`
+
+    code block withNQSP`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2000' },
+            },
+            {
+              output: `\`\`\`md
+Foo\u00a0Bar
+\`\`\`
+
+    code block with NQSP`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2000' },
+            },
+          ],
         },
       ],
       options: [
@@ -503,6 +1063,18 @@ Foo\u00a0Bar
           data: {
             irregularWhitespace: 'U+200B',
           },
+          suggestions: [
+            {
+              output: "`console.log('Hello World')`",
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+            {
+              output: "`console.log( 'Hello World')`",
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+200B' },
+            },
+          ],
         },
       ],
       options: [
@@ -526,6 +1098,18 @@ $$`,
           data: {
             irregularWhitespace: 'U+2009',
           },
+          suggestions: [
+            {
+              output: '$$\nxy\n$$',
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+            {
+              output: '$$\nx y\n$$',
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+          ],
         },
       ],
       options: [
@@ -550,6 +1134,18 @@ $$`,
           data: {
             irregularWhitespace: 'U+202F',
           },
+          suggestions: [
+            {
+              output: '$xy$',
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+202F' },
+            },
+            {
+              output: '$x y$',
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+202F' },
+            },
+          ],
         },
       ],
       options: [
@@ -578,6 +1174,26 @@ $a\u2009b$`,
           data: {
             irregularWhitespace: 'U+2009',
           },
+          suggestions: [
+            {
+              output: `$$
+xy
+$$
+
+$a\u2009b$`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+            {
+              output: `$$
+x y
+$$
+
+$a\u2009b$`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+          ],
         },
       ],
       options: [
@@ -607,6 +1223,26 @@ $a\u2009b$`,
           data: {
             irregularWhitespace: 'U+2009',
           },
+          suggestions: [
+            {
+              output: `$$
+x\u2009y
+$$
+
+$ab$`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+            {
+              output: `$$
+x\u2009y
+$$
+
+$a b$`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+          ],
         },
       ],
       options: [
@@ -638,6 +1274,30 @@ $a\u2009b$`,
           data: {
             irregularWhitespace: 'U+2009',
           },
+          suggestions: [
+            {
+              output: `Prosewith whitespace
+
+$$
+x\u2009y
+$$
+
+$a\u2009b$`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+            {
+              output: `Prose with whitespace
+
+$$
+x\u2009y
+$$
+
+$a\u2009b$`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+          ],
         },
       ],
       options: [
@@ -667,6 +1327,26 @@ $a\u202Fb$`,
           data: {
             irregularWhitespace: 'U+2009',
           },
+          suggestions: [
+            {
+              output: `$$
+xy
+$$
+
+$a\u202Fb$`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+            {
+              output: `$$
+x y
+$$
+
+$a\u202Fb$`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+2009' },
+            },
+          ],
         },
         {
           messageId: 'noIrregularWhitespace',
@@ -677,6 +1357,26 @@ $a\u202Fb$`,
           data: {
             irregularWhitespace: 'U+202F',
           },
+          suggestions: [
+            {
+              output: `$$
+x\u2009y
+$$
+
+$ab$`,
+              messageId: 'suggestRemove',
+              data: { irregularWhitespace: 'U+202F' },
+            },
+            {
+              output: `$$
+x\u2009y
+$$
+
+$a b$`,
+              messageId: 'suggestReplaceWithSpace',
+              data: { irregularWhitespace: 'U+202F' },
+            },
+          ],
         },
       ],
       options: [
