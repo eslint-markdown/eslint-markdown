@@ -301,6 +301,10 @@ This option requires enabling math parsing with [`languageOptions: { math: true 
 This option requires enabling math parsing with [`languageOptions: { math: true }`](https://github.com/eslint/markdown#enabling-math-latex-in-both-commonmark-and-gfm).
 :::
 
+## Suggestion
+
+This rule provides suggestions to remove each reported character or replace it with an ASCII space.
+
 ## When Not To Use It
 
 If you decide that you wish to use whitespace other than tabs and spaces outside of strings in your document.

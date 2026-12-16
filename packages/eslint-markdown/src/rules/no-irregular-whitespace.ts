@@ -49,7 +49,7 @@ type RuleOptions = [
     skipInlineMath: boolean;
   },
 ];
-type MessageIds = 'noIrregularWhitespace';
+type MessageIds = 'noIrregularWhitespace' | 'suggestRemove' | 'suggestReplaceWithSpace';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -75,6 +75,8 @@ export default {
       recommended: true,
       stylistic: false,
     },
+
+    hasSuggestions: true,
 
     schema: [
       {
@@ -128,6 +130,9 @@ export default {
     messages: {
       noIrregularWhitespace:
         'Irregular whitespace `{{ irregularWhitespace }}` is not allowed.',
+      suggestRemove: 'Remove irregular whitespace `{{ irregularWhitespace }}`.',
+      suggestReplaceWithSpace:
+        'Replace irregular whitespace `{{ irregularWhitespace }}` with an ASCII space.',
     },
   },
 
@@ -171,17 +176,40 @@ export default {
 
           if (skipRanges.includes(startOffset)) continue;
 
+          const data = {
+            irregularWhitespace: `U+${irregularWhitespace.codePointAt(0)?.toString(16).toUpperCase().padStart(4, '0')}`,
+          } as const;
+
           context.report({
             loc: {
               start: sourceCode.getLocFromIndex(startOffset),
               end: sourceCode.getLocFromIndex(endOffset),
             },
 
-            data: {
-              irregularWhitespace: `U+${irregularWhitespace.codePointAt(0)?.toString(16).toUpperCase().padStart(4, '0')}`,
-            },
+            data,
 
             messageId: 'noIrregularWhitespace',
+
+            suggest: [
+              {
+                messageId: 'suggestRemove',
+
+                data,
+
+                fix(fixer) {
+                  return fixer.removeRange([startOffset, endOffset]);
+                },
+              },
+              {
+                messageId: 'suggestReplaceWithSpace',
+
+                data,
+
+                fix(fixer) {
+                  return fixer.replaceTextRange([startOffset, endOffset], ' ');
+                },
+              },
+            ],
           });
         }
       },
