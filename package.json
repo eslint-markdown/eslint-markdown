@@ -64,7 +64,7 @@
     "esbuild": true
   },
   "devDependencies": {
-    "@lumir/typescript7": "npm:typescript@7.0.2",
+    "@lumir/typescript7": "npm:typescript@7.1.2",
     "@types/node": "~20.19.43",
     "@vitest/coverage-v8": "^4.1.12",
     "editorconfig-checker": "^6.2.0",
