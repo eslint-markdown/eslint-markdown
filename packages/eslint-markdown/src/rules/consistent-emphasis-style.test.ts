@@ -598,5 +598,53 @@ ruleTester('consistent-emphasis-style', rule, {
         },
       ],
     },
+    {
+      name: '`_` style - emphasis starting with a literal `_` is not fixed',
+      code: '*_italic*',
+      output: null,
+      options: [{ style: '_' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { style: '_' },
+        },
+        {
+          messageId: 'style',
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 10,
+          data: { style: '_' },
+        },
+      ],
+    },
+    {
+      name: '`_` style - emphasis ending with a literal `_` is not fixed',
+      code: '*italic_*',
+      output: null,
+      options: [{ style: '_' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { style: '_' },
+        },
+        {
+          messageId: 'style',
+          line: 1,
+          column: 9,
+          endLine: 1,
+          endColumn: 10,
+          data: { style: '_' },
+        },
+      ],
+    },
   ],
 });
