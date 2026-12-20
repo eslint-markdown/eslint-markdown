@@ -670,5 +670,29 @@ ruleTester('consistent-strong-style', rule, {
         },
       ],
     },
+    {
+      name: '`_` style - strong with `_` only inside inline code is fixed',
+      code: '**`foo_bar`**',
+      output: '__`foo_bar`__',
+      options: [{ style: '_' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 3,
+          data: { style: '__' },
+        },
+        {
+          messageId: 'style',
+          line: 1,
+          column: 12,
+          endLine: 1,
+          endColumn: 14,
+          data: { style: '__' },
+        },
+      ],
+    },
   ],
 });

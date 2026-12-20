@@ -646,5 +646,29 @@ ruleTester('consistent-emphasis-style', rule, {
         },
       ],
     },
+    {
+      name: '`_` style - emphasis with `_` only inside inline code is fixed',
+      code: '*`foo_bar`*',
+      output: '_`foo_bar`_',
+      options: [{ style: '_' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { style: '_' },
+        },
+        {
+          messageId: 'style',
+          line: 1,
+          column: 11,
+          endLine: 1,
+          endColumn: 12,
+          data: { style: '_' },
+        },
+      ],
+    },
   ],
 });
