@@ -131,6 +131,13 @@ You can also specify a particular style by setting style to `'*'` or `'_'`, whic
 
 This rule fixes the emphasis by replacing them with the configured style.
 
+For example, with `style: '_'`, `*italic*` is fixed to `_italic_`.
+
+When changing `*` to `_` would change how the emphasis renders, the rule reports it without a fix:
+
+- Inside a word: `foo*bar*baz` is not fixed, because `foo_bar_baz` is not italic.
+- With `_` in the text: `*italic_*` is not fixed, because `_italic__` moves the `_` outside the italic.
+
 ## Prior Art
 
 - [`MD049` - Emphasis style](https://github.com/DavidAnson/markdownlint/blob/main/doc/md049.md#md049---emphasis-style)
