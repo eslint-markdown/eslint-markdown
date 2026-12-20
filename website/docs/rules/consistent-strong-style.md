@@ -133,9 +133,10 @@ This rule fixes the strong by replacing them with the configured style.
 
 For example, with `style: '_'`, `**bold**` is fixed to `__bold__`.
 
-When changing `**` to `__` would change how the strong renders, the rule reports it without a fix:
+To avoid fixes that would break the strong, the rule reports the following cases without a fix:
 
 - Inside a word: `foo**bar**baz` is not fixed, because `foo__bar__baz` is not bold.
+- Next to another `_`: `**bold**_italic_` is not fixed, because `__bold___italic_` is not bold.
 - With `_` in the text: `**bold_**` is not fixed, because `__bold___` moves the `_` outside the bold.
 
 ## Prior Art

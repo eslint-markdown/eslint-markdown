@@ -133,9 +133,10 @@ This rule fixes the emphasis by replacing them with the configured style.
 
 For example, with `style: '_'`, `*italic*` is fixed to `_italic_`.
 
-When changing `*` to `_` would change how the emphasis renders, the rule reports it without a fix:
+To avoid fixes that would break the emphasis, the rule reports the following cases without a fix:
 
 - Inside a word: `foo*bar*baz` is not fixed, because `foo_bar_baz` is not italic.
+- Next to another `_`: `*italic*_bold_` is not fixed, because `_italic__bold_` makes `italic__bold` italic.
 - With `_` in the text: `*italic_*` is not fixed, because `_italic__` moves the `_` outside the italic.
 
 ## Prior Art
