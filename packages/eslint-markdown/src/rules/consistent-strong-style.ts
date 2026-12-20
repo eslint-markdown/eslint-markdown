@@ -36,21 +36,31 @@ type MessageIds = 'style';
 const STRONG_STYLE = ['*', '_'] as const;
 
 /**
+ * Matches a Unicode whitespace or punctuation character as defined by CommonMark.
+ * @see https://spec.commonmark.org/0.31.2/#unicode-punctuation-character
+ */
+const whitespaceOrPunctuationRegex = /[\s\p{P}\p{S}]/u;
+
+/**
  * Checks whether a `_` delimiter can be placed next to the character at the offset.
  * @param text The Markdown source text.
  * @param offset Offset of the character next to the delimiter.
- * @param isParentDelimiter Whether the character belongs to the parent node's delimiter.
+ * @param isWrappingDelimiter Whether the character is a delimiter of the emphasis or strong wrapping this node.
  */
-function isUnderscoreBoundary(text: string, offset: number, isParentDelimiter: boolean) {
+function isUnderscoreBoundary(
+  text: string,
+  offset: number,
+  isWrappingDelimiter: boolean,
+) {
   const character = text[offset];
 
-  // `_` that is not the parent delimiter merges into the new delimiter and changes how it pairs.
-  if (character === '_' && !isParentDelimiter) {
+  // Any other `_` merges into the new delimiter.
+  if (character === '_' && !isWrappingDelimiter) {
     return false;
   }
 
   // Intraword `_` cannot open or close emphasis.
-  if (character !== undefined && !/[\s\p{P}\p{S}]/u.test(character)) {
+  if (character !== undefined && !whitespaceOrPunctuationRegex.test(character)) {
     return false;
   }
 
@@ -166,7 +176,12 @@ export default {
               isLastChild,
             );
 
-            isFixable = canChangeBefore && canChangeAfter;
+            // `_` in the text can pair with the new delimiter.
+            const canChangeInside = node.children.every(
+              child => child.type !== 'text' || !child.value.includes('_'),
+            );
+
+            isFixable = canChangeBefore && canChangeAfter && canChangeInside;
           }
 
           reportStyle(nodeStartOffset, nodeStartOffset + 2, isFixable);
