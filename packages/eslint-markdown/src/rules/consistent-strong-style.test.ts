@@ -622,5 +622,53 @@ ruleTester('consistent-strong-style', rule, {
         },
       ],
     },
+    {
+      name: '`_` style - strong starting with a literal `_` is not fixed',
+      code: '**_bold**',
+      output: null,
+      options: [{ style: '_' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 3,
+          data: { style: '__' },
+        },
+        {
+          messageId: 'style',
+          line: 1,
+          column: 8,
+          endLine: 1,
+          endColumn: 10,
+          data: { style: '__' },
+        },
+      ],
+    },
+    {
+      name: '`_` style - strong ending with a literal `_` is not fixed',
+      code: '**bold_**',
+      output: null,
+      options: [{ style: '_' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 3,
+          data: { style: '__' },
+        },
+        {
+          messageId: 'style',
+          line: 1,
+          column: 8,
+          endLine: 1,
+          endColumn: 10,
+          data: { style: '__' },
+        },
+      ],
+    },
   ],
 });
