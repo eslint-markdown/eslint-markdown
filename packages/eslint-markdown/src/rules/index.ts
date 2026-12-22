@@ -39,6 +39,7 @@ import requireEolLast from './require-eol-last.js';
 import requireHeadingId from './require-heading-id.js';
 import requireImageTitle from './require-image-title.js';
 import requireLinkTitle from './require-link-title.js';
+import unorderedListIndent from './unordered-list-indent.js';
 
 export default {
   'allow-heading': allowHeading,
@@ -75,4 +76,5 @@ export default {
   'require-heading-id': requireHeadingId,
   'require-image-title': requireImageTitle,
   'require-link-title': requireLinkTitle,
+  'unordered-list-indent': unorderedListIndent,
 };

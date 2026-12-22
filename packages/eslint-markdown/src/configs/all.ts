@@ -63,6 +63,7 @@ export default function all(plugin: ESLint.Plugin) {
       'md/require-heading-id': 'error',
       'md/require-image-title': 'error',
       'md/require-link-title': 'error',
+      'md/unordered-list-indent': 'error',
     },
   } as const satisfies Linter.Config;
 }

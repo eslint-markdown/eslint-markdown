@@ -92,6 +92,7 @@ plugin.rules['no-emoji'].meta.dialects;
 'require-heading-id' satisfies RuleName;
 'require-image-title' satisfies RuleName;
 'require-link-title' satisfies RuleName;
+'unordered-list-indent' satisfies RuleName;
 
 // @ts-expect-error -- Unknown rule names should remain invalid.
 'unknown-rule' satisfies RuleName;
@@ -142,6 +143,7 @@ type AllConfigRuleName = keyof typeof plugin.configs.all.rules;
 'md/require-heading-id' satisfies AllConfigRuleName;
 'md/require-image-title' satisfies AllConfigRuleName;
 'md/require-link-title' satisfies AllConfigRuleName;
+'md/unordered-list-indent' satisfies AllConfigRuleName;
 
 plugin.configs.base satisfies Linter.Config;
 plugin.configs.base.name satisfies 'md/base';
@@ -187,6 +189,7 @@ type StylisticConfigRuleName = keyof typeof plugin.configs.stylistic.rules;
 'md/no-trailing-heading-punctuation' satisfies StylisticConfigRuleName;
 'md/require-blank-line-around' satisfies StylisticConfigRuleName;
 'md/require-eol-last' satisfies StylisticConfigRuleName;
+'md/unordered-list-indent' satisfies StylisticConfigRuleName;
 
 // #endregion configs
 // --------------------------------------------------------------------------------

@@ -45,6 +45,7 @@ export default function stylistic(plugin: ESLint.Plugin) {
       'md/no-trailing-heading-punctuation': 'error',
       'md/require-blank-line-around': 'error',
       'md/require-eol-last': 'error',
+      'md/unordered-list-indent': 'error',
     },
   } as const satisfies Linter.Config;
 }

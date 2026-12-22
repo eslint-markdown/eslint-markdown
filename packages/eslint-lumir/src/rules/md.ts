@@ -246,4 +246,10 @@ export const mdRules = {
    * @see https://eslint-markdown.lumir.page/docs/rules/require-link-title
    */
   'md/require-link-title': 'off', // Too tight.
+
+  /**
+   * Enforce unordered list indentation.
+   * @see https://eslint-markdown.lumir.page/docs/rules/unordered-list-indent
+   */
+  'md/unordered-list-indent': 'error',
 } as const satisfies Linter.RulesRecord;
