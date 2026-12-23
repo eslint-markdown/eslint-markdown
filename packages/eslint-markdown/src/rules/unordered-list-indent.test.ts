@@ -1397,6 +1397,130 @@ ruleTester('unordered-list-indent', rule, {
         },
       ],
     },
+    {
+      name: 'Content: multiline inline code value changing when indentation decreases is not fixed',
+      code: '  * `a\n    b`',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: multiline inline code value changing when indentation increases is not fixed',
+      code: '* `a\n    b`',
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Content: Setext heading containing multiline inline code is not fixed',
+      code: '  * `a\n    b`\n    ---',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: multiline link title inside a paragraph is not fixed',
+      code: '  * [text](/url "a\n    b")',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: multiline inline HTML inside a paragraph is not fixed',
+      code: '  * <a title="a\n    b">text</a>',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Unfixable: untracked same-line parent item prevents fixing its nested grandchild',
+      code: `*   * child
+      * grandchild`,
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 8,
+          data: { expected: 4, actual: 6 },
+        },
+      ],
+    },
+    {
+      name: 'Content: compact nested unordered list followed by a paragraph is not fixed',
+      code: `  * * child
+
+    paragraph`,
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: compact nested ordered list followed by a paragraph is not fixed',
+      code: '  * 1. child\n\n     paragraph',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
   ],
 });
 

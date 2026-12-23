@@ -155,6 +155,38 @@ const whitespaceOnlyRegex = /^[ \t]*$/u;
 const listMarkerRegex = /^(?:\d{1,9}[.)]|[*+-])/u;
 const openingFenceRegex = /^(?:`{3,}|~{3,})/u;
 
+interface AstNodeLike {
+  type: string;
+  position?: {
+    start: { line: number };
+    end: { line: number };
+  };
+  children?: readonly AstNodeLike[];
+}
+
+/**
+ * Checks whether a block contains a multiline inline node whose value depends on
+ * leading whitespace on continuation lines.
+ * @param node Block or inline AST node to inspect.
+ * @returns `true` when changing indentation could alter an inline value.
+ */
+function hasMultilineWhitespaceSensitiveInline(node: AstNodeLike): boolean {
+  if (
+    node.type === 'inlineCode' ||
+    node.type === 'html' ||
+    node.type === 'link' ||
+    node.type === 'image'
+  ) {
+    if (!node.position || node.position.start.line !== node.position.end.line) {
+      return true;
+    }
+  }
+
+  if (!node.children) return false;
+
+  return node.children.some(child => hasMultilineWhitespaceSensitiveInline(child));
+}
+
 /**
  * Checks whether a frame is an enclosing container that contributes a line prefix.
  * @param frame Traversal stack frame.
@@ -644,6 +676,7 @@ export default {
         let depth = 0;
         let skipped = false;
         let parentItem: ListItemInfo | null = null;
+        let hasDirectParentItem = false;
 
         // Walk up through the container stack. A blockquote or footnote definition starts a new
         // indentation context, and an ordered list makes the indentation of its descendants
@@ -660,7 +693,8 @@ export default {
             }
 
             depth++;
-          } else if (frame.type === 'listItem' && frame.info && !parentItem) {
+          } else if (frame.type === 'listItem' && !hasDirectParentItem) {
+            hasDirectParentItem = true;
             parentItem = frame.info;
           }
         }
@@ -965,9 +999,26 @@ export default {
               continue;
             }
 
-            if (childStartLine === item.line && childEndLine === item.line) continue;
+            if (
+              childStartLine === item.line &&
+              childEndLine === item.line &&
+              (child.type === 'paragraph' ||
+                child.type === 'heading' ||
+                child.type === 'thematicBreak' ||
+                child.type === 'html' ||
+                child.type === 'definition')
+            ) {
+              continue;
+            }
 
             if (child.type === 'paragraph') {
+              if (
+                childEndLine > childStartLine &&
+                hasMultilineWhitespaceSensitiveInline(child as AstNodeLike)
+              ) {
+                return false;
+              }
+
               for (
                 let lineNumber = childStartLine;
                 lineNumber <= childEndLine;
@@ -1033,6 +1084,13 @@ export default {
             }
 
             if (child.type === 'heading') {
+              if (
+                childEndLine > childStartLine &&
+                hasMultilineWhitespaceSensitiveInline(child as AstNodeLike)
+              ) {
+                return false;
+              }
+
               for (
                 let lineNumber = childStartLine;
                 lineNumber <= childEndLine;
