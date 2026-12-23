@@ -1570,6 +1570,44 @@ ruleTester('unordered-list-indent', rule, {
         },
       ],
     },
+    {
+      name: 'Content: lazy continuation line activating a heading when indentation decreases is not fixed',
+      code: '   * text\n    # heading',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { expected: 0, actual: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Content: lazy continuation line inside a nested list when outer indentation decreases is not fixed',
+      code: '   * outer\n     * inner\n    # heading',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { expected: 0, actual: 3 },
+        },
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7,
+          data: { expected: 2, actual: 5 },
+        },
+      ],
+    },
   ],
 });
 

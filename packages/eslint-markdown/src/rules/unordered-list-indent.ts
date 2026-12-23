@@ -974,35 +974,35 @@ export default {
               child.type === 'list' &&
               child.children.every(listChild => itemByNode.has(listChild))
             ) {
-              if (item.newContentIndent > item.oldContentIndent) {
-                for (
-                  let lineNumber = childStartLine;
-                  lineNumber <= childEndLine;
-                  lineNumber++
-                ) {
-                  const line = lines[lineNumber - 1];
+              const requiredIndent = Math.max(
+                item.oldContentIndent,
+                item.newContentIndent,
+              );
 
-                  if (whitespaceOnlyRegex.test(line)) continue;
+              for (
+                let lineNumber = childStartLine;
+                lineNumber <= childEndLine;
+                lineNumber++
+              ) {
+                const line = lines[lineNumber - 1];
 
-                  const lineIndent = getLineIndent(lineNumber, item.containers);
+                if (whitespaceOnlyRegex.test(line)) continue;
 
-                  if (!lineIndent) return false;
-                  if (lineIndent.isBlank) continue;
+                const lineIndent = getLineIndent(lineNumber, item.containers);
 
-                  const lineStartOffset = sourceCode.getIndexFromLoc({
-                    line: lineNumber,
-                    column: 1,
-                  });
-                  const isTrackedMarkerLine = itemByMarkerOffset.has(
-                    lineStartOffset + lineIndent.nonWhitespaceIndex,
-                  );
+                if (!lineIndent) return false;
+                if (lineIndent.isBlank) continue;
 
-                  if (
-                    !isTrackedMarkerLine &&
-                    lineIndent.indentWidth < item.newContentIndent
-                  ) {
-                    return false;
-                  }
+                const lineStartOffset = sourceCode.getIndexFromLoc({
+                  line: lineNumber,
+                  column: 1,
+                });
+                const isTrackedMarkerLine = itemByMarkerOffset.has(
+                  lineStartOffset + lineIndent.nonWhitespaceIndex,
+                );
+
+                if (!isTrackedMarkerLine && lineIndent.indentWidth < requiredIndent) {
+                  return false;
                 }
               }
 
@@ -1056,10 +1056,11 @@ export default {
                     return false;
                   }
                 } else if (
-                  item.newContentIndent > item.oldContentIndent &&
-                  (width < item.newContentIndent ||
-                    (width >= item.oldContentIndent + 4 &&
-                      width <= item.newContentIndent + 3))
+                  width < item.oldContentIndent ||
+                  (item.newContentIndent > item.oldContentIndent &&
+                    (width < item.newContentIndent ||
+                      (width >= item.oldContentIndent + 4 &&
+                        width <= item.newContentIndent + 3)))
                 ) {
                   return false;
                 }
@@ -1121,6 +1122,7 @@ export default {
                 const width = lineIndent.indentWidth;
 
                 if (
+                  width < item.oldContentIndent ||
                   width < item.newContentIndent ||
                   width > item.newContentIndent + 3 ||
                   (lineNumber > childStartLine &&
