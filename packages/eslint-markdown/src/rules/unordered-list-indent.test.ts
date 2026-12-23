@@ -1521,6 +1521,55 @@ ruleTester('unordered-list-indent', rule, {
         },
       ],
     },
+    {
+      name: 'Unfixable: untracked compact preceding sibling prevents fixing the next item into it',
+      code: `* * first
+  * second`,
+      output: null,
+      options: [{ indent: 4 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { expected: 4, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Preceding sibling: untracked compact preceding sibling allows a smaller safe indent',
+      code: `* * first
+  * second`,
+      output: '* * first\n   * second',
+      options: [{ indent: 3 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { expected: 3, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: multiline reference image description inside a paragraph is not fixed',
+      code: '  * ![`a\n    b`][id]\n\n[id]: /image.png',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
   ],
 });
 

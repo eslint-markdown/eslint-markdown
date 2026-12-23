@@ -95,13 +95,14 @@ interface ListItemInfo {
   childItems: ListItemInfo[];
   previousSibling: ListItemInfo | null;
   /**
-   * Whether the list containing this item directly follows an untracked list.
+   * Whether this item directly follows an untracked list item (either in a preceding list
+   * or earlier in the same list).
    */
-  hasPreviousUntrackedList: boolean;
+  hasPreviousUntrackedItem: boolean;
   /**
-   * Content indentation of the preceding untracked list's last item, or `null` when it cannot be measured.
+   * Content indentation of the preceding untracked list item, or `null` when it cannot be measured.
    */
-  previousBlockContentIndent: number | null;
+  previousUntrackedContentIndent: number | null;
   containers: ContainerFrame[];
   fixable: boolean;
 }
@@ -175,7 +176,8 @@ function hasMultilineWhitespaceSensitiveInline(node: AstNodeLike): boolean {
     node.type === 'inlineCode' ||
     node.type === 'html' ||
     node.type === 'link' ||
-    node.type === 'image'
+    node.type === 'image' ||
+    node.type === 'imageReference'
   ) {
     if (!node.position || node.position.start.line !== node.position.end.line) {
       return true;
@@ -553,8 +555,8 @@ export default {
         parentItem,
         childItems: [],
         previousSibling,
-        hasPreviousUntrackedList: false,
-        previousBlockContentIndent: null,
+        hasPreviousUntrackedItem: false,
+        previousUntrackedContentIndent: null,
         containers,
         fixable:
           violation &&
@@ -701,9 +703,8 @@ export default {
 
         if (!ordered && !skipped) {
           let previousSibling: ListItemInfo | null = null;
-          let initialPreviousSibling: ListItemInfo | null = null;
-          let hasPreviousUntrackedList = false;
-          let previousBlockContentIndent: number | null = null;
+          let hasPreviousUntrackedItem = false;
+          let previousUntrackedContentIndent: number | null = null;
           const previousBlock = previousBlockByList.get(node);
 
           if (previousBlock?.type === 'list') {
@@ -713,10 +714,10 @@ export default {
               const trackedLastItem = itemByNode.get(previousListLastItem);
 
               if (trackedLastItem) {
-                initialPreviousSibling = trackedLastItem;
+                previousSibling = trackedLastItem;
               } else {
-                hasPreviousUntrackedList = true;
-                previousBlockContentIndent = getListItemContentIndent(
+                hasPreviousUntrackedItem = true;
+                previousUntrackedContentIndent = getListItemContentIndent(
                   previousListLastItem,
                   containers,
                 );
@@ -724,21 +725,28 @@ export default {
             }
           }
 
-          for (let index = 0; index < node.children.length; index++) {
-            const child = node.children[index];
+          for (const child of node.children) {
             const info = createItemInfo(
               child,
               depth,
               parentItem,
-              index === 0 ? initialPreviousSibling : previousSibling,
+              previousSibling,
               containers,
             );
 
-            if (!info) continue;
+            if (!info) {
+              previousSibling = null;
+              hasPreviousUntrackedItem = true;
+              previousUntrackedContentIndent = getListItemContentIndent(
+                child,
+                containers,
+              );
+              continue;
+            }
 
-            if (index === 0 && hasPreviousUntrackedList) {
-              info.hasPreviousUntrackedList = true;
-              info.previousBlockContentIndent = previousBlockContentIndent;
+            if (hasPreviousUntrackedItem) {
+              info.hasPreviousUntrackedItem = true;
+              info.previousUntrackedContentIndent = previousUntrackedContentIndent;
             }
 
             if (parentItem) parentItem.childItems.push(info);
@@ -746,6 +754,8 @@ export default {
             items.push(info);
             itemByNode.set(child, info);
             previousSibling = info;
+            hasPreviousUntrackedItem = false;
+            previousUntrackedContentIndent = null;
           }
         }
 
@@ -1200,10 +1210,10 @@ export default {
             }
           }
 
-          if (item.hasPreviousUntrackedList) {
-            if (item.previousBlockContentIndent === null) {
+          if (item.hasPreviousUntrackedItem) {
+            if (item.previousUntrackedContentIndent === null) {
               if (item.expectedIndent > item.actualIndent) return false;
-            } else if (item.expectedIndent >= item.previousBlockContentIndent) {
+            } else if (item.expectedIndent >= item.previousUntrackedContentIndent) {
               return false;
             }
           }
