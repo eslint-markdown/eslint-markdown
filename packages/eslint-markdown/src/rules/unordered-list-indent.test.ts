@@ -6,6 +6,10 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { assert, it } from 'vitest';
+import { Linter } from 'eslint/universal';
+import markdown from '@eslint/markdown';
+import md from '../index.js';
 import ruleTester from '../tests/rule-tester.js';
 import rule from './unordered-list-indent.js';
 
@@ -332,13 +336,13 @@ ruleTester('unordered-list-indent', rule, {
       ],
     },
     {
-      name: 'Default: over-indented item at two levels is fixed',
+      name: 'Default: over-indented parent is fixed before its nested item',
       code: `* First
    * Second
        * Third`,
       output: `* First
   * Second
-    * Third`,
+       * Third`,
       errors: [
         {
           messageId: 'indent',
@@ -619,13 +623,13 @@ ruleTester('unordered-list-indent', rule, {
       ],
     },
     {
-      name: 'Custom indent: under-indented nested items at two levels are fixed to 4 spaces',
+      name: 'Custom indent: under-indented parent is fixed before its nested item',
       code: `* First
   * Second
       * Third`,
       output: `* First
     * Second
-        * Third`,
+      * Third`,
       options: [{ indent: 4 }],
       errors: [
         {
@@ -647,10 +651,10 @@ ruleTester('unordered-list-indent', rule, {
       ],
     },
     {
-      name: 'startIndented: top-level and nested items are indented',
+      name: 'startIndented: nested item is indented before its parent',
       code: `* First
   * Second`,
-      output: `  * First
+      output: `* First
     * Second`,
       options: [{ startIndented: true }],
       errors: [
@@ -689,10 +693,10 @@ ruleTester('unordered-list-indent', rule, {
       ],
     },
     {
-      name: 'startIndented: custom startIndent indents top-level and nested items',
+      name: 'startIndented: custom startIndent indents nested item before its parent',
       code: `* First
   * Second`,
-      output: `   * First
+      output: `* First
      * Second`,
       options: [{ startIndented: true, startIndent: 3 }],
       errors: [
@@ -917,5 +921,546 @@ ruleTester('unordered-list-indent', rule, {
         },
       ],
     },
+    {
+      name: 'Content: second paragraph becoming an indented code block is not fixed',
+      code: `  * item
+
+      paragraph`,
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: second paragraph within three spaces of the new content indent is fixed',
+      code: `  * item
+
+    paragraph`,
+      output: `* item
+
+    paragraph`,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: indented code block gaining spaces is not fixed',
+      code: `  * item
+
+        code`,
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Content: indented code block becoming a paragraph is not fixed',
+      code: `* item
+
+      code`,
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Content: indented code block losing spaces is not fixed',
+      code: `* item
+
+          code`,
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Content: fenced code block becoming an indented code block is not fixed',
+      code: `   * item
+
+        \`\`\`js
+        code
+        \`\`\``,
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { expected: 0, actual: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Content: fenced code block with a closing fence four spaces beyond the new content indent is not fixed',
+      code: '   * item\n\n     ```js\n     code\n        ```',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { expected: 0, actual: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Content: continuation line activating a blockquote when indentation increases is not fixed',
+      code: `* item
+      > quote`,
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Content: continuation line activating a heading when indentation increases is not fixed',
+      code: `* item
+      # heading`,
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Content: Setext heading underline four spaces beyond the new content indent is not fixed',
+      code: '   * item\n\n     Heading\n        -------',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { expected: 0, actual: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Content: multi-line HTML block inside an item is not fixed',
+      code: `  * item
+
+    <div>
+    text
+    </div>`,
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: suppressed parent prevents fixing a nested child',
+      code: `<!-- eslint-disable-next-line rule-to-test/unordered-list-indent -->
+   * parent
+     * child`,
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 7,
+          data: { expected: 2, actual: 5 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: nested child is fixed when its suppressed parent keeps it nested',
+      code: `<!-- eslint-disable-next-line rule-to-test/unordered-list-indent -->
+* parent
+  * child`,
+      output: `<!-- eslint-disable-next-line rule-to-test/unordered-list-indent -->
+* parent
+    * child`,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { expected: 4, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: sibling fix is skipped when the previous item is suppressed',
+      code: `<!-- eslint-disable-next-line rule-to-test/unordered-list-indent -->
+* First
+* Second`,
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: first sibling fix is kept when the second sibling is suppressed inline',
+      code: `* First
+* Second <!-- eslint-disable-line rule-to-test/unordered-list-indent -->`,
+      output: `  * First
+* Second <!-- eslint-disable-line rule-to-test/unordered-list-indent -->`,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: parent fix is kept when a simultaneous child fix would conflict',
+      code: `  * parent
+     * child`,
+      output: `* parent
+     * child`,
+      options: [{ indent: 6 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7,
+          data: { expected: 6, actual: 5 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: parent is fixed before its nested item',
+      code: `   * parent
+     * child`,
+      output: `* parent
+     * child`,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { expected: 0, actual: 3 },
+        },
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7,
+          data: { expected: 2, actual: 5 },
+        },
+      ],
+    },
+    {
+      name: 'Preceding list: ordered list at startIndent 3 would absorb the new list',
+      code: `1. ordered
+* unordered`,
+      output: null,
+      options: [{ startIndented: true, startIndent: 3 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 2,
+          data: { expected: 3, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Preceding list: loose ordered list at startIndent 3 would absorb the new list',
+      code: `1. ordered
+
+* unordered`,
+      output: null,
+      options: [{ startIndented: true, startIndent: 3 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 2,
+          data: { expected: 3, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Preceding list: smaller startIndent stays independent of an ordered list',
+      code: `1. ordered
+* unordered`,
+      output: `1. ordered
+  * unordered`,
+      options: [{ startIndented: true, startIndent: 2 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Preceding list: ordered list inside a blockquote at startIndent 3 would absorb the new list',
+      code: `> 1. ordered
+> * unordered`,
+      output: null,
+      options: [{ startIndented: true, startIndent: 3 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 2,
+          column: 3,
+          endLine: 2,
+          endColumn: 4,
+          data: { expected: 3, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Preceding list: ordered list inside a list item at indent 5 would absorb the new list',
+      code: `* outer
+  1. ordered
+  * unordered`,
+      output: null,
+      options: [{ indent: 5 }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { expected: 5, actual: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Preceding list: different-marker unordered list with an unfixable item is not absorbed',
+      code: `- dash
+  paragraph
+* star`,
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+        {
+          messageId: 'indent',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Content: fenced code block interior line becoming a closing fence when indentation increases is not fixed',
+      code: '* item\n\n    ```js\n    code\n      ```\n    more\n    ```',
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: suppressed child prevents fixing its parent',
+      code: '* parent\n  * child <!-- eslint-disable-line rule-to-test/unordered-list-indent -->',
+      output: null,
+      options: [{ startIndented: true }],
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 2,
+          data: { expected: 2, actual: 0 },
+        },
+      ],
+    },
+    {
+      name: 'Dual-state: suppressed second sibling prevents fixing the first sibling',
+      code: '  * First\n  * Second <!-- eslint-disable-line rule-to-test/unordered-list-indent -->',
+      output: null,
+      errors: [
+        {
+          messageId: 'indent',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { expected: 0, actual: 2 },
+        },
+      ],
+    },
   ],
+});
+
+it('Dual-state: unsuppressed parent and child fixes converge over multiple passes', () => {
+  const linter = new Linter();
+  const result = linter.verifyAndFix(
+    `   * parent
+     * child`,
+    {
+      files: ['**/*.md'],
+      plugins: { markdown, md },
+      language: 'markdown/commonmark',
+      rules: { 'md/unordered-list-indent': 'error' },
+    },
+    'test.md',
+  );
+
+  assert.strictEqual(
+    result.output,
+    `* parent
+  * child`,
+  );
+});
+
+it('Dual-state: disabled parent report prevents flattening its nested child', () => {
+  const linter = new Linter();
+  const code = `<!-- eslint-disable-next-line md/unordered-list-indent -->
+   * parent
+     * child`;
+  const result = linter.verifyAndFix(
+    code,
+    {
+      files: ['**/*.md'],
+      plugins: { markdown, md },
+      language: 'markdown/commonmark',
+      rules: { 'md/unordered-list-indent': 'error' },
+    },
+    'test.md',
+  );
+
+  assert.strictEqual(result.fixed, false);
+  assert.strictEqual(result.output, code);
+  assert.strictEqual(result.messages.length, 1);
+  assert.strictEqual(result.messages[0].line, 3);
+});
+
+it('Dual-state: startIndented parent and child fixes converge over multiple passes', () => {
+  const linter = new Linter();
+  const result = linter.verifyAndFix(
+    `* First
+  * Second`,
+    {
+      files: ['**/*.md'],
+      plugins: { markdown, md },
+      language: 'markdown/commonmark',
+      rules: { 'md/unordered-list-indent': ['error', { startIndented: true }] },
+    },
+    'test.md',
+  );
+
+  assert.strictEqual(
+    result.output,
+    `  * First
+    * Second`,
+  );
+  assert.strictEqual(result.messages.length, 0);
 });

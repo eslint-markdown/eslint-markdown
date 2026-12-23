@@ -140,7 +140,9 @@ Number of spaces for the first level of an unordered list when `startIndented` i
 
 ## Fix
 
-This rule replaces the leading whitespace of a list item marker with the expected number of spaces when doing so keeps the list structure intact. Tabs are measured with a tab stop of 4 columns and are always reported, even when their visual width matches the expected indentation; autofix replaces them with spaces when safe. A fix is skipped when it would move an item into or out of its parent item, place a nested marker four or more spaces beyond its parent's content indentation, change the nesting of following content, indent a top-level marker by four or more spaces, or rewrite indentation next to a tab that directly follows a blockquote marker.
+This rule replaces the leading whitespace of a list item marker with the expected number of spaces when doing so keeps the list structure and the item's existing content intact. A fix is skipped when it would move an item into or out of its parent item, place a nested marker four or more spaces beyond its parent's content indentation, change the types or values of the item's blocks (including paragraphs, headings, thematic breaks, and indented or fenced code blocks), absorb the item into a preceding list (including an ordered list or a list with a different marker), change the nesting of following content, indent a top-level marker by four or more spaces, or rewrite indentation next to a tab that directly follows a blockquote marker.
+
+Each fix is also kept safe whether related items apply their fixes or keep their current indentation, so autofix may update a list over several passes and per-line disable comments cannot flatten its structure. Tabs are measured with a tab stop of 4 columns and are always reported, even when their visual width matches the expected indentation; autofix replaces them with spaces when safe.
 
 ## Prior Art
 

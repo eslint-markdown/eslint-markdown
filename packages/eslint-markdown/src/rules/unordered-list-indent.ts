@@ -7,7 +7,7 @@
 // Import
 // --------------------------------------------------------------------------------
 
-import type { FootnoteDefinition, List, ListItem } from 'mdast';
+import type { Blockquote, FootnoteDefinition, List, ListItem, Root } from 'mdast';
 import { URL_RULE_DOCS } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
 
@@ -66,6 +66,7 @@ type Frame =
   | { type: 'listItem'; info: ListItemInfo | null };
 
 interface ListItemInfo {
+  node: ListItem;
   line: number;
   endLine: number;
   markerOffset: number;
@@ -91,7 +92,16 @@ interface ListItemInfo {
   newContentIndent: number;
   depth: number;
   parentItem: ListItemInfo | null;
+  childItems: ListItemInfo[];
   previousSibling: ListItemInfo | null;
+  /**
+   * Whether the list containing this item directly follows an untracked list.
+   */
+  hasPreviousUntrackedList: boolean;
+  /**
+   * Content indentation of the preceding untracked list's last item, or `null` when it cannot be measured.
+   */
+  previousBlockContentIndent: number | null;
   containers: ContainerFrame[];
   fixable: boolean;
 }
@@ -142,6 +152,8 @@ const blockquotePrefixRegex = /^ *> ?/u;
 const footnoteDefinitionPrefixRegex = /^ *\[\^[^\]]+\]: ?/u;
 const leadingWhitespaceRegex = /^[ \t]*/u;
 const whitespaceOnlyRegex = /^[ \t]*$/u;
+const listMarkerRegex = /^(?:\d{1,9}[.)]|[*+-])/u;
+const openingFenceRegex = /^(?:`{3,}|~{3,})/u;
 
 /**
  * Checks whether a frame is an enclosing container that contributes a line prefix.
@@ -212,6 +224,44 @@ function getIndentWidth(text: string, startWidth = 0): number {
   }
 
   return width - startWidth;
+}
+
+/**
+ * Resolves the whitespace after a list marker and its CommonMark padding width.
+ * @param afterMarker Text following the marker on its line.
+ * @param startWidth Visual column width where the whitespace after the marker starts.
+ * @returns Padding text, whether content follows it, and its visual width.
+ */
+function getMarkerPadding(
+  afterMarker: string,
+  startWidth: number,
+): { padding: string; hasContent: boolean; width: number } {
+  const padding = leadingWhitespaceRegex.exec(afterMarker)![0];
+  const hasContent = padding.length < afterMarker.length;
+  const rawWidth = getIndentWidth(padding, startWidth);
+  const width = padding.length === 0 || !hasContent || rawWidth > 4 ? 1 : rawWidth;
+
+  return { padding, hasContent, width };
+}
+
+/**
+ * Checks whether text is a closing code fence for the given opening fence.
+ * @param text Text starting at the first non-whitespace character of a line.
+ * @param openingFence Opening fence sequence.
+ * @returns `true` when the text closes the fence.
+ */
+function isClosingFenceText(text: string, openingFence: string): boolean {
+  const fenceChar = openingFence[0];
+  let fenceLength = 0;
+
+  while (text[fenceLength] === fenceChar) {
+    fenceLength++;
+  }
+
+  return (
+    fenceLength >= openingFence.length &&
+    whitespaceOnlyRegex.test(text.slice(fenceLength))
+  );
 }
 
 /**
@@ -325,6 +375,7 @@ export default {
     const items: ListItemInfo[] = [];
     const itemByNode = new WeakMap<ListItem, ListItemInfo>();
     const itemByMarkerOffset = new Map<number, ListItemInfo>();
+    const previousBlockByList = new WeakMap<List, { type: string }>();
     const expandedLineCache = new Map<number, ExpandedLine>();
 
     /**
@@ -444,17 +495,17 @@ export default {
       const hasTabInIndent = !lineIndent.splitTab && indentText.includes('\t');
       const actualIndent = lineIndent.indentWidth;
       const expectedIndent = (startIndented ? startIndent : 0) + depth * indent;
-      const afterMarker = line.slice(markerIndex + 1);
-      const paddingMatch = leadingWhitespaceRegex.exec(afterMarker)![0];
-      const hasContentAfterMarker = paddingMatch.length < afterMarker.length;
-      const paddingHasTab = hasContentAfterMarker && paddingMatch.includes('\t');
-      const paddingWidth =
-        paddingMatch.length === 0 || !hasContentAfterMarker || paddingMatch.length > 4
-          ? 1
-          : getIndentWidth(paddingMatch, lineIndent.prefixVisualWidth + actualIndent + 1);
+      const markerPadding = getMarkerPadding(
+        line.slice(markerIndex + 1),
+        lineIndent.prefixVisualWidth + actualIndent + 1,
+      );
+      const paddingWidth = markerPadding.width;
+      const paddingHasTab =
+        markerPadding.hasContent && markerPadding.padding.includes('\t');
       const violation = actualIndent !== expectedIndent || hasTabInIndent;
 
       return {
+        node,
         line: start.line,
         endLine: end.line,
         markerOffset,
@@ -468,7 +519,10 @@ export default {
         newContentIndent: expectedIndent + 1 + paddingWidth,
         depth,
         parentItem,
+        childItems: [],
         previousSibling,
+        hasPreviousUntrackedList: false,
+        previousBlockContentIndent: null,
         containers,
         fixable:
           violation &&
@@ -478,8 +532,77 @@ export default {
       };
     }
 
+    /**
+     * Measures the content indentation of a list item that the rule does not track.
+     * @param node List item node.
+     * @param containers Enclosing containers from outermost to innermost.
+     * @returns Content indentation width, or `null` when it cannot be measured safely.
+     */
+    function getListItemContentIndent(
+      node: ListItem,
+      containers: ContainerFrame[],
+    ): number | null {
+      const [markerOffset] = sourceCode.getRange(node);
+      const { start } = sourceCode.getLoc(node);
+      const line = lines[start.line - 1];
+      const lineStartOffset = sourceCode.getIndexFromLoc({
+        line: start.line,
+        column: 1,
+      });
+      const markerIndex = markerOffset - lineStartOffset;
+      const lineIndent = getLineIndent(start.line, containers);
+
+      if (!lineIndent || lineIndent.isBlank) return null;
+
+      const markerMatch = listMarkerRegex.exec(line.slice(markerIndex));
+
+      if (!markerMatch) return null;
+
+      let actualIndent: number;
+
+      if (lineIndent.nonWhitespaceIndex === markerIndex) {
+        actualIndent = lineIndent.indentWidth;
+      } else {
+        const markerVisualWidth = getVirtualWidthAt(
+          getExpandedLine(start.line),
+          markerIndex,
+        );
+
+        if (markerVisualWidth < lineIndent.prefixVisualWidth) return null;
+
+        actualIndent = markerVisualWidth - lineIndent.prefixVisualWidth;
+      }
+
+      const marker = markerMatch[0];
+      const markerPadding = getMarkerPadding(
+        line.slice(markerIndex + marker.length),
+        lineIndent.prefixVisualWidth + actualIndent + marker.length,
+      );
+
+      return actualIndent + marker.length + markerPadding.width;
+    }
+
+    /**
+     * Records the block preceding each list among sibling container children.
+     * @param children Child nodes of a block container.
+     */
+    function recordPreviousBlocks(children: readonly { type: string }[]): void {
+      for (let index = 1; index < children.length; index++) {
+        const child = children[index];
+
+        if (child.type === 'list') {
+          previousBlockByList.set(child as List, children[index - 1]);
+        }
+      }
+    }
+
     return {
-      blockquote() {
+      root(node: Root) {
+        recordPreviousBlocks(node.children);
+      },
+
+      blockquote(node: Blockquote) {
+        recordPreviousBlocks(node.children);
         stack.push({ type: 'blockquote' });
       },
 
@@ -488,6 +611,8 @@ export default {
       },
 
       footnoteDefinition(node: FootnoteDefinition) {
+        recordPreviousBlocks(node.children);
+
         let continuationIndent: number | null = 4;
 
         for (let i = stack.length - 1; i >= 0; i--) {
@@ -542,17 +667,47 @@ export default {
 
         if (!ordered && !skipped) {
           let previousSibling: ListItemInfo | null = null;
+          let initialPreviousSibling: ListItemInfo | null = null;
+          let hasPreviousUntrackedList = false;
+          let previousBlockContentIndent: number | null = null;
+          const previousBlock = previousBlockByList.get(node);
 
-          for (const child of node.children) {
+          if (previousBlock?.type === 'list') {
+            const previousListLastItem = (previousBlock as List).children.at(-1);
+
+            if (previousListLastItem) {
+              const trackedLastItem = itemByNode.get(previousListLastItem);
+
+              if (trackedLastItem) {
+                initialPreviousSibling = trackedLastItem;
+              } else {
+                hasPreviousUntrackedList = true;
+                previousBlockContentIndent = getListItemContentIndent(
+                  previousListLastItem,
+                  containers,
+                );
+              }
+            }
+          }
+
+          for (let index = 0; index < node.children.length; index++) {
+            const child = node.children[index];
             const info = createItemInfo(
               child,
               depth,
               parentItem,
-              previousSibling,
+              index === 0 ? initialPreviousSibling : previousSibling,
               containers,
             );
 
             if (!info) continue;
+
+            if (index === 0 && hasPreviousUntrackedList) {
+              info.hasPreviousUntrackedList = true;
+              info.previousBlockContentIndent = previousBlockContentIndent;
+            }
+
+            if (parentItem) parentItem.childItems.push(info);
 
             items.push(info);
             itemByNode.set(child, info);
@@ -568,6 +723,7 @@ export default {
       },
 
       listItem(node: ListItem) {
+        recordPreviousBlocks(node.children);
         stack.push({ type: 'listItem', info: itemByNode.get(node) ?? null });
       },
 
@@ -586,56 +742,16 @@ export default {
           item.actualIndent !== item.expectedIndent || item.hasTabInIndent;
         const isFixCandidate = (item: ListItemInfo): boolean =>
           isViolation(item) && item.fixable;
-        const getResultingIndentWidth = (item: ListItemInfo): number =>
-          isFixCandidate(item) ? item.expectedIndent : item.actualIndent;
-        const getResultingContentIndent = (item: ListItemInfo): number =>
-          isFixCandidate(item) ? item.newContentIndent : item.oldContentIndent;
-
-        /**
-         * Resolves the effective indentation of a non-blank line, using the planned indentation
-         * for list item markers.
-         * @param lineNumber 1-based line number.
-         * @param lineIndent Resolved line indentation.
-         * @returns Effective indentation width.
-         */
-        function getEffectiveIndent(
-          lineNumber: number,
-          lineIndent: LineIndentInfo,
-        ): number {
-          const lineStartOffset = sourceCode.getIndexFromLoc({
-            line: lineNumber,
-            column: 1,
-          });
-          const otherItem = itemByMarkerOffset.get(
-            lineStartOffset + lineIndent.nonWhitespaceIndex,
-          );
-
-          return otherItem ? getResultingIndentWidth(otherItem) : lineIndent.indentWidth;
-        }
-
-        /**
-         * Checks whether a content line of an item keeps belonging to it after its indentation
-         * increases.
-         * @param item Item being fixed.
-         * @param lineNumber 1-based line number within the item.
-         * @returns `true` when the line stays inside the item.
-         */
-        function lineKeepsContent(item: ListItemInfo, lineNumber: number): boolean {
-          const line = lines[lineNumber - 1];
-
-          if (whitespaceOnlyRegex.test(line)) return true;
-
-          const lineIndent = getLineIndent(lineNumber, item.containers);
-
-          if (!lineIndent) return false;
-          if (lineIndent.isBlank) return true;
-
-          return getEffectiveIndent(lineNumber, lineIndent) >= item.newContentIndent;
-        }
+        const indentHasTab = (line: string, lineIndent: LineIndentInfo): boolean =>
+          lineIndent.splitTab ||
+          lineIndent.hasBlockquoteTab ||
+          line
+            .slice(lineIndent.prefixCharIndex, lineIndent.nonWhitespaceIndex)
+            .includes('\t');
 
         /**
          * Checks whether a following line would be absorbed into an item after its indentation
-         * decreases.
+         * decreases, in both the current and fixed states of list markers on that line.
          * @param item Item being fixed.
          * @param lineNumber 1-based line number after the item.
          * @returns `'stop'` when later lines cannot be affected, `'absorbed'` when the line would be absorbed, or `'ok'` otherwise.
@@ -653,19 +769,313 @@ export default {
           if (!lineIndent) return 'stop';
           if (lineIndent.isBlank) return 'ok';
 
-          const effectiveIndent = getEffectiveIndent(lineNumber, lineIndent);
+          const indents = [lineIndent.indentWidth];
+          const lineStartOffset = sourceCode.getIndexFromLoc({
+            line: lineNumber,
+            column: 1,
+          });
+          const otherItem = itemByMarkerOffset.get(
+            lineStartOffset + lineIndent.nonWhitespaceIndex,
+          );
 
-          if (effectiveIndent < item.newContentIndent) {
-            return 'stop';
-          } else if (effectiveIndent < item.oldContentIndent) {
-            return 'absorbed';
-          } else {
-            return 'ok';
+          if (otherItem && isFixCandidate(otherItem)) {
+            indents.push(otherItem.expectedIndent);
           }
+
+          if (
+            indents.some(
+              width => width >= item.newContentIndent && width < item.oldContentIndent,
+            )
+          ) {
+            return 'absorbed';
+          }
+
+          if (indents.every(width => width < item.newContentIndent)) {
+            return 'stop';
+          }
+
+          return 'ok';
         }
 
         /**
-         * Checks whether replacing the item's indentation keeps the list structure intact.
+         * Checks whether moving an item's marker preserves a code block's type and value.
+         * @param item Item being fixed.
+         * @param childStartLine 1-based first line of the code block.
+         * @param childEndLine 1-based last line of the code block.
+         * @returns `true` when the code block stays intact.
+         */
+        function preservesFencedCodeBlock(
+          item: ListItemInfo,
+          childStartLine: number,
+          childEndLine: number,
+        ): boolean {
+          if (childStartLine === item.line) return false;
+
+          const openLine = lines[childStartLine - 1];
+          const openLineIndent = getLineIndent(childStartLine, item.containers);
+
+          if (!openLineIndent || openLineIndent.isBlank) return false;
+
+          const fenceMatch = openingFenceRegex.exec(
+            openLine.slice(openLineIndent.nonWhitespaceIndex),
+          );
+
+          if (
+            !fenceMatch ||
+            openLineIndent.indentWidth < item.oldContentIndent ||
+            openLineIndent.indentWidth > item.oldContentIndent + 3
+          ) {
+            return false;
+          }
+
+          if (
+            indentHasTab(openLine, openLineIndent) ||
+            openLineIndent.indentWidth < item.newContentIndent ||
+            openLineIndent.indentWidth > item.newContentIndent + 3
+          ) {
+            return false;
+          }
+
+          const openingFence = fenceMatch[0];
+          let hasClosingFence = false;
+
+          if (childEndLine > childStartLine) {
+            const endLine = lines[childEndLine - 1];
+            const endLineIndent = getLineIndent(childEndLine, item.containers);
+
+            if (
+              endLineIndent &&
+              endLineIndent.indentWidth >= item.oldContentIndent &&
+              endLineIndent.indentWidth <= item.oldContentIndent + 3
+            ) {
+              hasClosingFence = isClosingFenceText(
+                endLine.slice(endLineIndent.nonWhitespaceIndex),
+                openingFence,
+              );
+
+              if (
+                hasClosingFence &&
+                (indentHasTab(endLine, endLineIndent) ||
+                  endLineIndent.indentWidth < item.newContentIndent ||
+                  endLineIndent.indentWidth > item.newContentIndent + 3)
+              ) {
+                return false;
+              }
+            }
+          }
+
+          const contentEndLine = hasClosingFence ? childEndLine - 1 : childEndLine;
+
+          for (
+            let lineNumber = childStartLine + 1;
+            lineNumber <= contentEndLine;
+            lineNumber++
+          ) {
+            const line = lines[lineNumber - 1];
+
+            if (whitespaceOnlyRegex.test(line)) {
+              if (line.includes('\t')) return false;
+
+              continue;
+            }
+
+            const lineIndent = getLineIndent(lineNumber, item.containers);
+
+            if (!lineIndent) return false;
+            if (lineIndent.isBlank) {
+              if (
+                line
+                  .slice(lineIndent.prefixCharIndex, lineIndent.nonWhitespaceIndex)
+                  .includes('\t')
+              ) {
+                return false;
+              }
+
+              continue;
+            }
+
+            if (
+              indentHasTab(line, lineIndent) ||
+              lineIndent.indentWidth < item.newContentIndent
+            ) {
+              return false;
+            }
+
+            if (
+              item.newContentIndent > item.oldContentIndent &&
+              lineIndent.indentWidth >= item.oldContentIndent + 4 &&
+              lineIndent.indentWidth <= item.newContentIndent + 3 &&
+              isClosingFenceText(line.slice(lineIndent.nonWhitespaceIndex), openingFence)
+            ) {
+              return false;
+            }
+          }
+
+          return true;
+        }
+
+        /**
+         * Checks whether moving an item's marker preserves the types and values of its blocks.
+         * @param item Item being fixed.
+         * @returns `true` when the item's existing content stays intact.
+         */
+        function preservesItemContent(item: ListItemInfo): boolean {
+          for (const child of item.node.children) {
+            if (!child.position) return false;
+
+            const childStartLine = child.position.start.line;
+            const childEndLine = child.position.end.line;
+
+            if (
+              child.type === 'list' &&
+              child.children.every(listChild => itemByNode.has(listChild))
+            ) {
+              if (item.newContentIndent > item.oldContentIndent) {
+                for (
+                  let lineNumber = childStartLine;
+                  lineNumber <= childEndLine;
+                  lineNumber++
+                ) {
+                  const line = lines[lineNumber - 1];
+
+                  if (whitespaceOnlyRegex.test(line)) continue;
+
+                  const lineIndent = getLineIndent(lineNumber, item.containers);
+
+                  if (!lineIndent) return false;
+                  if (lineIndent.isBlank) continue;
+
+                  const lineStartOffset = sourceCode.getIndexFromLoc({
+                    line: lineNumber,
+                    column: 1,
+                  });
+                  const isTrackedMarkerLine = itemByMarkerOffset.has(
+                    lineStartOffset + lineIndent.nonWhitespaceIndex,
+                  );
+
+                  if (
+                    !isTrackedMarkerLine &&
+                    lineIndent.indentWidth < item.newContentIndent
+                  ) {
+                    return false;
+                  }
+                }
+              }
+
+              continue;
+            }
+
+            if (childStartLine === item.line && childEndLine === item.line) continue;
+
+            if (child.type === 'paragraph') {
+              for (
+                let lineNumber = childStartLine;
+                lineNumber <= childEndLine;
+                lineNumber++
+              ) {
+                if (
+                  lineNumber === item.line ||
+                  whitespaceOnlyRegex.test(lines[lineNumber - 1])
+                ) {
+                  continue;
+                }
+
+                const lineIndent = getLineIndent(lineNumber, item.containers);
+
+                if (!lineIndent) return false;
+                if (lineIndent.isBlank) continue;
+
+                const width = lineIndent.indentWidth;
+
+                if (lineNumber === childStartLine) {
+                  if (
+                    width < item.newContentIndent ||
+                    width > item.newContentIndent + 3
+                  ) {
+                    return false;
+                  }
+                } else if (
+                  item.newContentIndent > item.oldContentIndent &&
+                  (width < item.newContentIndent ||
+                    (width >= item.oldContentIndent + 4 &&
+                      width <= item.newContentIndent + 3))
+                ) {
+                  return false;
+                }
+              }
+
+              continue;
+            }
+
+            if (child.type === 'code') {
+              if (!preservesFencedCodeBlock(item, childStartLine, childEndLine)) {
+                return false;
+              }
+
+              continue;
+            }
+
+            if (child.type === 'thematicBreak') {
+              if (childStartLine !== childEndLine) return false;
+
+              const lineIndent = getLineIndent(childStartLine, item.containers);
+
+              if (
+                !lineIndent ||
+                lineIndent.isBlank ||
+                lineIndent.indentWidth < item.newContentIndent ||
+                lineIndent.indentWidth > item.newContentIndent + 3
+              ) {
+                return false;
+              }
+
+              continue;
+            }
+
+            if (child.type === 'heading') {
+              for (
+                let lineNumber = childStartLine;
+                lineNumber <= childEndLine;
+                lineNumber++
+              ) {
+                if (
+                  lineNumber === item.line ||
+                  whitespaceOnlyRegex.test(lines[lineNumber - 1])
+                ) {
+                  continue;
+                }
+
+                const lineIndent = getLineIndent(lineNumber, item.containers);
+
+                if (!lineIndent) return false;
+                if (lineIndent.isBlank) continue;
+
+                const width = lineIndent.indentWidth;
+
+                if (
+                  width < item.newContentIndent ||
+                  width > item.newContentIndent + 3 ||
+                  (lineNumber > childStartLine &&
+                    item.newContentIndent > item.oldContentIndent &&
+                    width >= item.oldContentIndent + 4 &&
+                    width <= item.newContentIndent + 3)
+                ) {
+                  return false;
+                }
+              }
+
+              continue;
+            }
+
+            return false;
+          }
+
+          return true;
+        }
+
+        /**
+         * Checks whether replacing the item's indentation keeps the list structure intact
+         * regardless of whether related items also apply their fixes.
          * @param item Item being fixed.
          * @returns `true` when the fix is safe.
          */
@@ -676,34 +1086,71 @@ export default {
           } else {
             if (!item.parentItem) return false;
 
-            const parentContentIndent = getResultingContentIndent(item.parentItem);
+            const parent = item.parentItem;
 
-            // A nested marker must stay within three spaces of its parent's content indentation.
+            // A nested marker must stay within three spaces of its parent's content indentation,
+            // both before and after the parent's own fix is applied.
             if (
-              item.expectedIndent < parentContentIndent ||
-              item.expectedIndent > parentContentIndent + 3
+              item.expectedIndent < parent.oldContentIndent ||
+              item.expectedIndent > parent.oldContentIndent + 3
+            ) {
+              return false;
+            }
+
+            if (
+              isFixCandidate(parent) &&
+              (item.expectedIndent < parent.newContentIndent ||
+                item.expectedIndent > parent.newContentIndent + 3)
             ) {
               return false;
             }
           }
 
-          // The item must not become a child of its previous sibling.
-          if (
-            item.previousSibling &&
-            item.expectedIndent >= getResultingContentIndent(item.previousSibling)
-          ) {
-            return false;
+          if (item.newContentIndent !== item.oldContentIndent) {
+            for (const child of item.childItems) {
+              if (
+                child.actualIndent < item.newContentIndent ||
+                child.actualIndent > item.newContentIndent + 3
+              ) {
+                return false;
+              }
+
+              if (
+                isFixCandidate(child) &&
+                (child.expectedIndent < item.newContentIndent ||
+                  child.expectedIndent > item.newContentIndent + 3)
+              ) {
+                return false;
+              }
+            }
+
+            if (!preservesItemContent(item)) return false;
           }
 
-          if (item.newContentIndent > item.oldContentIndent) {
-            for (
-              let lineNumber = item.line + 1;
-              lineNumber <= item.endLine;
-              lineNumber++
+          // The item must not become a child of its previous sibling, whether or not that
+          // sibling applies its own fix.
+          if (item.previousSibling) {
+            const previous = item.previousSibling;
+
+            if (item.expectedIndent >= previous.oldContentIndent) return false;
+
+            if (
+              isFixCandidate(previous) &&
+              item.expectedIndent >= previous.newContentIndent
             ) {
-              if (!lineKeepsContent(item, lineNumber)) return false;
+              return false;
             }
-          } else if (item.newContentIndent < item.oldContentIndent) {
+          }
+
+          if (item.hasPreviousUntrackedList) {
+            if (item.previousBlockContentIndent === null) {
+              if (item.expectedIndent > item.actualIndent) return false;
+            } else if (item.expectedIndent >= item.previousBlockContentIndent) {
+              return false;
+            }
+          }
+
+          if (item.newContentIndent < item.oldContentIndent) {
             for (
               let lineNumber = item.endLine + 1;
               lineNumber <= lines.length;
@@ -720,12 +1167,16 @@ export default {
         }
 
         // Failing a check for one item can make related items unsafe, so iterate until stable.
+        // Checking in reverse order lets a parent fix stand when only a simultaneous child fix
+        // would conflict with its new content indentation.
         let changed = true;
 
         while (changed) {
           changed = false;
 
-          for (const item of items) {
+          for (let index = items.length - 1; index >= 0; index--) {
+            const item = items[index];
+
             if (isFixCandidate(item) && !isSafeFix(item)) {
               item.fixable = false;
               changed = true;
