@@ -180,6 +180,7 @@ $$
 ```js
 'md/no-consecutive-blank-line': ['error', {
   max: 1,
+  skipBlockquote: true,
   skipCode: true,
   skipMath: true,
 }]
@@ -192,6 +193,12 @@ $$
 Set the maximum number of consecutive blank lines to allow.
 
 This value must be an integer greater than or equal to `1`.
+
+### `skipBlockquote`
+
+> Type: `boolean` / Default: `true`
+
+`true` allows consecutive blank lines in all blockquotes. The `skipCode` and `skipMath` options also apply inside blockquotes.
 
 ### `skipCode`
 

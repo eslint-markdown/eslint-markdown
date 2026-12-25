@@ -43,6 +43,39 @@ bar`,
       options: [{ max: 2 }],
     },
 
+    // `skipBlockquote` option
+    {
+      name: 'Quoted blank lines are allowed by default',
+      code: `> foo
+>
+>
+> bar`,
+    },
+    {
+      name: 'Blank lines at different blockquote depths are counted separately',
+      code: `foo
+
+>
+> >
+>
+
+bar`,
+      options: [{ skipBlockquote: false }],
+    },
+    {
+      name: 'Checking blockquotes preserves blank lines in skipped code and math blocks',
+      code: `> ~~~js
+>
+>
+> ~~~
+> $$
+>
+>
+> $$`,
+      options: [{ skipBlockquote: false }],
+      languageOptions: { math: true },
+    },
+
     // `skipCode` option
     {
       code: `\`\`\`
@@ -433,6 +466,31 @@ foo`,
           line: 5,
           column: 1,
           endLine: 6,
+          endColumn: 1,
+        },
+      ],
+    },
+
+    // `skipBlockquote` option
+    {
+      name: 'Only blank lines beyond max are removed from a nested blockquote',
+      code: `> > foo
+>>
+> >\t
+> >
+> > bar`.replaceAll('\n', '\r\n'),
+      output: `> > foo
+>>
+> >\t
+> > bar`.replaceAll('\n', '\r\n'),
+      options: [{ max: 2, skipBlockquote: false }],
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 2 },
+          line: 4,
+          column: 1,
+          endLine: 5,
           endColumn: 1,
         },
       ],
