@@ -46,6 +46,10 @@ All packages are located in the `packages` directory, and the documentation can 
 
 1. Submit a pull request.🙇‍♂️
 
+## AI Usage
+
+We do not accept pull requests that introduce new rules developed with substantive AI assistance. Maintainers may close other AI-assisted pull requests at their discretion.
+
 ## Helpful Websites
 
 - [ESLint Code Explorer](https://explorer.eslint.org)
