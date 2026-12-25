@@ -35,6 +35,38 @@ type MessageIds = 'style';
 
 const STRONG_STYLE = ['*', '_'] as const;
 
+/**
+ * Matches a Unicode whitespace or punctuation character as defined by CommonMark.
+ * @see https://spec.commonmark.org/0.31.2/#unicode-punctuation-character
+ */
+const whitespaceOrPunctuationRegex = /[\s\p{P}\p{S}]/u;
+
+/**
+ * Checks whether a `_` delimiter can be placed next to the character at the offset.
+ * @param text The Markdown source text.
+ * @param offset Offset of the character next to the delimiter.
+ * @param isWrappingDelimiter Whether the character is a delimiter of the emphasis or strong wrapping this node.
+ */
+function isUnderscoreBoundary(
+  text: string,
+  offset: number,
+  isWrappingDelimiter: boolean,
+) {
+  const character = text[offset];
+
+  // Any other `_` merges into the new delimiter.
+  if (character === '_' && !isWrappingDelimiter) {
+    return false;
+  }
+
+  // Intraword `_` cannot open or close emphasis.
+  if (character !== undefined && !whitespaceOrPunctuationRegex.test(character)) {
+    return false;
+  }
+
+  return true;
+}
+
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
@@ -87,8 +119,9 @@ export default {
     /**
      * @param startOffset Start offset of the style marker.
      * @param endOffset End offset of the style marker.
+     * @param isFixable Whether the style marker can be changed without losing the strong style.
      */
-    function reportStyle(startOffset: number, endOffset: number) {
+    function reportStyle(startOffset: number, endOffset: number, isFixable: boolean) {
       const stringifiedStrongStyle = String(strongStyle).repeat(2);
 
       context.report({
@@ -104,6 +137,10 @@ export default {
         },
 
         fix(fixer) {
+          if (!isFixable) {
+            return null;
+          }
+
           return fixer.replaceTextRange([startOffset, endOffset], stringifiedStrongStyle);
         },
       });
@@ -119,8 +156,36 @@ export default {
         }
 
         if (strongStyle !== currentStrongStyle) {
-          reportStyle(nodeStartOffset, nodeStartOffset + 2);
-          reportStyle(nodeEndOffset - 2, nodeEndOffset);
+          let isFixable = true;
+
+          if (strongStyle === '_') {
+            const parent = sourceCode.getParent(node);
+            const isInsideEmphasis =
+              parent?.type === 'emphasis' || parent?.type === 'strong';
+            const isFirstChild = isInsideEmphasis && parent.children[0] === node;
+            const isLastChild = isInsideEmphasis && parent.children.at(-1) === node;
+
+            const canChangeBefore = isUnderscoreBoundary(
+              sourceCode.text,
+              nodeStartOffset - 1,
+              isFirstChild,
+            );
+            const canChangeAfter = isUnderscoreBoundary(
+              sourceCode.text,
+              nodeEndOffset,
+              isLastChild,
+            );
+
+            // `_` in the text can pair with the new delimiter.
+            const canChangeInside = node.children.every(
+              child => child.type !== 'text' || !child.value.includes('_'),
+            );
+
+            isFixable = canChangeBefore && canChangeAfter && canChangeInside;
+          }
+
+          reportStyle(nodeStartOffset, nodeStartOffset + 2, isFixable);
+          reportStyle(nodeEndOffset - 2, nodeEndOffset, isFixable);
         }
       },
     };
