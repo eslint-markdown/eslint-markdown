@@ -7,12 +7,45 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { expect, it, vi } from 'vitest';
+import { Linter } from 'eslint/universal';
+import markdown from '@eslint/markdown';
 import ruleTester from '../tests/rule-tester.js';
 import rule from './consistent-code-style.js';
 
 // --------------------------------------------------------------------------------
 // Test
 // --------------------------------------------------------------------------------
+
+it('warns once when deprecated blank line options are enabled', async ({
+  onTestFinished,
+}) => {
+  // The rule tester may already have triggered the warning.
+  vi.resetModules();
+  const { default: md } = await import('../index.js');
+  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  onTestFinished(() => warn.mockRestore());
+
+  const linter = new Linter();
+  const config = { language: 'markdown/commonmark', plugins: { markdown, md } };
+
+  linter.verify('', { ...config, rules: { 'md/consistent-code-style': 'error' } });
+  expect(warn).not.toHaveBeenCalled();
+
+  linter.verify('', {
+    ...config,
+    rules: { 'md/consistent-code-style': ['error', { blankLineAbove: 1 }] },
+  });
+  linter.verify('', {
+    ...config,
+    rules: { 'md/consistent-code-style': ['error', { blankLineBelow: 1 }] },
+  });
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    expect.stringMatching(
+      /blankLineAbove.*blankLineBelow.*deprecated.*md\/require-blank-line-around/u,
+    ),
+  );
+});
 
 ruleTester('consistent-code-style', rule, {
   valid: [

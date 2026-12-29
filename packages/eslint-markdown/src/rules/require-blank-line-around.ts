@@ -9,10 +9,10 @@
 // --------------------------------------------------------------------------------
 
 import type { MarkdownRuleVisitor } from '@eslint/markdown';
-import type { Heading, List, Table, ThematicBreak } from 'mdast';
+import type { Code, Heading, List, Table, ThematicBreak } from 'mdast';
 import type { Math } from 'mdast-util-math';
 import type { Point } from 'unist';
-import { isBlankLine } from '../core/utils/index.js';
+import { getCodeStyle, isBlankLine } from '../core/utils/index.js';
 import { URL_RULE_DOCS } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
 
@@ -54,7 +54,14 @@ type MessageIds = 'above' | 'below';
 // Helper
 // --------------------------------------------------------------------------------
 
-const BASE_SELECTORS = ['heading', 'list', 'math', 'table', 'thematicBreak'] as const;
+const BASE_SELECTORS = [
+  'code',
+  'heading',
+  'list',
+  'math',
+  'table',
+  'thematicBreak',
+] as const;
 const HEADING_DEPTHS = [1, 2, 3, 4, 5, 6] as const satisfies Heading['depth'][];
 const ESQUERY_OPERATORS = ['=', '<', '<=', '>', '>='] as const;
 const HEADING_DEPTH_SELECTORS = ESQUERY_OPERATORS.flatMap(operator =>
@@ -171,9 +178,17 @@ export default {
       const config = selectorConfig[selector];
 
       listeners[config?.selector ?? selector] = (
-        node: Heading | List | Math | Table | ThematicBreak,
+        node: Code | Heading | List | Math | Table | ThematicBreak,
       ) => {
         const { start: nodeStart, end: nodeEnd } = sourceCode.getLoc(node);
+
+        // Like markdownlint's MD031, only check fenced code blocks.
+        if (
+          node.type === 'code' &&
+          getCodeStyle(lines[nodeStart.line - 1][nodeStart.column - 1]) === 'indent'
+        ) {
+          return;
+        }
 
         // ------------------------------------------------------------------------
         // 1. Check blank lines above the selected element.

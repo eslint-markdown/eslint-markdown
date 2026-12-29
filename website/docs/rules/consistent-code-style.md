@@ -95,28 +95,6 @@ code block 2
 ```
 ````
 
-#### With `{ blankLineAbove: 1 }` Option
-
-````md eslint-check
-<!-- eslint md/consistent-code-style: ['error', { blankLineAbove: 1 }] -->
-
-Paragraph
-```js
-console.log('missing blank line above');
-```
-````
-
-#### With `{ blankLineBelow: 1 }` Option
-
-````md eslint-check
-<!-- eslint md/consistent-code-style: ['error', { blankLineBelow: 1 }] -->
-
-```js
-console.log('missing blank line below');
-```
-Paragraph
-````
-
 ### :white_check_mark: Correct {#correct}
 
 Examples of **correct** code for this rule:
@@ -185,30 +163,6 @@ code block 1
 ~~~
 ````
 
-#### With `{ blankLineAbove: 1 }` Option
-
-````md eslint-check
-<!-- eslint md/consistent-code-style: ['error', { blankLineAbove: 1 }] -->
-
-Paragraph
-
-```js
-console.log('blank line above');
-```
-````
-
-#### With `{ blankLineBelow: 1 }` Option
-
-````md eslint-check
-<!-- eslint md/consistent-code-style: ['error', { blankLineBelow: 1 }] -->
-
-```js
-console.log('blank line below');
-```
-
-Paragraph
-````
-
 ## Options
 
 ```js
@@ -229,6 +183,8 @@ You can also specify a particular style by setting style to `'indent'`, `'fence-
 
 ### `blankLineAbove`
 
+> **Deprecated.** Use `{ selector: 'code', above: 1, below: false }` in [`md/require-blank-line-around`](require-blank-line-around.md#options) to require one blank line above each fenced code block.
+
 > Type: `number | false` / Default: `false`
 
 Require a specific number of blank lines above each fenced code block.
@@ -242,6 +198,8 @@ For compatibility with `markdownlint`'s [`MD031` - Fenced code blocks should be 
 :::
 
 ### `blankLineBelow`
+
+> **Deprecated.** Use `{ selector: 'code', above: false, below: 1 }` in [`md/require-blank-line-around`](require-blank-line-around.md#options) to require one blank line below each fenced code block.
 
 > Type: `number | false` / Default: `false`
 

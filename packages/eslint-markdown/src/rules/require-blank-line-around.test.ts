@@ -26,6 +26,266 @@ ruleTester('require-blank-line-around', rule, {
       code: '  ',
     },
 
+    // `code` - `above` option
+    {
+      name: 'Code: ignores the line above an indented code block',
+      code: `# Heading
+    code block 1`,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: allows a fence on the first line when one blank line is required above',
+      code: `\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: accepts one leading blank line',
+      code: `
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: accepts two leading blank lines when one is required',
+      code: `
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: allows a fence on the first line when two blank lines are required above',
+      code: `\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: does not require a second blank line before the start of the file',
+      code: `
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: accepts two required leading blank lines',
+      code: `
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: accepts three leading blank lines when two are required',
+      code: `
+
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: accepts one blank line after a paragraph',
+      code: `Paragraph
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: accepts two blank lines after a paragraph',
+      code: `Paragraph
+
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: accepts a blank line above a fence in a blockquote',
+      code: `>
+> \`\`\`
+> code block 1
+> \`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: accepts a blank line above a fence in a nested blockquote',
+      code: `> >
+> > \`\`\`
+> > code block 1
+> > \`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+
+    // `code` - `below` option
+    {
+      name: 'Code: ignores the line below an indented code block',
+      code: `    code block 1
+# Heading`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: allows a fence at the end of the file when one blank line is required below',
+      code: `\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: accepts a final newline',
+      code: `\`\`\`
+code block 1
+\`\`\`
+`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: accepts a trailing blank line',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: allows a fence at the end of the file when two blank lines are required below',
+      code: `\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: does not require a second blank line past the end of the file',
+      code: `\`\`\`
+code block 1
+\`\`\`
+`,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: accepts one trailing blank line before the end of the file when two are required',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+`,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: accepts two required trailing blank lines',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+
+`,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: accepts one blank line before a paragraph',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: accepts two blank lines before a paragraph',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: accepts a blank line below a fence in a blockquote',
+      code: `> \`\`\`
+> code block 1
+> \`\`\`
+>`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: accepts a blank line below a fence in a nested blockquote',
+      code: `> > \`\`\`
+> > code block 1
+> > \`\`\`
+> >`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+
+    // `code` - `above` and `below` options (mixed)
+    {
+      name: 'Code: accepts one blank line on each side',
+      code: `Paragraph
+
+\`\`\`
+code block 1
+\`\`\`
+
+Paragraph`,
+      options: ['code'],
+    },
+    {
+      name: 'Code: accepts two blank lines on each side',
+      code: `Paragraph
+
+
+\`\`\`
+code block 1
+\`\`\`
+
+
+Paragraph`,
+      options: [{ selector: 'code', above: 2, below: 2 }],
+    },
+    {
+      name: 'Code: accepts two blank lines above and three below',
+      code: `Paragraph
+
+
+\`\`\`
+code block 1
+\`\`\`
+
+
+
+Paragraph`,
+      options: [{ selector: 'code', above: 2, below: 3 }],
+    },
+    {
+      name: 'Code: accepts blank lines on both sides in a blockquote',
+      code: `>
+> \`\`\`
+> code block 1
+> \`\`\`
+>`,
+      options: [{ selector: 'code', above: 1, below: 1 }],
+    },
+    {
+      name: 'Code: accepts blank lines on both sides in a nested blockquote',
+      code: `> >
+> > \`\`\`
+> > code block 1
+> > \`\`\`
+> >`,
+      options: [{ selector: 'code', above: 1, below: 1 }],
+    },
+
     // `heading`
     {
       name: 'Heading: accepts blank lines around an ATX heading',
@@ -811,6 +1071,449 @@ title = "Example"
   ],
 
   invalid: [
+    // `code` - `above` option
+    {
+      name: 'Code: reports a missing blank line above the opening fence',
+      code: `Paragraph
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports missing blank lines above the opening fence when three blank lines are required',
+      code: `Paragraph
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 3, below: false }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports the opening line of a fenced block with a language',
+      code: `Paragraph
+\`\`\`js
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 6,
+          data: { selector: 'code', above: 1 },
+        },
+      ],
+    },
+
+    // `code` - `below` option
+    {
+      name: 'Code: reports a missing blank line below the closing fence',
+      code: `\`\`\`
+code block 1
+\`\`\`
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports missing blank lines below the closing fence when three blank lines are required',
+      code: `\`\`\`
+code block 1
+\`\`\`
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 3 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { selector: 'code', below: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports the closing fence of an empty block',
+      code: `~~~
+~~~
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports an indented closing fence',
+      code: '```\ncode block 1\n   ```\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: includes one trailing space in the closing fence range',
+      code: '```\ncode block 1\n``` \nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 5,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: includes three trailing spaces in the closing fence range',
+      code: '```\ncode block 1\n```   \nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: includes one trailing tab in the closing fence range',
+      code: '```\ncode block 1\n```\t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 5,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: includes two trailing tabs in the closing fence range',
+      code: '```\ncode block 1\n```\t\t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 6,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: includes mixed trailing spaces and tabs in the closing fence range',
+      code: '```\ncode block 1\n``` \t  \t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 9,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports a closing tilde fence with trailing spaces',
+      code: '~~~\ncode block 1\n~~~   \nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports a longer closing tilde fence with trailing tabs',
+      code: '~~~\ncode block 1\n~~~~~\t\t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 8,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports a blockquoted closing fence with trailing tabs and spaces',
+      code: '> ```\n> code block 1\n> ```\t \t  \n> Paragraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 11,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports the last line of an unclosed block in a blockquote',
+      code: '> ~~~\n> code\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports the last line of an unclosed block in a blockquote with CRLF line endings',
+      code: '> ~~~\r\n> code\r\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports the last line containing a tilde in an unclosed block in a blockquote',
+      code: '> ~~~\n> code ~ content\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 17,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports the last line of an unclosed block in a list',
+      code: '- ~~~\n  code\n\nParagraph',
+      options: [{ selector: 'code', above: false, below: 2 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 1,
+          data: { selector: 'code', below: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports an empty unclosed block in a blockquote',
+      code: '> ~~~\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+
+    // `code` - `above` and `below` options (mixed)
+    {
+      name: 'Code: reports missing blank lines on both sides by default',
+      code: `Paragraph
+\`\`\`
+code block 1
+\`\`\`
+Paragraph`,
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports one blank line on each side when two are required',
+      code: `Paragraph
+
+\`\`\`
+code block 1
+\`\`\`
+
+Paragraph`,
+      options: [{ selector: 'code', above: 2, below: 2 }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { selector: 'code', above: 2 },
+        },
+        {
+          messageId: 'below',
+          line: 5,
+          column: 1,
+          endLine: 5,
+          endColumn: 4,
+          data: { selector: 'code', below: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports an escaped blockquote marker above the opening fence',
+      code: `> \\>
+> \`\`\`
+> code block 1
+> \`\`\`
+>`,
+      options: [{ selector: 'code', above: 1, below: 1 }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 3,
+          endLine: 2,
+          endColumn: 6,
+          data: { selector: 'code', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports an escaped blockquote marker below the closing fence',
+      code: `>
+> \`\`\`
+> code block 1
+> \`\`\`
+> \\>`,
+      options: [{ selector: 'code', above: 1, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 6,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: reports missing blank lines around a tilde-fenced block',
+      code: `Paragraph
+~~~
+const value = 1;
+~~~
+Paragraph`,
+      options: ['code'],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+
     // `heading`
     {
       name: 'Heading: reports a missing blank line above an ATX heading by default',

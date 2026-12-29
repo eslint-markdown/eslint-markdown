@@ -44,10 +44,7 @@ export const mdRules = {
    * Enforce consistent code style.
    * @see https://eslint-markdown.lumir.page/docs/rules/consistent-code-style
    */
-  'md/consistent-code-style': [
-    'error',
-    { style: 'fence-backtick', blankLineAbove: 1, blankLineBelow: 1 },
-  ],
+  'md/consistent-code-style': ['error', { style: 'fence-backtick' }],
 
   /**
    * Enforce consistent delete style.
