@@ -76,7 +76,7 @@
     "parse5": "^8.1.1"
   },
   "devDependencies": {
-    "@eslint/markdown": "^9.0.0",
+    "@eslint/markdown": "^9.1.0",
     "@types/mdast": "^4.0.4",
     "@types/unist": "^3.0.3",
     "eslint": "^10.17.0",
