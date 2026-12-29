@@ -236,6 +236,33 @@ describe('index', () => {
         assert(math.type === 'math');
         assert.strictEqual(math.value, 'y = 2');
       });
+
+      // Regression tests
+      it('should replace U+0000 with U+FFFD in text', () => {
+        assert.deepStrictEqual(parse('a\u0000b'), parse('a\uFFFDb'));
+      });
+
+      it('should exclude CRLF from an unclosed code fence in a blockquote', () => {
+        const blockquote = parse('> ```\r\n> aaa\r\n').children[0];
+
+        assert(blockquote.type === 'blockquote');
+
+        const code = blockquote.children[0];
+
+        assert(code.type === 'code');
+        assert.deepStrictEqual(code.position?.end, { line: 2, column: 6, offset: 12 });
+      });
+
+      it('should exclude CRLF from an unclosed math block in a blockquote', () => {
+        const blockquote = parse('> $$\r\n> x\r\n', { math: true }).children[0];
+
+        assert(blockquote.type === 'blockquote');
+
+        const math = blockquote.children[0];
+
+        assert(math.type === 'math');
+        assert.deepStrictEqual(math.position?.end, { line: 2, column: 4, offset: 9 });
+      });
     });
   });
 
