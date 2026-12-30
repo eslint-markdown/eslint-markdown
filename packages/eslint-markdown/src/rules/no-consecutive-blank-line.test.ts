@@ -43,13 +43,20 @@ bar`,
       options: [{ max: 2 }],
     },
 
-    // `skipBlockquote` option
+    // `checkInBlockquote` option
     {
-      name: 'Quoted blank lines are allowed by default',
+      name: 'A single blank line in a nested blockquote is allowed by default',
+      code: `> > foo
+> >
+> > bar`,
+    },
+    {
+      name: '`checkInBlockquote: false` allows consecutive blank lines in blockquotes',
       code: `> foo
 >
 >
 > bar`,
+      options: [{ checkInBlockquote: false }],
     },
     {
       name: 'Blank lines at different blockquote depths are counted separately',
@@ -60,7 +67,6 @@ bar`,
 >
 
 bar`,
-      options: [{ skipBlockquote: false }],
     },
     {
       name: 'Checking blockquotes preserves blank lines in skipped code and math blocks',
@@ -72,7 +78,6 @@ bar`,
 >
 >
 > $$`,
-      options: [{ skipBlockquote: false }],
       languageOptions: { math: true },
     },
 
@@ -471,7 +476,47 @@ foo`,
       ],
     },
 
-    // `skipBlockquote` option
+    // `checkInBlockquote` option
+    {
+      name: 'Consecutive blank lines in blockquotes are reported by default',
+      code: `> foo
+>
+>
+> bar`,
+      output: `> foo
+>
+> bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: 'Consecutive blank lines in a nested blockquote are reported by default',
+      code: `> > foo
+> >
+> >
+> > bar`,
+      output: `> > foo
+> >
+> > bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
     {
       name: 'Only blank lines beyond max are removed from a nested blockquote',
       code: `> > foo
@@ -483,7 +528,7 @@ foo`,
 >>
 > >\t
 > > bar`.replaceAll('\n', '\r\n'),
-      options: [{ max: 2, skipBlockquote: false }],
+      options: [{ max: 2, checkInBlockquote: true }],
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',

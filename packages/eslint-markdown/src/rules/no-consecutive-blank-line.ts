@@ -29,10 +29,11 @@ type RuleOptions = [
      */
     max: number;
     /**
-     * `true` allows consecutive blank lines in blockquotes.
+     * `false` allows consecutive blank lines in all blockquotes.
+     * The `skipCode` and `skipMath` options also apply inside blockquotes.
      * @default true
      */
-    skipBlockquote: boolean;
+    checkInBlockquote: boolean;
     /**
      * `true` allows consecutive blank lines in all code blocks, while `string[]` allows consecutive blank lines only in code blocks for the specified languages.
      * @default true
@@ -75,7 +76,7 @@ export default {
             type: 'integer',
             minimum: 1,
           },
-          skipBlockquote: {
+          checkInBlockquote: {
             type: 'boolean',
           },
           skipCode: {
@@ -103,7 +104,7 @@ export default {
     defaultOptions: [
       {
         max: 1,
-        skipBlockquote: true,
+        checkInBlockquote: true,
         skipCode: true,
         skipMath: true,
       },
@@ -117,7 +118,7 @@ export default {
 
   create(context) {
     const { options, sourceCode } = context;
-    const [{ max, skipBlockquote, skipCode, skipMath }] = options;
+    const [{ max, checkInBlockquote, skipCode, skipMath }] = options;
     const { lines, text } = sourceCode;
 
     const skipRanges = new SkipRanges();
@@ -126,12 +127,12 @@ export default {
 
     return {
       blockquote(node) {
-        if (skipBlockquote) return;
+        if (!checkInBlockquote) return;
         blockquoteDepthAtLine[sourceCode.getLoc(node).start.line] = ++blockquoteDepth;
       },
 
       'blockquote:exit'(node) {
-        if (skipBlockquote) return;
+        if (!checkInBlockquote) return;
         blockquoteDepthAtLine[sourceCode.getLoc(node).end.line + 1] = --blockquoteDepth;
       },
 

@@ -26,6 +26,15 @@ foo
 bar
 ```
 
+```md eslint-check
+<!-- eslint md/no-consecutive-blank-line: 'error' -->
+
+> foo
+>
+>
+> bar
+```
+
 #### With `{ max: 2 }` Option
 
 ```md eslint-check
@@ -98,6 +107,14 @@ foo
 bar
 ```
 
+```md eslint-check
+<!-- eslint md/no-consecutive-blank-line: 'error' -->
+
+> foo
+>
+> bar
+```
+
 ````md eslint-check
 <!-- eslint md/no-consecutive-blank-line: 'error' -->
 
@@ -118,6 +135,17 @@ foo
 
 
 bar
+```
+
+#### With `{ checkInBlockquote: false }` Option
+
+```md eslint-check
+<!-- eslint md/no-consecutive-blank-line: ['error', { checkInBlockquote: false }] -->
+
+> foo
+>
+>
+> bar
 ```
 
 #### With `{ skipCode: true }` Option
@@ -180,7 +208,7 @@ $$
 ```js
 'md/no-consecutive-blank-line': ['error', {
   max: 1,
-  skipBlockquote: true,
+  checkInBlockquote: true,
   skipCode: true,
   skipMath: true,
 }]
@@ -194,11 +222,11 @@ Set the maximum number of consecutive blank lines to allow.
 
 This value must be an integer greater than or equal to `1`.
 
-### `skipBlockquote`
+### `checkInBlockquote`
 
 > Type: `boolean` / Default: `true`
 
-`true` allows consecutive blank lines in all blockquotes. The `skipCode` and `skipMath` options also apply inside blockquotes.
+`false` allows consecutive blank lines in all blockquotes. The `skipCode` and `skipMath` options also apply inside blockquotes.
 
 ### `skipCode`
 
