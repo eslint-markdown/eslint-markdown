@@ -43,12 +43,14 @@ type RuleOptions = [
     /**
      * Require a specific number of blank lines above each fenced code block.
      * @deprecated Use `above` with `selector: 'code'` in `md/require-blank-line-around`.
+     * This option will be removed in either the v0.35.0 or v1.0.0 release.
      * @default false
      */
     blankLineAbove: number | false;
     /**
      * Require a specific number of blank lines below each fenced code block.
      * @deprecated Use `below` with `selector: 'code'` in `md/require-blank-line-around`.
+     * This option will be removed in either the v0.35.0 or v1.0.0 release.
      * @default false
      */
     blankLineBelow: number | false;
@@ -150,7 +152,7 @@ export default {
       hasWarnedAboutBlankLines = true;
       // eslint-disable-next-line no-console -- ESLint only supports deprecating entire rules.
       console.warn(
-        "The `blankLineAbove` and `blankLineBelow` options of `md/consistent-code-style` are deprecated. Use `above` and `below` with `selector: 'code'` in `md/require-blank-line-around` instead.",
+        "The `blankLineAbove` and `blankLineBelow` options of `md/consistent-code-style` are deprecated. Use `above` and `below` with `selector: 'code'` in `md/require-blank-line-around` instead. This option will be removed in either the v0.35.0 or v1.0.0 release.",
       );
     }
 

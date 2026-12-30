@@ -17,36 +17,6 @@ import rule from './consistent-code-style.js';
 // Test
 // --------------------------------------------------------------------------------
 
-it('warns once when deprecated blank line options are enabled', async ({
-  onTestFinished,
-}) => {
-  // The rule tester may already have triggered the warning.
-  vi.resetModules();
-  const { default: md } = await import('../index.js');
-  const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-  onTestFinished(() => warn.mockRestore());
-
-  const linter = new Linter();
-  const config = { language: 'markdown/commonmark', plugins: { markdown, md } };
-
-  linter.verify('', { ...config, rules: { 'md/consistent-code-style': 'error' } });
-  expect(warn).not.toHaveBeenCalled();
-
-  linter.verify('', {
-    ...config,
-    rules: { 'md/consistent-code-style': ['error', { blankLineAbove: 1 }] },
-  });
-  linter.verify('', {
-    ...config,
-    rules: { 'md/consistent-code-style': ['error', { blankLineBelow: 1 }] },
-  });
-  expect(warn).toHaveBeenCalledExactlyOnceWith(
-    expect.stringMatching(
-      /blankLineAbove.*blankLineBelow.*deprecated.*md\/require-blank-line-around/u,
-    ),
-  );
-});
-
 ruleTester('consistent-code-style', rule, {
   valid: [
     {
@@ -1182,4 +1152,34 @@ Paragraph`,
       ],
     },
   ],
+});
+
+it('warns once when deprecated blank line options are enabled', async () => {
+  // The rule tester may already have triggered the warning.
+  vi.resetModules();
+  const { default: freshRule } = await import('./consistent-code-style.js');
+  using warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
+
+  const md = { rules: { 'consistent-code-style': freshRule } };
+  const verify = (options = {}) =>
+    new Linter().verify('', {
+      language: 'markdown/commonmark',
+      plugins: { markdown, md },
+      rules: { 'md/consistent-code-style': ['error', options] },
+    });
+
+  verify();
+  expect(warn).not.toHaveBeenCalled();
+
+  verify({ blankLineAbove: 1 });
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    expect.stringMatching(
+      "The `blankLineAbove` and `blankLineBelow` options of `md/consistent-code-style` are deprecated. Use `above` and `below` with `selector: 'code'` in `md/require-blank-line-around` instead. This option will be removed in either the v0.35.0 or v1.0.0 release.",
+    ),
+  );
+
+  verify({ blankLineBelow: 1 });
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    "The `blankLineAbove` and `blankLineBelow` options of `md/consistent-code-style` are deprecated. Use `above` and `below` with `selector: 'code'` in `md/require-blank-line-around` instead. This option will be removed in either the v0.35.0 or v1.0.0 release.",
+  );
 });
