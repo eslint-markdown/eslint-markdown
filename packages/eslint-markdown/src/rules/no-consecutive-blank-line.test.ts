@@ -45,10 +45,10 @@ bar`,
 
     // `checkInBlockquote` option
     {
-      name: 'A single blank line in a nested blockquote is allowed by default',
-      code: `> > foo
-> >
-> > bar`,
+      name: 'A single blank line in a blockquote is allowed by default',
+      code: `> foo
+>
+> bar`,
     },
     {
       name: '`checkInBlockquote: false` allows consecutive blank lines in blockquotes',
@@ -57,6 +57,24 @@ bar`,
 >
 > bar`,
       options: [{ checkInBlockquote: false }],
+    },
+    {
+      name: 'Entering a blockquote resets the blank line count',
+      code: `foo
+
+>`,
+    },
+    {
+      name: 'Leaving a blockquote resets the blank line count',
+      code: `>
+
+bar`,
+    },
+    {
+      name: 'A single blank line in a nested blockquote is allowed by default',
+      code: `> > foo
+> >
+> > bar`,
     },
     {
       name: 'Blank lines at different blockquote depths are counted separately',
@@ -75,7 +93,22 @@ bar`,
 >`,
     },
     {
-      name: 'Checking blockquotes preserves blank lines in skipped code and math blocks',
+      name: 'Fenced code inside a blockquote is skipped by default',
+      code: `> ~~~js
+>
+>
+> ~~~`,
+    },
+    {
+      name: 'Math inside a blockquote is skipped by default',
+      code: `> $$
+>
+>
+> $$`,
+      languageOptions: { math: true },
+    },
+    {
+      name: 'Adjacent skipped blocks in a blockquote each retain their blank lines',
       code: `> ~~~js
 >
 >
@@ -504,6 +537,64 @@ foo`,
       ],
     },
     {
+      name: 'A tab after a blockquote marker counts as whitespace',
+      code: `> foo
+>\t
+>
+> bar`,
+      output: `> foo
+>\t
+> bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: 'Fixing a blockquote preserves CRLF line endings',
+      code: '> foo\r\n>\r\n>\r\n> bar',
+      output: '> foo\r\n>\r\n> bar',
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: '`max: 2` reports the third consecutive blank line in a blockquote',
+      code: `> foo
+>
+>
+>
+> bar`,
+      output: `> foo
+>
+>
+> bar`,
+      options: [{ max: 2 }],
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 2 },
+          line: 4,
+          column: 1,
+          endLine: 5,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
       name: 'Consecutive blank lines in a nested blockquote are reported by default',
       code: `> > foo
 > >
@@ -524,7 +615,27 @@ foo`,
       ],
     },
     {
-      name: 'Only blank lines beyond max are removed from a nested blockquote',
+      name: '`>>` and `> >` count as consecutive blank lines in a nested blockquote',
+      code: `> > foo
+>>
+> >
+> > bar`,
+      output: `> > foo
+>>
+> > bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: 'Fixing a nested blockquote preserves the formatting of allowed blank lines',
       code: `> > foo
 >>
 > >\t
