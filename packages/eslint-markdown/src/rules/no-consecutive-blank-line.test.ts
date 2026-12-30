@@ -69,6 +69,12 @@ bar`,
 bar`,
     },
     {
+      name: 'Blank lines in adjacent blockquotes at the same depth are counted separately',
+      code: `- >
+  >
+>`,
+    },
+    {
       name: 'Checking blockquotes preserves blank lines in skipped code and math blocks',
       code: `> ~~~js
 >

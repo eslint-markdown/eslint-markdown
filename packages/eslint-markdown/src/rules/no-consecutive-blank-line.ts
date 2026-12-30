@@ -147,8 +147,8 @@ export default {
       },
 
       'root:exit'() {
-        let consecutiveBlankLineCount = 0;
         let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
+        let consecutiveBlankLineCount = 0;
 
         for (let currentLineIdx = 0; currentLineIdx < lines.length; currentLineIdx++) {
           const startLoc = {
@@ -160,8 +160,11 @@ export default {
             column: 1,
           } as const;
 
+          // Get the change in blockquote depth for this line.
           const depthChange = blockquoteDepthChanges[currentLineIdx];
+          // Add the change to the current depth.
           blockquoteDepth += depthChange ?? 0;
+          // Reset the blank line count at blockquote boundaries, even if the depth stays the same.
           if (depthChange !== undefined) consecutiveBlankLineCount = 0;
 
           if (
