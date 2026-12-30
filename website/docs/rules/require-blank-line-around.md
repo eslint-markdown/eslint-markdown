@@ -49,11 +49,15 @@ Repeat the exercise with a longer rectangle.
 ````md eslint-check
 <!-- eslint md/require-blank-line-around: ['error', 'code'] -->
 
-Run this example.
+Paragraph
 ```js
-console.log(42);
+console.log('missing blank line above');
 ```
-Check the output.
+
+```ts
+console.log('missing blank line below');
+```
+Paragraph
 ````
 
 #### With `'heading'` Selector
@@ -209,13 +213,17 @@ Repeat the exercise with a longer rectangle.
 ````md eslint-check
 <!-- eslint md/require-blank-line-around: ['error', 'code'] -->
 
-Run this example.
+Paragraph
 
 ```js
-console.log(42);
+console.log('blank line above');
 ```
 
-Check the output.
+```ts
+console.log('blank line below');
+```
+
+Paragraph
 ````
 
 #### With `'heading'` Selector
