@@ -29,6 +29,12 @@ type RuleOptions = [
      */
     max: number;
     /**
+     * `false` allows consecutive blank lines in all blockquotes.
+     * The `skipCode` and `skipMath` options also apply inside blockquotes.
+     * @default true
+     */
+    checkInBlockquote: boolean;
+    /**
      * `true` allows consecutive blank lines in all code blocks, while `string[]` allows consecutive blank lines only in code blocks for the specified languages.
      * @default true
      */
@@ -70,6 +76,9 @@ export default {
             type: 'integer',
             minimum: 1,
           },
+          checkInBlockquote: {
+            type: 'boolean',
+          },
           skipCode: {
             oneOf: [
               {
@@ -95,6 +104,7 @@ export default {
     defaultOptions: [
       {
         max: 1,
+        checkInBlockquote: true,
         skipCode: true,
         skipMath: true,
       },
@@ -108,12 +118,23 @@ export default {
 
   create(context) {
     const { options, sourceCode } = context;
-    const [{ max, skipCode, skipMath }] = options;
+    const [{ max, checkInBlockquote, skipCode, skipMath }] = options;
     const { lines, text } = sourceCode;
 
+    const blockquoteDepthChanges: number[] = []; // 0-based line indices, like `lines`.
     const skipRanges = new SkipRanges();
 
     return {
+      blockquote(node) {
+        if (!checkInBlockquote) return;
+
+        const { start, end } = sourceCode.getLoc(node);
+
+        blockquoteDepthChanges[start.line - 1] =
+          (blockquoteDepthChanges[start.line - 1] ?? 0) + 1;
+        blockquoteDepthChanges[end.line] = (blockquoteDepthChanges[end.line] ?? 0) - 1;
+      },
+
       code(node) {
         if (
           Array.isArray(skipCode) ? node.lang && skipCode.includes(node.lang) : skipCode
@@ -126,6 +147,7 @@ export default {
       },
 
       'root:exit'() {
+        let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
         let consecutiveBlankLineCount = 0;
 
         for (let currentLineIdx = 0; currentLineIdx < lines.length; currentLineIdx++) {
@@ -138,9 +160,16 @@ export default {
             column: 1,
           } as const;
 
+          // Get the change in blockquote depth for this line.
+          const depthChange = blockquoteDepthChanges[currentLineIdx];
+          // Add the change to the current depth.
+          blockquoteDepth += depthChange ?? 0;
+          // Reset the blank line count at blockquote boundaries, even if the depth stays the same.
+          if (depthChange !== undefined) consecutiveBlankLineCount = 0;
+
           if (
             skipRanges.includes(sourceCode.getIndexFromLoc(startLoc)) ||
-            !isBlankLine(lines[currentLineIdx])
+            !isBlankLine(lines[currentLineIdx], blockquoteDepth)
           ) {
             consecutiveBlankLineCount = 0;
           } else {

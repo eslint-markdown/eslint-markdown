@@ -43,6 +43,84 @@ bar`,
       options: [{ max: 2 }],
     },
 
+    // `checkInBlockquote` option
+    {
+      name: '`checkInBlockquote: true` allows a single blank line in a blockquote',
+      code: `> foo
+>
+> bar`,
+    },
+    {
+      name: '`checkInBlockquote: true` resets the blank line count when entering a blockquote',
+      code: `foo
+
+>`,
+    },
+    {
+      name: '`checkInBlockquote: true` resets the blank line count when leaving a blockquote',
+      code: `>
+
+bar`,
+    },
+    {
+      name: '`checkInBlockquote: true` allows a single blank line in a nested blockquote',
+      code: `> > foo
+> >
+> > bar`,
+    },
+    {
+      name: '`checkInBlockquote: true` counts blank lines separately at each blockquote depth',
+      code: `foo
+
+>
+> >
+>
+
+bar`,
+    },
+    {
+      name: '`checkInBlockquote: true` counts blank lines separately in adjacent blockquotes at the same depth',
+      code: `- >
+  >
+>`,
+    },
+    {
+      name: '`checkInBlockquote: true` skips fenced code in a blockquote by default',
+      code: `> ~~~js
+>
+>
+> ~~~`,
+    },
+    {
+      name: '`checkInBlockquote: true` skips math blocks in a blockquote by default',
+      code: `> $$
+>
+>
+> $$`,
+      languageOptions: { math: true },
+    },
+    {
+      name: '`checkInBlockquote: true` preserves blank lines in adjacent code and math blocks',
+      code: `> ~~~js
+>
+>
+> ~~~
+> $$
+>
+>
+> $$`,
+      languageOptions: { math: true },
+    },
+
+    {
+      name: '`checkInBlockquote: false` allows consecutive blank lines in blockquotes',
+      code: `> foo
+>
+>
+> bar`,
+      options: [{ checkInBlockquote: false }],
+    },
+
     // `skipCode` option
     {
       code: `\`\`\`
@@ -433,6 +511,149 @@ foo`,
           line: 5,
           column: 1,
           endLine: 6,
+          endColumn: 1,
+        },
+      ],
+    },
+
+    // `checkInBlockquote` option
+    {
+      name: '`checkInBlockquote: true` reports consecutive blank lines in a blockquote',
+      code: `> foo
+>
+>
+> bar`,
+      output: `> foo
+>
+> bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: '`checkInBlockquote: true` treats a tab after a blockquote marker as whitespace',
+      code: `> foo
+>\t
+>
+> bar`,
+      output: `> foo
+>\t
+> bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: '`checkInBlockquote: true` preserves CRLF line endings when fixing a blockquote',
+      code: '> foo\r\n>\r\n>\r\n> bar',
+      output: '> foo\r\n>\r\n> bar',
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: '`checkInBlockquote: true` reports the third consecutive blank line when `max: 2`',
+      code: `> foo
+>
+>
+>
+> bar`,
+      output: `> foo
+>
+>
+> bar`,
+      options: [{ max: 2 }],
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 2 },
+          line: 4,
+          column: 1,
+          endLine: 5,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: '`checkInBlockquote: true` reports consecutive blank lines in a nested blockquote',
+      code: `> > foo
+> >
+> >
+> > bar`,
+      output: `> > foo
+> >
+> > bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: '`checkInBlockquote: true` counts `>>` and `> >` as consecutive blank lines',
+      code: `> > foo
+>>
+> >
+> > bar`,
+      output: `> > foo
+>>
+> > bar`,
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 1 },
+          line: 3,
+          column: 1,
+          endLine: 4,
+          endColumn: 1,
+        },
+      ],
+    },
+    {
+      name: '`checkInBlockquote: true` preserves the formatting of allowed blank lines in a nested blockquote',
+      code: `> > foo
+>>
+> >\t
+> >
+> > bar`.replaceAll('\n', '\r\n'),
+      output: `> > foo
+>>
+> >\t
+> > bar`.replaceAll('\n', '\r\n'),
+      options: [{ max: 2, checkInBlockquote: true }],
+      errors: [
+        {
+          messageId: 'noConsecutiveBlankLine',
+          data: { max: 2 },
+          line: 4,
+          column: 1,
+          endLine: 5,
           endColumn: 1,
         },
       ],
