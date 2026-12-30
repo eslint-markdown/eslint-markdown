@@ -26,6 +26,296 @@ ruleTester('require-blank-line-around', rule, {
       code: '  ',
     },
 
+    // `code` - `above` option
+    {
+      name: 'Code: `above` option - `markdownlint` `MD031` does not check indented code blocks, so no error is reported',
+      code: `# Heading
+    code block 1`,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\``, // Start of file is skipped for blank line check, so no error is reported.
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\``, // Start of file is skipped for blank line check, so no error is reported.
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `
+\`\`\`
+code block 1
+\`\`\``, // Start of file is skipped for blank line check, so no error is reported.
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `
+
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `Paragraph
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: `above` option - `markdownlint` example',
+      code: `Paragraph
+
+
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 2, below: false }],
+    },
+    {
+      name: 'Code: `above` option - with blockquote',
+      code: `>
+> \`\`\`
+> code block 1
+> \`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+    {
+      name: 'Code: `above` option - with nested blockquote',
+      code: `> >
+> > \`\`\`
+> > code block 1
+> > \`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+    },
+
+    // `code` - `below` option
+    {
+      name: 'Code: `below` option - `markdownlint` `MD031` does not check indented code blocks, so no error is reported',
+      code: `    code block 1
+# Heading`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\``, // End of file is skipped for blank line check, so no error is reported.
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\`
+`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\``, // End of file is skipped for blank line check, so no error is reported.
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\`
+`, // End of file is skipped for blank line check, so no error is reported.
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+`,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+
+`,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: `below` option - `markdownlint` example',
+      code: `\`\`\`
+code block 1
+\`\`\`
+
+
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 2 }],
+    },
+    {
+      name: 'Code: `below` option - with blockquote',
+      code: `> \`\`\`
+> code block 1
+> \`\`\`
+>`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+    {
+      name: 'Code: `below` option - with nested blockquote',
+      code: `> > \`\`\`
+> > code block 1
+> > \`\`\`
+> >`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+    },
+
+    // `code` - `above` and `below` options (mixed)
+    {
+      name: 'Code: `above` and `below` options - `markdownlint` example',
+      code: `Paragraph
+
+\`\`\`
+code block 1
+\`\`\`
+
+Paragraph`,
+      options: [
+        {
+          selector: 'code',
+          above: 1,
+          below: 1,
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` and `below` options - `markdownlint` example',
+      code: `Paragraph
+
+
+\`\`\`
+code block 1
+\`\`\`
+
+
+Paragraph`,
+      options: [
+        {
+          selector: 'code',
+          above: 2,
+          below: 2,
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` and `below` options - `markdownlint` example',
+      code: `Paragraph
+
+
+\`\`\`
+code block 1
+\`\`\`
+
+
+
+Paragraph`,
+      options: [
+        {
+          selector: 'code',
+          above: 2,
+          below: 3,
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` and `below` options - with blockquote',
+      code: `>
+> \`\`\`
+> code block 1
+> \`\`\`
+>`,
+      options: [
+        {
+          selector: 'code',
+          above: 1,
+          below: 1,
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` and `below` options - with nested blockquote',
+      code: `> >
+> > \`\`\`
+> > code block 1
+> > \`\`\`
+> >`,
+      options: [
+        {
+          selector: 'code',
+          above: 1,
+          below: 1,
+        },
+      ],
+    },
+
     // `heading`
     {
       name: 'Heading: accepts blank lines around an ATX heading',
@@ -811,6 +1101,483 @@ title = "Example"
   ],
 
   invalid: [
+    // `code` - `above` option
+    {
+      name: 'Code: `above` option',
+      code: `Paragraph
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` option',
+      code: `Paragraph
+\`\`\`
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 3, below: false }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` option - fenced code with language',
+      code: `Paragraph
+\`\`\`js
+code block 1
+\`\`\``,
+      options: [{ selector: 'code', above: 1, below: false }],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 1 },
+        },
+      ],
+    },
+
+    // `code` - `below` option
+    // Report the last line of the code block, as highlighting only the trailing
+    // code fence characters involves many edge cases that cannot be handled reliably.
+    {
+      name: 'Code: `below` option',
+      code: `\`\`\`
+code block 1
+\`\`\`
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option',
+      code: `\`\`\`
+code block 1
+\`\`\`
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 3 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { selector: 'code', below: 3 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - empty code block',
+      code: `~~~
+~~~
+Paragraph`,
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - indented last line',
+      code: '```\ncode block 1\n   ```\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - one trailing space',
+      code: '```\ncode block 1\n``` \nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 5,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - three trailing spaces',
+      code: '```\ncode block 1\n```   \nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - one trailing tab',
+      code: '```\ncode block 1\n```\t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 5,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - two trailing tabs',
+      code: '```\ncode block 1\n```\t\t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 6,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - mixed trailing spaces and tabs',
+      code: '```\ncode block 1\n``` \t  \t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 9,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - tilde-fenced code with trailing spaces',
+      code: '~~~\ncode block 1\n~~~   \nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - longer tilde fence with trailing tabs',
+      code: '~~~\ncode block 1\n~~~~~\t\t\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 8,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - blockquoted code with trailing tabs and spaces',
+      code: '> ```\n> code block 1\n> ```\t \t  \n> Paragraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 11,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - unclosed blockquoted code',
+      code: '> ~~~\n> code\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - unclosed blockquoted code with CRLF line endings',
+      code: '> ~~~\r\n> code\r\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 7,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - unclosed blockquoted code containing a tilde',
+      code: '> ~~~\n> code ~ content\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 17,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - unclosed code in a list',
+      code: '- ~~~\n  code\n\nParagraph',
+      options: [{ selector: 'code', above: false, below: 2 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 1,
+          data: { selector: 'code', below: 2 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `below` option - empty unclosed blockquoted code',
+      code: '> ~~~\nParagraph',
+      options: [{ selector: 'code', above: false, below: 1 }],
+      errors: [
+        {
+          messageId: 'below',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 6,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+
+    // `code` - `above` and `below` options (mixed)
+    {
+      name: 'Code: `above` and `below` options',
+      code: `Paragraph
+\`\`\`
+code block 1
+\`\`\`
+Paragraph`,
+      options: [
+        {
+          selector: 'code',
+          above: 1,
+          below: 1,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` and `below` options',
+      code: `Paragraph
+
+\`\`\`
+code block 1
+\`\`\`
+
+Paragraph`,
+      options: [
+        {
+          selector: 'code',
+          above: 2,
+          below: 2,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'above',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { selector: 'code', above: 2 },
+        },
+        {
+          messageId: 'below',
+          line: 5,
+          column: 1,
+          endLine: 5,
+          endColumn: 4,
+          data: { selector: 'code', below: 2 },
+        },
+      ],
+    },
+
+    {
+      name: 'Code: `above` and `below` options - with blockquote',
+      code: `> \\>
+> \`\`\`
+> code block 1
+> \`\`\`
+>`,
+      options: [
+        {
+          selector: 'code',
+          above: 1,
+          below: 1,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 3,
+          endLine: 2,
+          endColumn: 6,
+          data: { selector: 'code', above: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` and `below` options - with blockquote',
+      code: `>
+> \`\`\`
+> code block 1
+> \`\`\`
+> \\>`,
+      options: [
+        {
+          selector: 'code',
+          above: 1,
+          below: 1,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 6,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+    {
+      name: 'Code: `above` and `below` options - with a tilde fence',
+      code: `Paragraph
+~~~
+const value = 1;
+~~~
+Paragraph`,
+      options: [
+        {
+          selector: 'code',
+          above: 1,
+          below: 1,
+        },
+      ],
+      errors: [
+        {
+          messageId: 'above',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 4,
+          data: { selector: 'code', above: 1 },
+        },
+        {
+          messageId: 'below',
+          line: 4,
+          column: 1,
+          endLine: 4,
+          endColumn: 4,
+          data: { selector: 'code', below: 1 },
+        },
+      ],
+    },
+
     // `heading`
     {
       name: 'Heading: reports a missing blank line above an ATX heading by default',

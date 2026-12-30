@@ -42,11 +42,15 @@ type RuleOptions = [
     style: (typeof EXTENDED_CODE_STYLE)[number];
     /**
      * Require a specific number of blank lines above each fenced code block.
+     * @deprecated Use `above` with `selector: 'code'` in `md/require-blank-line-around`.
+     * This option will be removed in either the v0.35.0 or v1.0.0 release.
      * @default false
      */
     blankLineAbove: number | false;
     /**
      * Require a specific number of blank lines below each fenced code block.
+     * @deprecated Use `below` with `selector: 'code'` in `md/require-blank-line-around`.
+     * This option will be removed in either the v0.35.0 or v1.0.0 release.
      * @default false
      */
     blankLineBelow: number | false;
@@ -59,6 +63,7 @@ type MessageIds = 'style' | 'blankLineAbove' | 'blankLineBelow';
 // --------------------------------------------------------------------------------
 
 const EXTENDED_CODE_STYLE = ['consistent', ...CODE_STYLE] as const;
+let hasWarnedAboutBlankLines = false;
 
 // --------------------------------------------------------------------------------
 // Rule Definition
@@ -90,6 +95,7 @@ export default {
             enum: EXTENDED_CODE_STYLE,
           },
           blankLineAbove: {
+            deprecated: true,
             oneOf: [
               {
                 enum: [false],
@@ -101,6 +107,7 @@ export default {
             ],
           },
           blankLineBelow: {
+            deprecated: true,
             oneOf: [
               {
                 enum: [false],
@@ -137,6 +144,17 @@ export default {
     const { sourceCode } = context;
     const { lines } = sourceCode;
     const [{ style, blankLineAbove, blankLineBelow }] = context.options;
+
+    if (
+      !hasWarnedAboutBlankLines &&
+      (blankLineAbove !== false || blankLineBelow !== false)
+    ) {
+      hasWarnedAboutBlankLines = true;
+      // eslint-disable-next-line no-console -- ESLint only supports deprecating entire rules.
+      console.warn(
+        "The `blankLineAbove` and `blankLineBelow` options of `md/consistent-code-style` are deprecated. Use `above` and `below` with `selector: 'code'` in `md/require-blank-line-around` instead. This option will be removed in either the v0.35.0 or v1.0.0 release.",
+      );
+    }
 
     let codeStyle: CodeStyle | null = style === 'consistent' ? null : style;
     let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
