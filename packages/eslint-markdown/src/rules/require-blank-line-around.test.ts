@@ -1160,7 +1160,7 @@ code block 1
           line: 2,
           column: 1,
           endLine: 2,
-          endColumn: 6,
+          endColumn: 4,
           data: { selector: 'code', above: 1 },
         },
       ],
