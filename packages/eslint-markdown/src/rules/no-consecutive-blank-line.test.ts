@@ -45,39 +45,31 @@ bar`,
 
     // `checkInBlockquote` option
     {
-      name: 'A single blank line in a blockquote is allowed by default',
+      name: '`checkInBlockquote: true` allows a single blank line in a blockquote',
       code: `> foo
 >
 > bar`,
     },
     {
-      name: '`checkInBlockquote: false` allows consecutive blank lines in blockquotes',
-      code: `> foo
->
->
-> bar`,
-      options: [{ checkInBlockquote: false }],
-    },
-    {
-      name: 'Entering a blockquote resets the blank line count',
+      name: '`checkInBlockquote: true` resets the blank line count when entering a blockquote',
       code: `foo
 
 >`,
     },
     {
-      name: 'Leaving a blockquote resets the blank line count',
+      name: '`checkInBlockquote: true` resets the blank line count when leaving a blockquote',
       code: `>
 
 bar`,
     },
     {
-      name: 'A single blank line in a nested blockquote is allowed by default',
+      name: '`checkInBlockquote: true` allows a single blank line in a nested blockquote',
       code: `> > foo
 > >
 > > bar`,
     },
     {
-      name: 'Blank lines at different blockquote depths are counted separately',
+      name: '`checkInBlockquote: true` counts blank lines separately at each blockquote depth',
       code: `foo
 
 >
@@ -87,20 +79,20 @@ bar`,
 bar`,
     },
     {
-      name: 'Blank lines in adjacent blockquotes at the same depth are counted separately',
+      name: '`checkInBlockquote: true` counts blank lines separately in adjacent blockquotes at the same depth',
       code: `- >
   >
 >`,
     },
     {
-      name: 'Fenced code inside a blockquote is skipped by default',
+      name: '`checkInBlockquote: true` skips fenced code in a blockquote by default',
       code: `> ~~~js
 >
 >
 > ~~~`,
     },
     {
-      name: 'Math inside a blockquote is skipped by default',
+      name: '`checkInBlockquote: true` skips math blocks in a blockquote by default',
       code: `> $$
 >
 >
@@ -108,7 +100,7 @@ bar`,
       languageOptions: { math: true },
     },
     {
-      name: 'Adjacent skipped blocks in a blockquote each retain their blank lines',
+      name: '`checkInBlockquote: true` preserves blank lines in adjacent code and math blocks',
       code: `> ~~~js
 >
 >
@@ -118,6 +110,15 @@ bar`,
 >
 > $$`,
       languageOptions: { math: true },
+    },
+
+    {
+      name: '`checkInBlockquote: false` allows consecutive blank lines in blockquotes',
+      code: `> foo
+>
+>
+> bar`,
+      options: [{ checkInBlockquote: false }],
     },
 
     // `skipCode` option
@@ -517,7 +518,7 @@ foo`,
 
     // `checkInBlockquote` option
     {
-      name: 'Consecutive blank lines in blockquotes are reported by default',
+      name: '`checkInBlockquote: true` reports consecutive blank lines in a blockquote',
       code: `> foo
 >
 >
@@ -537,7 +538,7 @@ foo`,
       ],
     },
     {
-      name: 'A tab after a blockquote marker counts as whitespace',
+      name: '`checkInBlockquote: true` treats a tab after a blockquote marker as whitespace',
       code: `> foo
 >\t
 >
@@ -557,7 +558,7 @@ foo`,
       ],
     },
     {
-      name: 'Fixing a blockquote preserves CRLF line endings',
+      name: '`checkInBlockquote: true` preserves CRLF line endings when fixing a blockquote',
       code: '> foo\r\n>\r\n>\r\n> bar',
       output: '> foo\r\n>\r\n> bar',
       errors: [
@@ -572,7 +573,7 @@ foo`,
       ],
     },
     {
-      name: '`max: 2` reports the third consecutive blank line in a blockquote',
+      name: '`checkInBlockquote: true` reports the third consecutive blank line when `max: 2`',
       code: `> foo
 >
 >
@@ -595,7 +596,7 @@ foo`,
       ],
     },
     {
-      name: 'Consecutive blank lines in a nested blockquote are reported by default',
+      name: '`checkInBlockquote: true` reports consecutive blank lines in a nested blockquote',
       code: `> > foo
 > >
 > >
@@ -615,7 +616,7 @@ foo`,
       ],
     },
     {
-      name: '`>>` and `> >` count as consecutive blank lines in a nested blockquote',
+      name: '`checkInBlockquote: true` counts `>>` and `> >` as consecutive blank lines',
       code: `> > foo
 >>
 > >
@@ -635,7 +636,7 @@ foo`,
       ],
     },
     {
-      name: 'Fixing a nested blockquote preserves the formatting of allowed blank lines',
+      name: '`checkInBlockquote: true` preserves the formatting of allowed blank lines in a nested blockquote',
       code: `> > foo
 >>
 > >\t
