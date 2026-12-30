@@ -95,6 +95,28 @@ code block 2
 ```
 ````
 
+#### With `{ blankLineAbove: 1 }` Option
+
+````md eslint-check
+<!-- eslint md/consistent-code-style: ['error', { blankLineAbove: 1 }] -->
+
+Paragraph
+```js
+console.log('missing blank line above');
+```
+````
+
+#### With `{ blankLineBelow: 1 }` Option
+
+````md eslint-check
+<!-- eslint md/consistent-code-style: ['error', { blankLineBelow: 1 }] -->
+
+```js
+console.log('missing blank line below');
+```
+Paragraph
+````
+
 ### :white_check_mark: Correct {#correct}
 
 Examples of **correct** code for this rule:
@@ -161,6 +183,30 @@ code block 1
 ~~~
 code block 1
 ~~~
+````
+
+#### With `{ blankLineAbove: 1 }` Option
+
+````md eslint-check
+<!-- eslint md/consistent-code-style: ['error', { blankLineAbove: 1 }] -->
+
+Paragraph
+
+```js
+console.log('blank line above');
+```
+````
+
+#### With `{ blankLineBelow: 1 }` Option
+
+````md eslint-check
+<!-- eslint md/consistent-code-style: ['error', { blankLineBelow: 1 }] -->
+
+```js
+console.log('blank line below');
+```
+
+Paragraph
 ````
 
 ## Options
