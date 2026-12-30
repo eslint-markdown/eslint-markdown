@@ -121,19 +121,18 @@ export default {
     const [{ max, checkInBlockquote, skipCode, skipMath }] = options;
     const { lines, text } = sourceCode;
 
+    const blockquoteDepthChanges: number[] = []; // 0-based line indices, like `lines`.
     const skipRanges = new SkipRanges();
-    const blockquoteDepthAtLine: number[] = [];
-    let blockquoteDepth = -1; // Depth 0 is the outermost blockquote.
 
     return {
       blockquote(node) {
         if (!checkInBlockquote) return;
-        blockquoteDepthAtLine[sourceCode.getLoc(node).start.line] = ++blockquoteDepth;
-      },
 
-      'blockquote:exit'(node) {
-        if (!checkInBlockquote) return;
-        blockquoteDepthAtLine[sourceCode.getLoc(node).end.line + 1] = --blockquoteDepth;
+        const { start, end } = sourceCode.getLoc(node);
+
+        blockquoteDepthChanges[start.line - 1] =
+          (blockquoteDepthChanges[start.line - 1] ?? 0) + 1;
+        blockquoteDepthChanges[end.line] = (blockquoteDepthChanges[end.line] ?? 0) - 1;
       },
 
       code(node) {
@@ -149,6 +148,7 @@ export default {
 
       'root:exit'() {
         let consecutiveBlankLineCount = 0;
+        let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
 
         for (let currentLineIdx = 0; currentLineIdx < lines.length; currentLineIdx++) {
           const startLoc = {
@@ -160,11 +160,9 @@ export default {
             column: 1,
           } as const;
 
-          const depth = blockquoteDepthAtLine[startLoc.line];
-          if (depth !== undefined) {
-            blockquoteDepth = depth;
-            consecutiveBlankLineCount = 0;
-          }
+          const depthChange = blockquoteDepthChanges[currentLineIdx];
+          blockquoteDepth += depthChange ?? 0;
+          if (depthChange !== undefined) consecutiveBlankLineCount = 0;
 
           if (
             skipRanges.includes(sourceCode.getIndexFromLoc(startLoc)) ||
