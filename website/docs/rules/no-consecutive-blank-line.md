@@ -226,7 +226,7 @@ This value must be an integer greater than or equal to `1`.
 
 > Type: `boolean` / Default: `true`
 
-`false` allows consecutive blank lines in all blockquotes. The `skipCode` and `skipMath` options also apply inside blockquotes.
+`false` allows consecutive blank lines in all blockquotes. The [`skipCode`](#skipcode) and [`skipMath`](#skipmath) options also apply inside blockquotes.
 
 ### `skipCode`
 
