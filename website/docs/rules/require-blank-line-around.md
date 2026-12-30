@@ -367,8 +367,6 @@ Like ESLint's [`no-restricted-syntax`](https://eslint.org/docs/latest/rules/no-r
 
 Selectors match Markdown AST nodes. For example, `'heading'` selects all headings, while `'heading[depth=2]'` selects only second-level headings. Use [ESLint Code Explorer](https://explorer.eslint.org) with Markdown selected to inspect node types and properties.
 
-The `'code'` selector checks fenced code blocks and skips indented code blocks.
-
 Alternatively, each option can be an object with:
 
 - `selector` (required): The AST selector to check.

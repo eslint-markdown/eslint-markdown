@@ -1160,7 +1160,15 @@ it('warns once when deprecated blank line options are enabled', async () => {
   const { default: freshRule } = await import('./consistent-code-style.js');
   using warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
 
-  const md = { rules: { 'consistent-code-style': freshRule } };
+  // ESLint v9's plugin types don't accept Markdown-specific rule contexts.
+  const md = {
+    rules: {
+      'consistent-code-style': freshRule as {
+        meta: typeof freshRule.meta;
+        create: (context: unknown) => ReturnType<typeof freshRule.create>;
+      },
+    },
+  };
   const verify = (options = {}) =>
     new Linter().verify('', {
       language: 'markdown/commonmark',
