@@ -33,7 +33,6 @@ ruleTester('require-blank-line-around', rule, {
     code block 1`,
       options: [{ selector: 'code', above: 1, below: false }],
     },
-
     {
       name: 'Code: `above` option - `markdownlint` example',
       code: `\`\`\`
@@ -58,7 +57,6 @@ code block 1
 \`\`\``,
       options: [{ selector: 'code', above: 1, below: false }],
     },
-
     {
       name: 'Code: `above` option - `markdownlint` example',
       code: `\`\`\`
@@ -93,7 +91,6 @@ code block 1
 \`\`\``,
       options: [{ selector: 'code', above: 2, below: false }],
     },
-
     {
       name: 'Code: `above` option - `markdownlint` example',
       code: `Paragraph
@@ -113,7 +110,6 @@ code block 1
 \`\`\``,
       options: [{ selector: 'code', above: 2, below: false }],
     },
-
     {
       name: 'Code: `above` option - with blockquote',
       code: `>
@@ -138,7 +134,6 @@ code block 1
 # Heading`,
       options: [{ selector: 'code', above: false, below: 1 }],
     },
-
     {
       name: 'Code: `below` option - `markdownlint` example',
       code: `\`\`\`
@@ -163,7 +158,6 @@ code block 1
 `,
       options: [{ selector: 'code', above: false, below: 1 }],
     },
-
     {
       name: 'Code: `below` option - `markdownlint` example',
       code: `\`\`\`
@@ -198,7 +192,6 @@ code block 1
 `,
       options: [{ selector: 'code', above: false, below: 2 }],
     },
-
     {
       name: 'Code: `below` option - `markdownlint` example',
       code: `\`\`\`
@@ -218,7 +211,6 @@ code block 1
 Paragraph`,
       options: [{ selector: 'code', above: false, below: 2 }],
     },
-
     {
       name: 'Code: `below` option - with blockquote',
       code: `> \`\`\`
@@ -293,7 +285,6 @@ Paragraph`,
         },
       ],
     },
-
     {
       name: 'Code: `above` and `below` options - with blockquote',
       code: `>
