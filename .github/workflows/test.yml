@@ -6,6 +6,7 @@ on:
 
   pull_request:
     branches: [main]
+    types: [opened, synchronize, ready_for_review, reopened]
 
 permissions:
   contents: read
@@ -19,6 +20,8 @@ env:
 
 jobs:
   cross-platform:
+    if: ${{ !github.event.pull_request || github.event.pull_request.draft == false }}
+
     strategy:
       fail-fast: false
       matrix:
