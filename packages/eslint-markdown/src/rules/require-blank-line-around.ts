@@ -129,6 +129,10 @@ export default {
 
     let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
 
+    function getCodeFenceChar({ line, column }: Point) {
+      return lines[line - 1][column - 1];
+    }
+
     const selectorConfig: Partial<
       Record<
         Selector,
@@ -142,11 +146,9 @@ export default {
       code: {
         getStartLoc(start) {
           // Report only the opening fence, excluding the info string.
-          const line = lines[start.line - 1];
-          const currentCodeFenceChar = line[start.column - 1];
           let { column } = start;
 
-          while (line[column - 1] === currentCodeFenceChar) {
+          while (lines[start.line - 1][column - 1] === getCodeFenceChar(start)) {
             column++;
           }
 
@@ -196,16 +198,20 @@ export default {
       ) => {
         const { start: nodeStart, end: nodeEnd } = sourceCode.getLoc(node);
 
+        // ------------------------------------------------------------------------
+        // 1. Skip indented code blocks.
+        // ------------------------------------------------------------------------
+
         // Like markdownlint's MD031, only check fenced code blocks.
         if (
           node.type === 'code' &&
-          getCodeStyle(lines[nodeStart.line - 1][nodeStart.column - 1]) === 'indent'
+          getCodeStyle(getCodeFenceChar(nodeStart)) === 'indent'
         ) {
           return;
         }
 
         // ------------------------------------------------------------------------
-        // 1. Check blank lines above the selected element.
+        // 2. Check blank lines above the selected element.
         // ------------------------------------------------------------------------
 
         if (above !== false) {
@@ -255,7 +261,7 @@ export default {
         }
 
         // ------------------------------------------------------------------------
-        // 2. Check blank lines below the selected element.
+        // 3. Check blank lines below the selected element.
         // ------------------------------------------------------------------------
 
         if (below !== false) {
