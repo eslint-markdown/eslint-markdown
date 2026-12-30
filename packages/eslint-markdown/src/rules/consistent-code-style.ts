@@ -83,7 +83,7 @@ export default {
       stylistic: true,
     },
 
-    // fixable: 'code', // TODO
+    fixable: 'code',
 
     // hasSuggestions: true, // TODO
 
@@ -171,7 +171,7 @@ export default {
         // ------------------------------------------------------------------------
 
         const { start, end } = sourceCode.getLoc(node);
-        const [nodeStartOffset] = sourceCode.getRange(node);
+        const [nodeStartOffset, nodeEndOffset] = sourceCode.getRange(node);
         const currentCodeFenceChar = sourceCode.text[nodeStartOffset];
         const currentCodeStyle = getCodeStyle(currentCodeFenceChar);
         const nodeStartLineIndex = start.line - 1;
@@ -210,6 +210,44 @@ export default {
 
             data: {
               style: codeStyle,
+            },
+
+            fix(fixer) {
+              if (currentCodeStyle === 'indent' || codeStyle === 'indent') {
+                return null;
+              }
+
+              const fenceLength = leadingCodeFenceLoc.end.column - start.column;
+              const targetFenceChar = codeStyle === 'fence-backtick' ? '`' : '~';
+
+              /*
+               * Only switch between backtick and tilde fences if all three conditions hold.
+               * 1. The block is at the top level and starts in the first column.
+               * 2. The closing line contains only the same fence as the opener (character and length).
+               * 3. The target character is absent from the entire block, including the info string.
+               */
+              if (
+                sourceCode.getParent(node)?.type !== 'root' ||
+                start.column !== 1 ||
+                start.line === end.line ||
+                nodeEndLineText !== currentCodeFenceChar.repeat(fenceLength) ||
+                sourceCode.getText(node).includes(targetFenceChar)
+              ) {
+                return null;
+              }
+
+              const targetFence = targetFenceChar.repeat(fenceLength);
+
+              return [
+                fixer.replaceTextRange(
+                  [nodeStartOffset, nodeStartOffset + fenceLength],
+                  targetFence,
+                ),
+                fixer.replaceTextRange(
+                  [nodeEndOffset - fenceLength, nodeEndOffset],
+                  targetFence,
+                ),
+              ];
             },
           });
         }
