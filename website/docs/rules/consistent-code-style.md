@@ -229,6 +229,8 @@ You can also specify a particular style by setting style to `'indent'`, `'fence-
 
 ### `blankLineAbove`
 
+> **Deprecated.** Use `{ selector: 'code', above: 1, below: false }` in [`md/require-blank-line-around`](require-blank-line-around.md#options) to require one blank line above each fenced code block. This option will be removed in either the v0.35.0 or v1.0.0 release.
+
 > Type: `number | false` / Default: `false`
 
 Require a specific number of blank lines above each fenced code block.
@@ -242,6 +244,8 @@ For compatibility with `markdownlint`'s [`MD031` - Fenced code blocks should be 
 :::
 
 ### `blankLineBelow`
+
+> **Deprecated.** Use `{ selector: 'code', above: false, below: 1 }` in [`md/require-blank-line-around`](require-blank-line-around.md#options) to require one blank line below each fenced code block. This option will be removed in either the v0.35.0 or v1.0.0 release.
 
 > Type: `number | false` / Default: `false`
 

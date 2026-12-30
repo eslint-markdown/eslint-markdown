@@ -44,6 +44,22 @@ This completes the first calculation.
 Repeat the exercise with a longer rectangle.
 ```
 
+#### With `'code'` Selector
+
+````md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'code'] -->
+
+Paragraph
+```js
+console.log('missing blank line above');
+```
+
+```ts
+console.log('missing blank line below');
+```
+Paragraph
+````
+
 #### With `'heading'` Selector
 
 ```md eslint-check
@@ -192,6 +208,24 @@ This completes the first calculation.
 Repeat the exercise with a longer rectangle.
 ```
 
+#### With `'code'` Selector
+
+````md eslint-check
+<!-- eslint md/require-blank-line-around: ['error', 'code'] -->
+
+Paragraph
+
+```js
+console.log('blank line above');
+```
+
+```ts
+console.log('blank line below');
+```
+
+Paragraph
+````
+
 #### With `'heading'` Selector
 
 ```md eslint-check
@@ -322,12 +356,12 @@ This is a fourth-level heading.
 Like ESLint's [`no-restricted-syntax`](https://eslint.org/docs/latest/rules/no-restricted-syntax#options), this rule accepts a list drawn from a limited set of [AST selector](https://eslint.org/docs/latest/extend/selectors) strings. The default list is shown below:
 
 ```js
-'md/require-blank-line-around': ['error', 'heading', 'list', 'math', 'table', 'thematicBreak']
+'md/require-blank-line-around': ['error', 'code', 'heading', 'list', 'math', 'table', 'thematicBreak']
 ```
 
 ::: details Supported selectors
 
-`heading`, `list`, `math`, `table`, `thematicBreak`, `heading[depth=1]`, `heading[depth=2]`, `heading[depth=3]`, `heading[depth=4]`, `heading[depth=5]`, `heading[depth=6]`, `heading[depth<1]`, `heading[depth<2]`, `heading[depth<3]`, `heading[depth<4]`, `heading[depth<5]`, `heading[depth<6]`, `heading[depth<=1]`, `heading[depth<=2]`, `heading[depth<=3]`, `heading[depth<=4]`, `heading[depth<=5]`, `heading[depth<=6]`, `heading[depth>1]`, `heading[depth>2]`, `heading[depth>3]`, `heading[depth>4]`, `heading[depth>5]`, `heading[depth>6]`, `heading[depth>=1]`, `heading[depth>=2]`, `heading[depth>=3]`, `heading[depth>=4]`, `heading[depth>=5]`, `heading[depth>=6]`
+`code`, `heading`, `list`, `math`, `table`, `thematicBreak`, `heading[depth=1]`, `heading[depth=2]`, `heading[depth=3]`, `heading[depth=4]`, `heading[depth=5]`, `heading[depth=6]`, `heading[depth<1]`, `heading[depth<2]`, `heading[depth<3]`, `heading[depth<4]`, `heading[depth<5]`, `heading[depth<6]`, `heading[depth<=1]`, `heading[depth<=2]`, `heading[depth<=3]`, `heading[depth<=4]`, `heading[depth<=5]`, `heading[depth<=6]`, `heading[depth>1]`, `heading[depth>2]`, `heading[depth>3]`, `heading[depth>4]`, `heading[depth>5]`, `heading[depth>6]`, `heading[depth>=1]`, `heading[depth>=2]`, `heading[depth>=3]`, `heading[depth>=4]`, `heading[depth>=5]`, `heading[depth>=6]`
 
 :::
 
@@ -361,6 +395,7 @@ You can disable this rule if your style guide does not require blank lines aroun
 ## Prior Art
 
 - [`MD022` - Headings should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md022.md#md022---headings-should-be-surrounded-by-blank-lines)
+- [`MD031` - Fenced code blocks should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md031.md#md031---fenced-code-blocks-should-be-surrounded-by-blank-lines)
 - [`MD032` - Lists should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md032.md#md032---lists-should-be-surrounded-by-blank-lines)
 - [`MD058` - Tables should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md058.md#md058---tables-should-be-surrounded-by-blank-lines)
 - [`remark-lint-no-missing-blank-lines`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-no-missing-blank-lines#remark-lint-no-missing-blank-lines)

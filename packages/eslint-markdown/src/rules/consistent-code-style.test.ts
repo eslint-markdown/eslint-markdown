@@ -7,6 +7,9 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { expect, it, vi } from 'vitest';
+import { Linter } from 'eslint/universal';
+import markdown from '@eslint/markdown';
 import ruleTester from '../tests/rule-tester.js';
 import rule from './consistent-code-style.js';
 
@@ -1149,4 +1152,42 @@ Paragraph`,
       ],
     },
   ],
+});
+
+it('warns once when deprecated blank line options are enabled', async () => {
+  // The rule tester may already have triggered the warning.
+  vi.resetModules();
+  const { default: freshRule } = await import('./consistent-code-style.js');
+  using warn = vi.spyOn(console, 'warn').mockReturnValue(undefined);
+
+  // ESLint v9's plugin types don't accept Markdown-specific rule contexts.
+  const md = {
+    rules: {
+      'consistent-code-style': freshRule as {
+        meta: typeof freshRule.meta;
+        create: (context: unknown) => ReturnType<typeof freshRule.create>;
+      },
+    },
+  };
+  const verify = (options = {}) =>
+    new Linter().verify('', {
+      language: 'markdown/commonmark',
+      plugins: { markdown, md },
+      rules: { 'md/consistent-code-style': ['error', options] },
+    });
+
+  verify();
+  expect(warn).not.toHaveBeenCalled();
+
+  verify({ blankLineAbove: 1 });
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    expect.stringMatching(
+      "The `blankLineAbove` and `blankLineBelow` options of `md/consistent-code-style` are deprecated. Use `above` and `below` with `selector: 'code'` in `md/require-blank-line-around` instead. This option will be removed in either the v0.35.0 or v1.0.0 release.",
+    ),
+  );
+
+  verify({ blankLineBelow: 1 });
+  expect(warn).toHaveBeenCalledExactlyOnceWith(
+    "The `blankLineAbove` and `blankLineBelow` options of `md/consistent-code-style` are deprecated. Use `above` and `below` with `selector: 'code'` in `md/require-blank-line-around` instead. This option will be removed in either the v0.35.0 or v1.0.0 release.",
+  );
 });

@@ -9,10 +9,10 @@
 // --------------------------------------------------------------------------------
 
 import type { MarkdownRuleVisitor } from '@eslint/markdown';
-import type { Heading, List, Table, ThematicBreak } from 'mdast';
+import type { Code, Heading, List, Table, ThematicBreak } from 'mdast';
 import type { Math } from 'mdast-util-math';
-import type { Point } from 'unist';
-import { isBlankLine } from '../core/utils/index.js';
+import type { Point, Position } from 'unist';
+import { getCodeStyle, isBlankLine } from '../core/utils/index.js';
 import { URL_RULE_DOCS } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
 
@@ -54,7 +54,14 @@ type MessageIds = 'above' | 'below';
 // Helper
 // --------------------------------------------------------------------------------
 
-const BASE_SELECTORS = ['heading', 'list', 'math', 'table', 'thematicBreak'] as const;
+const BASE_SELECTORS = [
+  'code',
+  'heading',
+  'list',
+  'math',
+  'table',
+  'thematicBreak',
+] as const;
 const HEADING_DEPTHS = [1, 2, 3, 4, 5, 6] as const satisfies Heading['depth'][];
 const ESQUERY_OPERATORS = ['=', '<', '<=', '>', '>='] as const;
 const HEADING_DEPTH_SELECTORS = ESQUERY_OPERATORS.flatMap(operator =>
@@ -122,19 +129,35 @@ export default {
 
     let blockquoteDepth = -1; // NOTE: Depth `0` is the first blockquote level, which is the top level.
 
+    function getCodeFenceChar({ line, column }: Point) {
+      return lines[line - 1][column - 1];
+    }
+
     const selectorConfig: Partial<
       Record<
         Selector,
         {
           selector?: string;
-          getStart?: (start: Point) => Point;
-          getEnd?: (end: Point) => Point;
+          getStartLoc?: (start: Point) => Position;
+          getEndLoc?: (end: Point) => Position;
         }
       >
     > = {
+      code: {
+        getStartLoc(start) {
+          // Report only the opening fence, excluding the info string.
+          let { column } = start;
+
+          while (lines[start.line - 1][column - 1] === getCodeFenceChar(start)) {
+            column++;
+          }
+
+          return { start, end: { line: start.line, column } };
+        },
+      },
       list: {
         selector: 'list:not(list list)', // Skip checking nested lists.
-        getEnd(end) {
+        getEndLoc(end) {
           // A list's source range can include trailing blank lines with blockquote markers.
           let point = end;
 
@@ -143,7 +166,7 @@ export default {
             point = { line, column: lines[line - 1].length + 1 };
           }
 
-          return point;
+          return { start: { line: point.line, column: 1 }, end: point };
         },
       },
     };
@@ -171,17 +194,32 @@ export default {
       const config = selectorConfig[selector];
 
       listeners[config?.selector ?? selector] = (
-        node: Heading | List | Math | Table | ThematicBreak,
+        node: Code | Heading | List | Math | Table | ThematicBreak,
       ) => {
         const { start: nodeStart, end: nodeEnd } = sourceCode.getLoc(node);
 
         // ------------------------------------------------------------------------
-        // 1. Check blank lines above the selected element.
+        // 1. Skip indented code blocks.
+        // ------------------------------------------------------------------------
+
+        // Like markdownlint's MD031, only check fenced code blocks.
+        if (
+          node.type === 'code' &&
+          getCodeStyle(getCodeFenceChar(nodeStart)) === 'indent'
+        ) {
+          return;
+        }
+
+        // ------------------------------------------------------------------------
+        // 2. Check blank lines above the selected element.
         // ------------------------------------------------------------------------
 
         if (above !== false) {
-          const start = config?.getStart?.(nodeStart) ?? nodeStart;
-          const nodeStartLineIndex = start.line - 1;
+          const loc = config?.getStartLoc?.(nodeStart) ?? {
+            start: nodeStart,
+            end: { line: nodeStart.line, column: lines[nodeStart.line - 1].length + 1 },
+          };
+          const nodeStartLineIndex = loc.start.line - 1;
 
           const [firstChild] = sourceCode.ast.children;
           const firstLineIndex =
@@ -206,15 +244,8 @@ export default {
               continue;
             }
 
-            // Only the first line of the selected element is reported.
             context.report({
-              loc: {
-                start,
-                end: {
-                  line: start.line,
-                  column: lines[nodeStartLineIndex].length + 1,
-                },
-              },
+              loc,
 
               messageId: 'above',
 
@@ -230,12 +261,15 @@ export default {
         }
 
         // ------------------------------------------------------------------------
-        // 2. Check blank lines below the selected element.
+        // 3. Check blank lines below the selected element.
         // ------------------------------------------------------------------------
 
         if (below !== false) {
-          const end = config?.getEnd?.(nodeEnd) ?? nodeEnd;
-          const nodeEndLineIndex = end.line - 1;
+          const loc = config?.getEndLoc?.(nodeEnd) ?? {
+            start: { line: nodeEnd.line, column: 1 },
+            end: nodeEnd,
+          };
+          const nodeEndLineIndex = loc.end.line - 1;
 
           for (
             let i = nodeEndLineIndex + 1; // Start checking from the line below the selected element.
@@ -255,14 +289,7 @@ export default {
             }
 
             context.report({
-              // Report the last line of the selected element.
-              loc: {
-                start: {
-                  line: end.line,
-                  column: 1,
-                },
-                end,
-              },
+              loc,
 
               messageId: 'below',
 
