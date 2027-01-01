@@ -60,7 +60,7 @@ type RuleOptions = [
     blankLineBelow: number | false;
   },
 ];
-type MessageIds = 'style' | 'blankLineAbove' | 'blankLineBelow';
+type MessageIds = 'style' | 'suggestFenceToIndent' | 'blankLineAbove' | 'blankLineBelow';
 
 // --------------------------------------------------------------------------------
 // Helper
@@ -91,7 +91,7 @@ export default {
 
     fixable: 'code',
 
-    // hasSuggestions: true, // TODO
+    hasSuggestions: true,
 
     schema: [
       {
@@ -139,6 +139,8 @@ export default {
 
     messages: {
       style: 'Code style should be `{{ style }}`.',
+      suggestFenceToIndent:
+        'Convert to an indented code block and remove the language and metadata.',
       blankLineAbove:
         'Code should be surrounded by {{ blankLineAbove }} blank line(s) above.',
       blankLineBelow:
@@ -299,6 +301,34 @@ export default {
                 );
               }
             },
+
+            suggest: [
+              {
+                messageId: 'suggestFenceToIndent',
+
+                fix(fixer) {
+                  if (codeStyle !== 'indent' || !node.lang || !node.meta) return null;
+
+                  const codeFenceLength = leadingCodeFenceLoc.end.column - start.column;
+                  const codeLines = node.value.split(lineEndingRegex);
+
+                  // Only convert a block that starts the document and is followed by empty lines or EOF.
+                  if (
+                    nodeStartOffset !== 0 ||
+                    lines.slice(end.line).some(Boolean) ||
+                    nodeEndLineText !== currentCodeFenceChar.repeat(codeFenceLength) ||
+                    codeLines.some(
+                      (line, i) => isBlankLine(line) || lines[start.line + i] !== line,
+                    )
+                  ) {
+                    return null;
+                  }
+
+                  const indented = node.value.replace(/^|\r\n|[\r\n]/gu, '$&    ');
+                  return fixer.replaceText(node, indented);
+                },
+              },
+            ],
           });
         }
 
