@@ -34,6 +34,10 @@ jsonc.name satisfies 'lumir/jsonc';
 json5.name satisfies 'lumir/json5';
 md.name satisfies 'lumir/md';
 
+defineConfig([md, { rules: { 'md/no-emoji': ['warn', { style: 'gemoji' }] } }]);
+// @ts-expect-error -- The emoji style must be 'emoji' or 'gemoji'.
+defineConfig([md, { rules: { 'md/no-emoji': ['warn', { style: 'invalid' }] } }]);
+
 defineConfig([md, { settings: { md: { newline: 'CRLF' } } }]);
 // @ts-expect-error -- Importing `eslint-lumir/md` should reject invalid newline settings.
 defineConfig([md, { settings: { md: { newline: 'invalid' } } }]);

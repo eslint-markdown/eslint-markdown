@@ -6,11 +6,13 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import type { RuleConfig } from '@eslint/core';
 import type {
   MarkdownRuleDefinition,
   MarkdownRuleDefinitionTypeOptions,
   MarkdownRuleVisitor,
 } from '@eslint/markdown';
+import type { RuleOptionsMap } from '../rules/index.js';
 import type { Newline } from './utils/get-newline.js';
 
 // --------------------------------------------------------------------------------
@@ -53,6 +55,28 @@ export interface RuleModule<
  * Represents a range of characters in the source.
  */
 export type SourceRange = [number, number];
+
+/**
+ * Make defaulted properties optional while preserving the option tuple.
+ */
+export type PartialOptions<T extends unknown[]> = {
+  [Index in keyof T]: Partial<T[Index]>;
+};
+
+/**
+ * Rule configurations for the namespace used to register `eslint-markdown`.
+ */
+export type Rules<Prefix extends string = 'md'> = {
+  [Name in keyof RuleOptionsMap as `${Prefix}/${Name}`]?: RuleConfig<
+    RuleOptionsMap[Name]
+  >;
+};
+
+// With strict null checks but no exact optional properties, optional entries
+// include `undefined`, which conflicts with the string index in `RulesConfig`.
+export type DefaultRules = { rule: undefined } extends { rule?: never }
+  ? Rules<never>
+  : Rules;
 
 /**
  * Shared settings for `eslint-markdown` rules.

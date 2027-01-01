@@ -277,6 +277,20 @@ export default defineConfig([
 ]);
 ```
 
+### TypeScript Rule Configuration
+
+With `eslint-markdown` imported, `defineConfig()` provides autocompletion and type checking for `md/` rules out of the box. If you enable `strictNullChecks` directly or through `strict`, these features also require [`exactOptionalPropertyTypes`](https://www.typescriptlang.org/tsconfig/#exactOptionalPropertyTypes).
+
+You can use `satisfies Rules` to check Markdown rules explicitly regardless of these compiler settings. `Rules` defaults to the `md` namespace. For a custom namespace, pass the key you use in `plugins` as the type argument.
+
+```ts
+import type { Rules } from 'eslint-markdown';
+
+const rules = {
+  'custommd/no-emoji': ['error', { style: 'gemoji' }],
+} satisfies Rules<'custommd'>;
+```
+
 ## Configurations
 
 ### `recommended`

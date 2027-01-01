@@ -21,23 +21,27 @@ If you want to inspect the ESLint configuration for `eslint-markdown`, use the <
 
 ## Exports
 
-The package's default export is an ESLint plugin with the following properties:
+The default export is the ESLint plugin, imported below as `md`.
 
-| Name      | Description                                                                           |
-| :-------- | :------------------------------------------------------------------------------------ |
-| `meta`    | Object containing the package `name` and `version`.                                   |
-| `rules`   | Object mapping rule names to the available [rule objects](../rules/).                 |
-| `configs` | Object containing the [`recommended`], [`stylistic`], [`base`], and [`all`] configs.  |
+| Name         | Description                                                                           |
+| :----------- | :------------------------------------------------------------------------------------ |
+| `md.meta`    | Object containing the package `name` and `version`.                                   |
+| `md.rules`   | Object mapping rule names to the available [rule objects](../rules/).                 |
+| `md.configs` | Object containing the [`recommended`], [`stylistic`], [`base`], and [`all`] configs.  |
+| [`Rules`]    | TypeScript type for checking Markdown rule configurations.                            |
 
 [`recommended`]: ../get-started/configurations.md#recommended
 [`stylistic`]: ../get-started/configurations.md#stylistic
 [`base`]: ../get-started/configurations.md#base
 [`all`]: ../get-started/configurations.md#all
+[`Rules`]: ../get-started/configurations.md#typescript-rule-configuration
 
-```js
-import md from 'eslint-markdown';
+```ts
+import md, { type Rules } from 'eslint-markdown';
 
 md.meta;
 md.rules;
 md.configs;
+
+const rules = { 'md/no-emoji': 'warn' } satisfies Rules;
 ```

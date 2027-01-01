@@ -7,7 +7,7 @@
 // --------------------------------------------------------------------------------
 
 import type { ESLint, Linter } from 'eslint';
-import mdPluginModule from 'eslint-markdown';
+import mdPluginModule, { type Rules } from 'eslint-markdown';
 
 // --------------------------------------------------------------------------------
 // Export
@@ -243,4 +243,4 @@ export const mdRules = {
    * @see https://eslint-markdown.lumir.page/docs/rules/require-link-title
    */
   'md/require-link-title': 'off', // Too tight.
-} as const satisfies Linter.RulesRecord;
+} as const satisfies Rules satisfies Linter.RulesRecord;
