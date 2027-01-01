@@ -672,7 +672,7 @@ code block 2
       ],
     },
     {
-      name: '`fence-backtick` preserves fence length, language, metadata and line endings',
+      name: '`fence-backtick` style - four-tilde fence with language, meta and CRLF',
       code: '~~~~js title="x.js"\r\nconst x = 1;\r\n~~~~',
       output: '````js title="x.js"\r\nconst x = 1;\r\n````',
       options: [{ style: 'fence-backtick' }],
@@ -688,7 +688,7 @@ code block 2
       ],
     },
     {
-      name: '`fence-backtick` skips a backtick in the info string',
+      name: '`fence-backtick` style - backticks in the info string',
       code: '~~~js title=`x.js`\ncode\n~~~',
       output: null,
       options: [{ style: 'fence-backtick' }],
@@ -704,7 +704,7 @@ code block 2
       ],
     },
     {
-      name: '`fence-backtick` skips a block inside a blockquote',
+      name: '`fence-backtick` style - blockquoted fenced code',
       code: '> ~~~\n> code\n> ~~~',
       output: null,
       options: [{ style: 'fence-backtick' }],
@@ -720,7 +720,7 @@ code block 2
       ],
     },
     {
-      name: '`fence-backtick` skips an indented opening fence',
+      name: '`fence-backtick` style - indented opening fence',
       code: ' ~~~\ncode\n~~~',
       output: null,
       options: [{ style: 'fence-backtick' }],
@@ -736,7 +736,7 @@ code block 2
       ],
     },
     {
-      name: '`fence-backtick` skips a lone opening fence',
+      name: '`fence-backtick` style - lone opening fence',
       code: '~~~',
       output: null,
       options: [{ style: 'fence-backtick' }],
@@ -752,7 +752,7 @@ code block 2
       ],
     },
     {
-      name: '`fence-backtick` skips a longer closing fence',
+      name: '`fence-backtick` style - longer closing fence',
       code: '~~~\ncode\n~~~~',
       output: null,
       options: [{ style: 'fence-backtick' }],
@@ -804,7 +804,7 @@ code block 2
       ],
     },
     {
-      name: '`fence-tilde` skips a single tilde in the code',
+      name: '`fence-tilde` style - single tilde in the code',
       code: '```sh\ncd ~/projects\n```',
       output: null,
       options: [{ style: 'fence-tilde' }],
