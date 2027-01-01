@@ -212,13 +212,24 @@ export default {
               style: codeStyle,
             },
 
-            fix(fixer) {
-              if (currentCodeStyle === 'indent' || codeStyle === 'indent') {
-                return null;
+            *fix(fixer) {
+              /*
+               * We intentionally limit autofixes to the safest cases,
+               * even if this means skipping some valid conversions.
+               */
+
+              if (codeStyle === 'indent' || currentCodeStyle === 'indent') {
+                return;
               }
 
-              const fenceLength = leadingCodeFenceLoc.end.column - start.column;
-              const targetFenceChar = codeStyle === 'fence-backtick' ? '`' : '~';
+              /*
+               * At this point, only the following code style conversions are possible:
+               * - Converting `fence-backtick` to `fence-tilde`.
+               * - Converting `fence-tilde` to `fence-backtick`.
+               */
+
+              const codeFenceLength = leadingCodeFenceLoc.end.column - start.column;
+              const targetCodeFenceChar = codeStyle === 'fence-backtick' ? '`' : '~';
 
               /*
                * Only switch between backtick and tilde fences if all three conditions hold.
@@ -230,24 +241,23 @@ export default {
                 sourceCode.getParent(node)?.type !== 'root' ||
                 start.column !== 1 ||
                 start.line === end.line ||
-                nodeEndLineText !== currentCodeFenceChar.repeat(fenceLength) ||
-                sourceCode.getText(node).includes(targetFenceChar)
+                nodeEndLineText !== currentCodeFenceChar.repeat(codeFenceLength) ||
+                sourceCode.getText(node).includes(targetCodeFenceChar)
               ) {
-                return null;
+                return;
               }
 
-              const targetFence = targetFenceChar.repeat(fenceLength);
+              const targetCodeFence = targetCodeFenceChar.repeat(codeFenceLength);
 
-              return [
-                fixer.replaceTextRange(
-                  [nodeStartOffset, nodeStartOffset + fenceLength],
-                  targetFence,
-                ),
-                fixer.replaceTextRange(
-                  [nodeEndOffset - fenceLength, nodeEndOffset],
-                  targetFence,
-                ),
-              ];
+              yield fixer.replaceTextRange(
+                [nodeStartOffset, nodeStartOffset + codeFenceLength],
+                targetCodeFence,
+              );
+
+              yield fixer.replaceTextRange(
+                [nodeEndOffset - codeFenceLength, nodeEndOffset],
+                targetCodeFence,
+              );
             },
           });
         }
