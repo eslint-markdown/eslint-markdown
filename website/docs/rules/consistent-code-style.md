@@ -259,6 +259,10 @@ For compatibility with `markdownlint`'s [`MD031` - Fenced code blocks should be 
 
 :::
 
+## Fix
+
+This rule switches between backtick and tilde fences to match the configured style when possible.
+
 ## Prior Art
 
 - [`MD031` - Fenced code blocks should be surrounded by blank lines](https://github.com/DavidAnson/markdownlint/blob/main/doc/md031.md#md031---fenced-code-blocks-should-be-surrounded-by-blank-lines)

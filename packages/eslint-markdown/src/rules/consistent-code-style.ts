@@ -83,7 +83,7 @@ export default {
       stylistic: true,
     },
 
-    // fixable: 'code', // TODO
+    fixable: 'code',
 
     // hasSuggestions: true, // TODO
 
@@ -171,7 +171,7 @@ export default {
         // ------------------------------------------------------------------------
 
         const { start, end } = sourceCode.getLoc(node);
-        const [nodeStartOffset] = sourceCode.getRange(node);
+        const [nodeStartOffset, nodeEndOffset] = sourceCode.getRange(node);
         const currentCodeFenceChar = sourceCode.text[nodeStartOffset];
         const currentCodeStyle = getCodeStyle(currentCodeFenceChar);
         const nodeStartLineIndex = start.line - 1;
@@ -210,6 +210,54 @@ export default {
 
             data: {
               style: codeStyle,
+            },
+
+            *fix(fixer) {
+              /*
+               * We intentionally limit autofixes to the safest cases,
+               * even if this means skipping some valid conversions.
+               */
+
+              if (codeStyle === 'indent' || currentCodeStyle === 'indent') {
+                return;
+              }
+
+              /*
+               * At this point, only the following code style conversions are possible:
+               * - Converting `fence-backtick` to `fence-tilde`.
+               * - Converting `fence-tilde` to `fence-backtick`.
+               */
+
+              const codeFenceLength = leadingCodeFenceLoc.end.column - start.column;
+              const targetCodeFenceChar = codeStyle === 'fence-backtick' ? '`' : '~';
+
+              /*
+               * Only switch between backtick and tilde fences if all three conditions hold.
+               * 1. The block is at the top level and starts in the first column.
+               * 2. The closing line contains only the same fence as the opener (character and length).
+               * 3. The target character is absent from the entire block, including the info string.
+               */
+              if (
+                sourceCode.getParent(node)?.type !== 'root' ||
+                start.column !== 1 ||
+                start.line === end.line ||
+                nodeEndLineText !== currentCodeFenceChar.repeat(codeFenceLength) ||
+                sourceCode.getText(node).includes(targetCodeFenceChar)
+              ) {
+                return;
+              }
+
+              const targetCodeFence = targetCodeFenceChar.repeat(codeFenceLength);
+
+              yield fixer.replaceTextRange(
+                [nodeStartOffset, nodeStartOffset + codeFenceLength],
+                targetCodeFence,
+              );
+
+              yield fixer.replaceTextRange(
+                [nodeEndOffset - codeFenceLength, nodeEndOffset],
+                targetCodeFence,
+              );
             },
           });
         }

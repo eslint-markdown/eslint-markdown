@@ -447,6 +447,14 @@ code block 1
 ~~~
 code block 2
 ~~~`,
+      output: `
+\`\`\`
+code block 1
+\`\`\`
+
+\`\`\`
+code block 2
+\`\`\``,
       errors: [
         {
           messageId: 'style',
@@ -487,6 +495,14 @@ code block 1
 \`\`\`
 code block 2
 \`\`\``,
+      output: `
+~~~
+code block 1
+~~~
+
+~~~
+code block 2
+~~~`,
       errors: [
         {
           messageId: 'style',
@@ -612,6 +628,12 @@ code block 1
 ~~~
 code block 2
 ~~~`,
+      output: `
+    code block 1
+
+\`\`\`
+code block 2
+\`\`\``,
       options: [{ style: 'fence-backtick' }],
       errors: [
         {
@@ -649,6 +671,102 @@ code block 2
         },
       ],
     },
+    {
+      name: '`fence-backtick` style - four-tilde fence with language, meta and CRLF',
+      code: '~~~~js title="x.js"\r\nconst x = 1;\r\n~~~~',
+      output: '````js title="x.js"\r\nconst x = 1;\r\n````',
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 5,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - backticks in the info string',
+      code: '~~~js title=`x.js`\ncode\n~~~',
+      output: null,
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - blockquoted fenced code',
+      code: '> ~~~\n> code\n> ~~~',
+      output: null,
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 3,
+          endLine: 1,
+          endColumn: 6,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - indented opening fence',
+      code: ' ~~~\ncode\n~~~',
+      output: null,
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 2,
+          endLine: 1,
+          endColumn: 5,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - lone opening fence',
+      code: '~~~',
+      output: null,
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - longer closing fence',
+      code: '~~~\ncode\n~~~~',
+      output: null,
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
 
     // option: `style` - `fence-tilde` style
     {
@@ -659,6 +777,12 @@ code block 2
 \`\`\`
 code block 2
 \`\`\``,
+      output: `
+    code block 1
+
+~~~
+code block 2
+~~~`,
       options: [{ style: 'fence-tilde' }],
       errors: [
         {
@@ -674,6 +798,22 @@ code block 2
           line: 4,
           column: 1,
           endLine: 4,
+          endColumn: 4,
+          data: { style: 'fence-tilde' },
+        },
+      ],
+    },
+    {
+      name: '`fence-tilde` style - single tilde in the code',
+      code: '```sh\ncd ~/projects\n```',
+      output: null,
+      options: [{ style: 'fence-tilde' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
           endColumn: 4,
           data: { style: 'fence-tilde' },
         },
