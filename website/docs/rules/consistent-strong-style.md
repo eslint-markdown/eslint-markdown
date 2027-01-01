@@ -131,6 +131,14 @@ You can also specify a particular style by setting style to `'*'` or `'_'`, whic
 
 This rule fixes the strong by replacing them with the configured style.
 
+For example, with `style: '_'`, `**bold**` is fixed to `__bold__`.
+
+To avoid fixes that would break the strong, the rule reports the following cases without a fix:
+
+- Inside a word: `foo**bar**baz` is not fixed, because `foo__bar__baz` is not bold.
+- Next to another `_`: `**bold**_italic_` is not fixed, because `__bold___italic_` is not bold.
+- With `_` in the text: `**bold_**` is not fixed, because `__bold___` moves the `_` outside the bold.
+
 ## Prior Art
 
 - [`MD050` - Strong style](https://github.com/DavidAnson/markdownlint/blob/main/doc/md050.md#md050---strong-style)
