@@ -20,3 +20,10 @@ declare module '@eslint/core' {
     md?: Settings;
   }
 }
+
+// --------------------------------------------------------------------------------
+// Export
+// --------------------------------------------------------------------------------
+
+// Load the CommonJS types even when ESLint uses a different copy of `@eslint/core`.
+export type {} from '@eslint/core';

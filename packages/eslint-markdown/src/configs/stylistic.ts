@@ -20,7 +20,7 @@ export default function stylistic(plugin: ESLint.Plugin) {
     files: ['**/*.md'],
     plugins: {
       markdown,
-      get md() {
+      get md(): ESLint.Plugin {
         return plugin;
       },
     },
