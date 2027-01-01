@@ -46,6 +46,11 @@ ruleTester('require-eol-last', rule, {
       options: ['always', {}],
     },
     {
+      name: 'LF: The shared CRLF setting accepts an existing LF',
+      code: 'Text\n',
+      settings: { md: { newline: 'CRLF' } },
+    },
+    {
       name: 'CRLF: A single CRLF is a valid file',
       code: '\r\n',
     },
@@ -214,6 +219,22 @@ ruleTester('require-eol-last', rule, {
       ],
     },
     {
+      name: 'LF: The LF option overrides the shared CRLF setting',
+      code: 'Text',
+      output: 'Text\n',
+      options: ['always', { newline: 'LF' }],
+      settings: { md: { newline: 'CRLF' } },
+      errors: [
+        {
+          messageId: 'missing',
+          line: 1,
+          column: 4,
+          endLine: 1,
+          endColumn: 5,
+        },
+      ],
+    },
+    {
       name: 'LF: The LF option preserves internal CRLF line endings',
       code: 'foo\r\nbar',
       output: 'foo\r\nbar\n',
@@ -300,6 +321,38 @@ ruleTester('require-eol-last', rule, {
       ],
     },
     {
+      name: 'CR: A missing options object is fixed with the shared CR setting',
+      code: 'Text',
+      output: 'Text\r',
+      options: ['always'],
+      settings: { md: { newline: 'CR' } },
+      errors: [
+        {
+          messageId: 'missing',
+          line: 1,
+          column: 4,
+          endLine: 1,
+          endColumn: 5,
+        },
+      ],
+    },
+    {
+      name: 'CR: An empty options object inherits the shared CR setting',
+      code: 'Text',
+      output: 'Text\r',
+      options: ['always', {}],
+      settings: { md: { newline: 'CR' } },
+      errors: [
+        {
+          messageId: 'missing',
+          line: 1,
+          column: 4,
+          endLine: 1,
+          endColumn: 5,
+        },
+      ],
+    },
+    {
       name: 'CR: The CR option inserts a CR without changing internal LFs',
       code: 'foo\nbar',
       output: 'foo\nbar\r',
@@ -311,6 +364,21 @@ ruleTester('require-eol-last', rule, {
           column: 3,
           endLine: 2,
           endColumn: 4,
+        },
+      ],
+    },
+    {
+      name: 'CRLF: A missing final newline is fixed with the shared CRLF setting',
+      code: 'Text',
+      output: 'Text\r\n',
+      settings: { md: { newline: 'CRLF' } },
+      errors: [
+        {
+          messageId: 'missing',
+          line: 1,
+          column: 4,
+          endLine: 1,
+          endColumn: 5,
         },
       ],
     },

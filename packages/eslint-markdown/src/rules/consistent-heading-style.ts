@@ -10,7 +10,7 @@
 // --------------------------------------------------------------------------------
 
 import type { Heading } from 'mdast';
-import { HEADING_STYLE, getHeadingStyle } from '../core/utils/index.js';
+import { HEADING_STYLE, getHeadingStyle, getNewline } from '../core/utils/index.js';
 import { URL_RULE_DOCS, trailingAtxHeadingHashRegex } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
 
@@ -109,6 +109,7 @@ export default {
   create(context) {
     const { sourceCode } = context;
     const [{ style }] = context.options;
+    const newline = getNewline(context.settings);
 
     let headingStyle = style === 'consistent' ? null : style;
     let currentHeadingStyle: 'atx' | 'atx-closed' | 'setext' | null = null;
@@ -257,7 +258,7 @@ export default {
 
                   yield fixer.replaceTextRange(
                     [lastChildNodeEndOffset, nodeEndOffset],
-                    `\n${getSetextMarker(node.depth).repeat(lastChildNodeEndOffset - firstChildNodeStartOffset)}`,
+                    `${newline}${getSetextMarker(node.depth).repeat(lastChildNodeEndOffset - firstChildNodeStartOffset)}`,
                   );
                 },
               });
@@ -303,7 +304,7 @@ export default {
 
                   yield fixer.replaceTextRange(
                     [lastChildNodeEndOffset, nodeEndOffset],
-                    `\n${getSetextMarker(node.depth).repeat(lastChildNodeEndOffset - firstChildNodeStartOffset)}`,
+                    `${newline}${getSetextMarker(node.depth).repeat(lastChildNodeEndOffset - firstChildNodeStartOffset)}`,
                   );
                 },
               });

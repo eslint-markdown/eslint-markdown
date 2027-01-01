@@ -11,6 +11,7 @@ import type {
   MarkdownRuleDefinitionTypeOptions,
   MarkdownRuleVisitor,
 } from '@eslint/markdown';
+import type { Newline } from './utils/get-newline.js';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -52,3 +53,14 @@ export interface RuleModule<
  * Represents a range of characters in the source.
  */
 export type SourceRange = [number, number];
+
+/**
+ * Shared settings for `eslint-markdown` rules.
+ */
+export interface Settings {
+  /**
+   * The newline to insert in fixes and suggestions.
+   * @default 'LF'
+   */
+  newline?: Newline;
+}

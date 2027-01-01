@@ -82,9 +82,11 @@ To limit consecutive blank lines, use [`no-consecutive-blank-line`](no-consecuti
 
 #### `newline`
 
-> Type: `'CR' | 'LF' | 'CRLF'` / Default: `'LF'`
+> Type: `'CR' | 'LF' | 'CRLF'` / Default: [`settings.md.newline`](../get-started/configurations.md#settings-md-newline) or `'LF'`
 
 This option selects the newline inserted by autofix in `'always'` mode. That mode accepts existing CR (`\r`), LF (`\n`), and CRLF (`\r\n`) endings regardless of this setting.
+
+If you omit this option, autofix uses `context.settings.md.newline` if set, otherwise `'LF'`.
 
 ## Fix
 
