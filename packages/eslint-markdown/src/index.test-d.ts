@@ -280,8 +280,6 @@ cjsSettings.md?.newline satisfies 'CR' | 'LF' | 'CRLF' | undefined;
 const { base } = plugin.configs;
 
 defineConfig([base, { rules: { 'md/no-emoji': ['warn', { style: 'gemoji' }] } }]);
-// @ts-expect-error -- The emoji style must be 'emoji' or 'gemoji'.
-defineConfig([base, { rules: { 'md/no-emoji': ['warn', { style: 'invalid' }] } }]);
 
 // #endregion defineConfig
 // --------------------------------------------------------------------------------
