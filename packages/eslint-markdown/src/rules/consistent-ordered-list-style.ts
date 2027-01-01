@@ -9,7 +9,7 @@
 
 import type { ListItem } from 'mdast';
 import { URL_RULE_DOCS } from '../core/constants.js';
-import type { RuleModule } from '../core/types.js';
+import type { PartialOptions, RuleModule } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -51,6 +51,8 @@ const orderedListPrefixRegex = /^(?:(?<padding>0)\d{1,8}|\d{1,9})/u;
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
+
+export type Options = PartialOptions<RuleOptions>;
 
 export default {
   meta: {

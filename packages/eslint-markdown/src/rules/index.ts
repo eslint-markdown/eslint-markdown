@@ -5,40 +5,136 @@
 
 /* eslint sort-imports: 'error', sort-keys: 'error' */
 
-import allowHeading from './allow-heading.js';
-import allowImageUrl from './allow-image-url.js';
-import allowLinkUrl from './allow-link-url.js';
-import codeLangShorthand from './code-lang-shorthand.js';
-import consistentCodeStyle from './consistent-code-style.js';
-import consistentDeleteStyle from './consistent-delete-style.js';
-import consistentEmphasisStyle from './consistent-emphasis-style.js';
-import consistentHeadingStyle from './consistent-heading-style.js';
-import consistentInlineCodeStyle from './consistent-inline-code-style.js';
-import consistentOrderedListStyle from './consistent-ordered-list-style.js';
-import consistentStrongStyle from './consistent-strong-style.js';
-import consistentThematicBreakStyle from './consistent-thematic-break-style.js';
-import consistentUnorderedListStyle from './consistent-unordered-list-style.js';
-import noConsecutiveBlankLine from './no-consecutive-blank-line.js';
-import noControlCharacter from './no-control-character.js';
-import noCurlyQuote from './no-curly-quote.js';
-import noDoublePunctuation from './no-double-punctuation.js';
-import noDoubleSpace from './no-double-space.js';
-import noEmoji from './no-emoji.js';
-import noGitConflictMarker from './no-git-conflict-marker.js';
-import noIrregularDash from './no-irregular-dash.js';
-import noIrregularWhitespace from './no-irregular-whitespace.js';
-import noMultipleAtxHeadingSpace from './no-multiple-atx-heading-space.js';
-import noMultipleLinkSpace from './no-multiple-link-space.js';
-import noShellDollar from './no-shell-dollar.js';
-import noTab from './no-tab.js';
-import noTrailingHeadingPunctuation from './no-trailing-heading-punctuation.js';
-import noUrlTrailingSlash from './no-url-trailing-slash.js';
-import requireBlankLineAround from './require-blank-line-around.js';
-import requireCapitalization from './require-capitalization.js';
-import requireEolLast from './require-eol-last.js';
-import requireHeadingId from './require-heading-id.js';
-import requireImageTitle from './require-image-title.js';
-import requireLinkTitle from './require-link-title.js';
+import allowHeading, { type Options as allowHeadingOptions } from './allow-heading.js';
+import allowImageUrl, {
+  type Options as allowImageUrlOptions,
+} from './allow-image-url.js';
+import allowLinkUrl, { type Options as allowLinkUrlOptions } from './allow-link-url.js';
+import codeLangShorthand, {
+  type Options as codeLangShorthandOptions,
+} from './code-lang-shorthand.js';
+import consistentCodeStyle, {
+  type Options as consistentCodeStyleOptions,
+} from './consistent-code-style.js';
+import consistentDeleteStyle, {
+  type Options as consistentDeleteStyleOptions,
+} from './consistent-delete-style.js';
+import consistentEmphasisStyle, {
+  type Options as consistentEmphasisStyleOptions,
+} from './consistent-emphasis-style.js';
+import consistentHeadingStyle, {
+  type Options as consistentHeadingStyleOptions,
+} from './consistent-heading-style.js';
+import consistentInlineCodeStyle, {
+  type Options as consistentInlineCodeStyleOptions,
+} from './consistent-inline-code-style.js';
+import consistentOrderedListStyle, {
+  type Options as consistentOrderedListStyleOptions,
+} from './consistent-ordered-list-style.js';
+import consistentStrongStyle, {
+  type Options as consistentStrongStyleOptions,
+} from './consistent-strong-style.js';
+import consistentThematicBreakStyle, {
+  type Options as consistentThematicBreakStyleOptions,
+} from './consistent-thematic-break-style.js';
+import consistentUnorderedListStyle, {
+  type Options as consistentUnorderedListStyleOptions,
+} from './consistent-unordered-list-style.js';
+import noConsecutiveBlankLine, {
+  type Options as noConsecutiveBlankLineOptions,
+} from './no-consecutive-blank-line.js';
+import noControlCharacter, {
+  type Options as noControlCharacterOptions,
+} from './no-control-character.js';
+import noCurlyQuote, { type Options as noCurlyQuoteOptions } from './no-curly-quote.js';
+import noDoublePunctuation, {
+  type Options as noDoublePunctuationOptions,
+} from './no-double-punctuation.js';
+import noDoubleSpace, {
+  type Options as noDoubleSpaceOptions,
+} from './no-double-space.js';
+import noEmoji, { type Options as noEmojiOptions } from './no-emoji.js';
+import noGitConflictMarker, {
+  type Options as noGitConflictMarkerOptions,
+} from './no-git-conflict-marker.js';
+import noIrregularDash, {
+  type Options as noIrregularDashOptions,
+} from './no-irregular-dash.js';
+import noIrregularWhitespace, {
+  type Options as noIrregularWhitespaceOptions,
+} from './no-irregular-whitespace.js';
+import noMultipleAtxHeadingSpace, {
+  type Options as noMultipleAtxHeadingSpaceOptions,
+} from './no-multiple-atx-heading-space.js';
+import noMultipleLinkSpace, {
+  type Options as noMultipleLinkSpaceOptions,
+} from './no-multiple-link-space.js';
+import noShellDollar, {
+  type Options as noShellDollarOptions,
+} from './no-shell-dollar.js';
+import noTab, { type Options as noTabOptions } from './no-tab.js';
+import noTrailingHeadingPunctuation, {
+  type Options as noTrailingHeadingPunctuationOptions,
+} from './no-trailing-heading-punctuation.js';
+import noUrlTrailingSlash, {
+  type Options as noUrlTrailingSlashOptions,
+} from './no-url-trailing-slash.js';
+import requireBlankLineAround, {
+  type Options as requireBlankLineAroundOptions,
+} from './require-blank-line-around.js';
+import requireCapitalization, {
+  type Options as requireCapitalizationOptions,
+} from './require-capitalization.js';
+import requireEolLast, {
+  type Options as requireEolLastOptions,
+} from './require-eol-last.js';
+import requireHeadingId, {
+  type Options as requireHeadingIdOptions,
+} from './require-heading-id.js';
+import requireImageTitle, {
+  type Options as requireImageTitleOptions,
+} from './require-image-title.js';
+import requireLinkTitle, {
+  type Options as requireLinkTitleOptions,
+} from './require-link-title.js';
+
+/** Option tuples keyed by rule name, without the plugin namespace or severity. */
+export interface RuleOptionsMap {
+  'allow-heading': allowHeadingOptions;
+  'allow-image-url': allowImageUrlOptions;
+  'allow-link-url': allowLinkUrlOptions;
+  'code-lang-shorthand': codeLangShorthandOptions;
+  'consistent-code-style': consistentCodeStyleOptions;
+  'consistent-delete-style': consistentDeleteStyleOptions;
+  'consistent-emphasis-style': consistentEmphasisStyleOptions;
+  'consistent-heading-style': consistentHeadingStyleOptions;
+  'consistent-inline-code-style': consistentInlineCodeStyleOptions;
+  'consistent-ordered-list-style': consistentOrderedListStyleOptions;
+  'consistent-strong-style': consistentStrongStyleOptions;
+  'consistent-thematic-break-style': consistentThematicBreakStyleOptions;
+  'consistent-unordered-list-style': consistentUnorderedListStyleOptions;
+  'no-consecutive-blank-line': noConsecutiveBlankLineOptions;
+  'no-control-character': noControlCharacterOptions;
+  'no-curly-quote': noCurlyQuoteOptions;
+  'no-double-punctuation': noDoublePunctuationOptions;
+  'no-double-space': noDoubleSpaceOptions;
+  'no-emoji': noEmojiOptions;
+  'no-git-conflict-marker': noGitConflictMarkerOptions;
+  'no-irregular-dash': noIrregularDashOptions;
+  'no-irregular-whitespace': noIrregularWhitespaceOptions;
+  'no-multiple-atx-heading-space': noMultipleAtxHeadingSpaceOptions;
+  'no-multiple-link-space': noMultipleLinkSpaceOptions;
+  'no-shell-dollar': noShellDollarOptions;
+  'no-tab': noTabOptions;
+  'no-trailing-heading-punctuation': noTrailingHeadingPunctuationOptions;
+  'no-url-trailing-slash': noUrlTrailingSlashOptions;
+  'require-blank-line-around': requireBlankLineAroundOptions;
+  'require-capitalization': requireCapitalizationOptions;
+  'require-eol-last': requireEolLastOptions;
+  'require-heading-id': requireHeadingIdOptions;
+  'require-image-title': requireImageTitleOptions;
+  'require-link-title': requireLinkTitleOptions;
+}
 
 export default {
   'allow-heading': allowHeading,

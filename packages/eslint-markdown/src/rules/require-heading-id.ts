@@ -10,7 +10,7 @@
 import type { Heading } from 'mdast';
 import { escapeStringRegexp, getElementsByTagName } from '../core/utils/index.js';
 import { URL_RULE_DOCS } from '../core/constants.js';
-import type { RuleModule } from '../core/types.js';
+import type { PartialOptions, RuleModule } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -62,6 +62,8 @@ const headingTagNameRegex = /^h[1-6]$/i;
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
+
+export type Options = PartialOptions<RuleOptions>;
 
 export default {
   meta: {

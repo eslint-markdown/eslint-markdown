@@ -51,8 +51,8 @@ const plugin = {
 // --------------------------------------------------------------------------------
 
 export default plugin;
-
+export type { Rules } from './core/types.js';
 // `@eslint/core` exposes separate declarations for ESM and CommonJS.
 // TODO: Consider simplifying these augmentations if `@eslint/core` becomes ESM-only.
-export type {} from './core/settings.mjs';
-export type {} from './core/settings.cjs';
+export type {} from './core/config.mjs';
+export type {} from './core/config.cjs';

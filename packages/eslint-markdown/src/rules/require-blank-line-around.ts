@@ -77,6 +77,8 @@ const BLANK_LINE_COUNT_SCHEMA = {
 // Rule Definition
 // --------------------------------------------------------------------------------
 
+export type Options = RuleOptions;
+
 export default {
   meta: {
     type: 'layout',

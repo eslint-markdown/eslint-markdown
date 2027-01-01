@@ -65,6 +65,8 @@ function findFirstTextNode(node: Nodes): Text | null {
 // Rule Definition
 // --------------------------------------------------------------------------------
 
+export type Options = RuleOptions;
+
 export default {
   meta: {
     type: 'problem',

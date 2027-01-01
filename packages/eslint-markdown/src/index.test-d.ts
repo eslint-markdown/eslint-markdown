@@ -8,10 +8,17 @@
 // Import
 // --------------------------------------------------------------------------------
 
-import plugin from 'eslint-markdown';
+import plugin, { type Rules } from 'eslint-markdown';
 import type { ESLint, Linter } from 'eslint';
-import type { SettingsConfig as MJSSettingsConfig } from '@eslint/core';
-import type { SettingsConfig as CJSSettingsConfig } from '@eslint/core' with {
+import { defineConfig } from 'eslint/config';
+import type {
+  RulesConfig as MJSRulesConfig,
+  SettingsConfig as MJSSettingsConfig,
+} from '@eslint/core';
+import type {
+  RulesConfig as CJSRulesConfig,
+  SettingsConfig as CJSSettingsConfig,
+} from '@eslint/core' with {
   'resolution-mode': 'require',
 };
 
@@ -102,6 +109,45 @@ plugin.rules['no-emoji'].meta.dialects;
 'unknown-rule' satisfies RuleName;
 
 // #endregion rules
+// --------------------------------------------------------------------------------
+
+// --------------------------------------------------------------------------------
+// #region rule configurations
+
+({}) as `md/${RuleName}` satisfies keyof Rules;
+({}) as keyof Rules satisfies `md/${RuleName}`;
+// Importing the plugin should not make Markdown rules required.
+({ 'no-alert': 'error' }) satisfies Linter.RulesRecord;
+
+({
+  'md/allow-heading': ['error', { h1: { allow: [/^Title$/u] } }],
+  'md/no-emoji': ['warn', { style: 'gemoji' }],
+  'md/no-url-trailing-slash': 2,
+  'md/require-eol-last': ['error', 'always', { newline: 'CRLF' }],
+  'md/require-heading-id': ['error', 'always', { allowDepths: [1] }],
+  'md/require-blank-line-around': ['error', 'code', { selector: 'heading' }],
+}) satisfies Rules;
+
+// @ts-expect-error -- The first option must still be 'always' or 'never'.
+['error', 'sometimes', {}] satisfies Rules['md/require-heading-id'];
+// @ts-expect-error -- Heading patterns must be strings or regular expressions.
+['error', { h1: { allow: [1] } }] satisfies Rules['md/allow-heading'];
+// @ts-expect-error -- Selector objects require a selector even when options have defaults.
+({ 'md/require-blank-line-around': ['error', { above: 2 }] }) satisfies Rules;
+// @ts-expect-error -- The ESM declarations must reject invalid styles.
+({ 'md/no-emoji': ['error', { style: 'invalid' }] }) satisfies MJSRulesConfig;
+// @ts-expect-error -- The CommonJS declarations must reject extra options.
+({ 'md/no-url-trailing-slash': ['warn', {}] }) satisfies CJSRulesConfig;
+
+type CustomRules = Rules<'customMd'>;
+
+({ 'customMd/no-emoji': ['error', { style: 'emoji' }] }) satisfies CustomRules;
+// @ts-expect-error -- Custom namespaces keep the same option types.
+({ 'customMd/no-emoji': ['error', { style: 'invalid' }] }) satisfies CustomRules;
+// @ts-expect-error -- Only the requested namespace is included.
+({ 'md/no-emoji': 'warn' }) satisfies CustomRules;
+
+// #endregion rule configurations
 // --------------------------------------------------------------------------------
 
 // --------------------------------------------------------------------------------
@@ -226,4 +272,14 @@ cjsSettings.md?.newline satisfies 'CR' | 'LF' | 'CRLF' | undefined;
 ({ md: { newline: 'invalid' } }) satisfies CJSSettingsConfig;
 
 // #endregion settings
+// --------------------------------------------------------------------------------
+
+// --------------------------------------------------------------------------------
+// #region defineConfig
+
+const { base } = plugin.configs;
+
+defineConfig([base, { rules: { 'md/no-emoji': ['warn', { style: 'gemoji' }] } }]);
+
+// #endregion defineConfig
 // --------------------------------------------------------------------------------

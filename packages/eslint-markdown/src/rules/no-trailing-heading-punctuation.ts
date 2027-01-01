@@ -16,7 +16,7 @@ import {
   gemojiRegex,
   htmlEntityRegex,
 } from '../core/constants.js';
-import type { RuleModule } from '../core/types.js';
+import type { PartialOptions, RuleModule } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -52,6 +52,8 @@ const trailingHtmlEntityRegex = new RegExp(
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
+
+export type Options = PartialOptions<RuleOptions>;
 
 export default {
   meta: {

@@ -14,7 +14,7 @@ import {
   escapedTrailingBackslashRegex,
   lineEndingRegex,
 } from '../core/constants.js';
-import type { RuleModule, SourceRange } from '../core/types.js';
+import type { PartialOptions, RuleModule, SourceRange } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -44,6 +44,8 @@ const promptRegex = /\$[ \t]+/u;
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
+
+export type Options = PartialOptions<RuleOptions>;
 
 export default {
   meta: {

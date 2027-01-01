@@ -16,7 +16,9 @@ import type { RuleModule } from '../core/types.js';
 // Typedef
 // --------------------------------------------------------------------------------
 
-export interface HeadingOptions {
+type HeadingLevel = `h${Heading['depth']}`;
+// eslint-disable-next-line typescript/consistent-type-definitions -- Use a type alias to avoid TS4082 without exporting internal types.
+type HeadingOptions = {
   /**
    * Allowed heading patterns. Only headings matching at least one pattern are allowed.
    * @default [new RegExp('.*', 'u')] // But as a regex literal.
@@ -27,12 +29,12 @@ export interface HeadingOptions {
    * @default []
    */
   disallow: (RegExp | string)[];
-}
+};
 
 /**
  * Options for the `allow-heading` rule, mapped by heading levels from `h1` to `h6`.
  */
-type RuleOptions = [Record<`h${Heading['depth']}`, HeadingOptions>];
+type RuleOptions = [Record<HeadingLevel, HeadingOptions>];
 type MessageIds = 'allowHeading' | 'disallowHeading' | 'emptyAllowHeading';
 
 // --------------------------------------------------------------------------------
@@ -69,6 +71,8 @@ const headingOptionsSchema = {
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
+
+export type Options = [Partial<Record<HeadingLevel, Partial<HeadingOptions>>>];
 
 export default {
   meta: {

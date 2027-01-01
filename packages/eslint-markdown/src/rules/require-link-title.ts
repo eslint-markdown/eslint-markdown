@@ -12,7 +12,7 @@ import { normalizeIdentifier } from 'micromark-util-normalize-identifier';
 import type { Position } from 'unist';
 import { getElementsByTagName, isAutolink } from '../core/utils/index.js';
 import { URL_RULE_DOCS } from '../core/constants.js';
-import type { RuleModule } from '../core/types.js';
+import type { PartialOptions, RuleModule } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -37,6 +37,8 @@ type MessageIds = 'requireLinkTitle';
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
+
+export type Options = PartialOptions<RuleOptions>;
 
 export default {
   meta: {

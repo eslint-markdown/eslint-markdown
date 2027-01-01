@@ -32,6 +32,8 @@ type MessageIds = 'noMultipleLinkSpace';
 // Rule Definition
 // --------------------------------------------------------------------------------
 
+export type Options = RuleOptions;
+
 export default {
   meta: {
     type: 'layout',
