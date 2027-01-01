@@ -32,3 +32,6 @@ export default {
     ...mdRules,
   },
 } as const satisfies Linter.Config;
+
+// Include the `settings.md` type augmentation for consumers of `eslint-lumir/md`.
+export type {} from 'eslint-markdown';

@@ -63,6 +63,7 @@
     "test:unit": "vitest run"
   },
   "peerDependencies": {
+    "@eslint/core": "*",
     "@eslint/markdown": "^8.0.3 || ^9.0.0",
     "eslint": "^9.39.0 || ^10.0.0"
   },
@@ -76,6 +77,7 @@
     "parse5": "^8.1.1"
   },
   "devDependencies": {
+    "@eslint/core": "^1.2.1",
     "@eslint/markdown": "^9.1.0",
     "@types/mdast": "^4.0.4",
     "@types/unist": "^3.0.3",

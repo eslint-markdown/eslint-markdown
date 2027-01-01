@@ -734,3 +734,25 @@ export default defineConfig([
 ```
 
 :::
+
+## Settings
+
+### `settings.md.newline`
+
+`settings.md.newline` sets the newline inserted by fixes and suggestions (`'CR'`, `'LF'`, or `'CRLF'`). Existing line endings are preserved.
+
+Rules use the first available value in this order.
+
+1. The per-rule `newline` option, when supported by the rule (e.g., [`require-eol-last`](../rules/require-eol-last.md#newline)).
+1. The shared `settings.md.newline` value, available to rules as `context.settings.md.newline`.
+1. The default `'LF'`.
+
+```js [eslint.config.mjs]
+import { defineConfig } from 'eslint/config';
+import md from 'eslint-markdown';
+
+export default defineConfig([
+  md.configs.stylistic,
+  { settings: { md: { newline: 'CRLF' } } },
+]);
+```

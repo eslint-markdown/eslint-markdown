@@ -12,7 +12,7 @@ import rules from './rules/index.js';
 import pkg from '../package.json' with { type: 'json' };
 
 // --------------------------------------------------------------------------------
-// Export
+// Helper
 // --------------------------------------------------------------------------------
 
 const plugin = {
@@ -46,4 +46,13 @@ const plugin = {
   },
 } as const satisfies ESLint.Plugin;
 
+// --------------------------------------------------------------------------------
+// Export
+// --------------------------------------------------------------------------------
+
 export default plugin;
+
+// `@eslint/core` exposes separate declarations for ESM and CommonJS.
+// TODO: Consider simplifying these augmentations if `@eslint/core` becomes ESM-only.
+export type {} from './core/settings.mjs';
+export type {} from './core/settings.cjs';

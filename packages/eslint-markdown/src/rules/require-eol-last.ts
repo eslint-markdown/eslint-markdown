@@ -7,6 +7,7 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { NEWLINE, getNewline, type Newline } from '../core/utils/index.js';
 import { URL_RULE_DOCS, lineEndingRegex } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
 
@@ -22,22 +23,15 @@ type RuleOptions = [
   {
     /**
      * The newline to insert when fixing a missing final newline.
+     *
+     * The rule's `newline` option takes precedence over `context.settings.md.newline`.
+     * If neither is set, the rule uses `'LF'`.
      * @default 'LF'
      */
-    newline: 'CR' | 'LF' | 'CRLF';
+    newline?: Newline;
   },
 ];
 type MessageIds = 'missing' | 'unexpected';
-
-// --------------------------------------------------------------------------------
-// Helper
-// --------------------------------------------------------------------------------
-
-const newlines = {
-  CR: '\r',
-  LF: '\n',
-  CRLF: '\r\n',
-} as const;
 
 // --------------------------------------------------------------------------------
 // Rule Definition
@@ -67,14 +61,14 @@ export default {
         type: 'object',
         properties: {
           newline: {
-            enum: ['CR', 'LF', 'CRLF'],
+            enum: Object.keys(NEWLINE) as Newline[],
           },
         },
         additionalProperties: false,
       },
     ],
 
-    defaultOptions: ['always', { newline: 'LF' }],
+    defaultOptions: ['always', {}],
 
     messages: {
       missing: 'Newline required at end of file but not found.',
@@ -85,7 +79,8 @@ export default {
   create(context) {
     const { sourceCode } = context;
     const { text } = sourceCode;
-    const [mode, { newline }] = context.options;
+    const [mode, options] = context.options;
+    const newline = getNewline(context.settings, options.newline);
 
     return {
       root() {
@@ -112,7 +107,7 @@ export default {
             messageId: 'missing',
 
             fix(fixer) {
-              return fixer.insertTextAfterRange([0, textLength], newlines[newline]);
+              return fixer.insertTextAfterRange([0, textLength], newline);
             },
           });
         } else if (mode === 'never' && hasFinalNewline) {

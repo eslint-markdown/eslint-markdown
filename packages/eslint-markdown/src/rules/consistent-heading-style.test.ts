@@ -950,6 +950,29 @@ H2
       ],
     },
     {
+      name: '2-2-1. If its depth is 1 or 2, conversion can be offered as a suggestion. (💡) - h1 with the shared CRLF setting',
+      code: '# Heading\n',
+      output: null,
+      options: [{ style: 'setext' }],
+      settings: { md: { newline: 'CRLF' } },
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 10,
+          data: { style: 'setext' },
+          suggestions: [
+            {
+              messageId: 'suggestAtxToSetext',
+              output: 'Heading\r\n=======\n',
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: '2-2-1. If its depth is 1 or 2, conversion can be offered as a suggestion. (💡) - extra space after opening hash',
       code: '#  Heading',
       output: null,
@@ -1949,6 +1972,29 @@ H2
             {
               messageId: 'suggestAtxClosedToSetext',
               output: 'Heading\n=======\r\nParagraph',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: '4-2-1. If its depth is 1 or 2, conversion can be offered as a suggestion. (💡) - h2 with the shared CR setting',
+      code: '## Heading ##',
+      output: null,
+      options: [{ style: 'setext' }],
+      settings: { md: { newline: 'CR' } },
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 14,
+          data: { style: 'setext' },
+          suggestions: [
+            {
+              messageId: 'suggestAtxClosedToSetext',
+              output: 'Heading\r-------',
             },
           ],
         },

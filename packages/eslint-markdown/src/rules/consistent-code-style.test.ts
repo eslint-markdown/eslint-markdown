@@ -689,6 +689,23 @@ code block 2
       ],
     },
     {
+      name: '`fence-backtick` style - shared CRLF setting inserts CRLF around code and preserves internal LFs',
+      code: '    first\n    second\n',
+      output: '```\r\nfirst\nsecond\r\n```\n',
+      options: [{ style: 'fence-backtick' }],
+      settings: { md: { newline: 'CRLF' } },
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 10,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
       name: '`fence-backtick` style - indented code immediately after a heading',
       code: '# Heading\n    code',
       output: '# Heading\n```\ncode\n```',

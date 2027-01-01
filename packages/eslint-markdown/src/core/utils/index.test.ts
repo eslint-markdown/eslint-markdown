@@ -13,6 +13,8 @@ import {
   getCodeStyle,
   HEADING_STYLE,
   getHeadingStyle,
+  NEWLINE,
+  getNewline,
   getElementsByTagName,
   isBlankLine,
   normalizeRegexPattern,
@@ -49,6 +51,16 @@ describe('index', () => {
     it('`getHeadingStyle` should be defined', () => {
       assert.isDefined(getHeadingStyle);
       assert.strictEqual(typeof getHeadingStyle, 'function');
+    });
+
+    it('`NEWLINE` should be defined', () => {
+      assert.isDefined(NEWLINE);
+      assert.isObject(NEWLINE);
+    });
+
+    it('`getNewline` should be defined', () => {
+      assert.isDefined(getNewline);
+      assert.strictEqual(typeof getNewline, 'function');
     });
 
     it('`getElementsByTagName` should be defined', () => {

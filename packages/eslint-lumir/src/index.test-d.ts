@@ -6,6 +6,7 @@
 // Import
 // --------------------------------------------------------------------------------
 
+import { defineConfig } from 'eslint/config';
 import js from 'eslint-lumir/js';
 import ts from 'eslint-lumir/ts';
 import jsx from 'eslint-lumir/jsx';
@@ -32,6 +33,10 @@ json.name satisfies 'lumir/json';
 jsonc.name satisfies 'lumir/jsonc';
 json5.name satisfies 'lumir/json5';
 md.name satisfies 'lumir/md';
+
+defineConfig([md, { settings: { md: { newline: 'CRLF' } } }]);
+// @ts-expect-error -- Importing `eslint-lumir/md` should reject invalid newline settings.
+defineConfig([md, { settings: { md: { newline: 'invalid' } } }]);
 
 // #endregion config
 // --------------------------------------------------------------------------------

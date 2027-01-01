@@ -10,6 +10,10 @@
 
 import plugin from 'eslint-markdown';
 import type { ESLint, Linter } from 'eslint';
+import type { SettingsConfig as MJSSettingsConfig } from '@eslint/core';
+import type { SettingsConfig as CJSSettingsConfig } from '@eslint/core' with {
+  'resolution-mode': 'require',
+};
 
 // --------------------------------------------------------------------------------
 // Test
@@ -83,6 +87,7 @@ plugin.rules['no-emoji'].meta.dialects;
 'no-irregular-whitespace' satisfies RuleName;
 'no-multiple-atx-heading-space' satisfies RuleName;
 'no-multiple-link-space' satisfies RuleName;
+'no-shell-dollar' satisfies RuleName;
 'no-tab' satisfies RuleName;
 'no-trailing-heading-punctuation' satisfies RuleName;
 'no-url-trailing-slash' satisfies RuleName;
@@ -109,6 +114,7 @@ plugin.configs.all.rules satisfies Linter.RulesRecord;
 
 type AllConfigRuleName = keyof typeof plugin.configs.all.rules;
 
+({}) as AllConfigRuleName satisfies `md/${RuleName}`;
 'md/allow-heading' satisfies AllConfigRuleName;
 'md/allow-image-url' satisfies AllConfigRuleName;
 'md/allow-link-url' satisfies AllConfigRuleName;
@@ -133,6 +139,7 @@ type AllConfigRuleName = keyof typeof plugin.configs.all.rules;
 'md/no-irregular-whitespace' satisfies AllConfigRuleName;
 'md/no-multiple-atx-heading-space' satisfies AllConfigRuleName;
 'md/no-multiple-link-space' satisfies AllConfigRuleName;
+'md/no-shell-dollar' satisfies AllConfigRuleName;
 'md/no-tab' satisfies AllConfigRuleName;
 'md/no-trailing-heading-punctuation' satisfies AllConfigRuleName;
 'md/no-url-trailing-slash' satisfies AllConfigRuleName;
@@ -156,6 +163,7 @@ plugin.configs.recommended.rules satisfies Linter.RulesRecord;
 
 type RecommendedConfigRuleName = keyof typeof plugin.configs.recommended.rules;
 
+({}) as RecommendedConfigRuleName satisfies `md/${RuleName}`;
 'md/code-lang-shorthand' satisfies RecommendedConfigRuleName;
 'md/no-control-character' satisfies RecommendedConfigRuleName;
 'md/no-curly-quote' satisfies RecommendedConfigRuleName;
@@ -171,6 +179,7 @@ plugin.configs.stylistic.rules satisfies Linter.RulesRecord;
 
 type StylisticConfigRuleName = keyof typeof plugin.configs.stylistic.rules;
 
+({}) as StylisticConfigRuleName satisfies `md/${RuleName}`;
 'md/consistent-code-style' satisfies StylisticConfigRuleName;
 'md/consistent-delete-style' satisfies StylisticConfigRuleName;
 'md/consistent-emphasis-style' satisfies StylisticConfigRuleName;
@@ -189,4 +198,32 @@ type StylisticConfigRuleName = keyof typeof plugin.configs.stylistic.rules;
 'md/require-eol-last' satisfies StylisticConfigRuleName;
 
 // #endregion configs
+// --------------------------------------------------------------------------------
+
+// --------------------------------------------------------------------------------
+// #region settings
+
+declare const mjsSettings: MJSSettingsConfig;
+
+mjsSettings.md?.newline satisfies 'CR' | 'LF' | 'CRLF' | undefined;
+({}) satisfies MJSSettingsConfig;
+({ md: {} }) satisfies MJSSettingsConfig;
+({ md: { newline: 'CR' } }) satisfies MJSSettingsConfig;
+({ md: { newline: 'LF' } }) satisfies MJSSettingsConfig;
+({ md: { newline: 'CRLF' } }) satisfies MJSSettingsConfig;
+// @ts-expect-error -- The ESM declarations must reject invalid newlines.
+({ md: { newline: 'invalid' } }) satisfies MJSSettingsConfig;
+
+declare const cjsSettings: CJSSettingsConfig;
+
+cjsSettings.md?.newline satisfies 'CR' | 'LF' | 'CRLF' | undefined;
+({}) satisfies CJSSettingsConfig;
+({ md: {} }) satisfies CJSSettingsConfig;
+({ md: { newline: 'CR' } }) satisfies CJSSettingsConfig;
+({ md: { newline: 'LF' } }) satisfies CJSSettingsConfig;
+({ md: { newline: 'CRLF' } }) satisfies CJSSettingsConfig;
+// @ts-expect-error -- The CommonJS declarations must reject invalid newlines.
+({ md: { newline: 'invalid' } }) satisfies CJSSettingsConfig;
+
+// #endregion settings
 // --------------------------------------------------------------------------------

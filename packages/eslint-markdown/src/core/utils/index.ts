@@ -1,6 +1,7 @@
 export * from './escape-string-regexp.js';
 export * from './get-code-style.js';
 export * from './get-heading-style.js';
+export * from './get-newline.js';
 export * from './html.js';
 export * from './is-autolink.js';
 export * from './is-blank-line.js';

@@ -20,6 +20,7 @@
 import {
   CODE_STYLE,
   getCodeStyle,
+  getNewline,
   isBlankLine,
   type CodeStyle,
 } from '../core/utils/index.js';
@@ -144,6 +145,7 @@ export default {
     const { sourceCode } = context;
     const { lines } = sourceCode;
     const [{ style, blankLineAbove, blankLineBelow }] = context.options;
+    const newline = getNewline(context.settings);
 
     if (
       !hasWarnedAboutBlankLines &&
@@ -250,7 +252,10 @@ export default {
 
                 const fence = targetCodeFenceChar.repeat(3);
 
-                yield fixer.replaceText(node, `${fence}\n${node.value}\n${fence}`);
+                yield fixer.replaceText(
+                  node,
+                  `${fence}${newline}${node.value}${newline}${fence}`,
+                );
               } else {
                 /*
                  * At this point, only the following code style conversions are possible:
