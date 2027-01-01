@@ -37,6 +37,8 @@ type MessageIds = 'missing' | 'unexpected';
 // Rule Definition
 // --------------------------------------------------------------------------------
 
+export type Options = RuleOptions;
+
 export default {
   meta: {
     type: 'layout',

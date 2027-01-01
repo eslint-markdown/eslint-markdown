@@ -83,7 +83,12 @@ async function generateRuleIndex(ruleNames) {
 
 /* eslint sort-imports: 'error', sort-keys: 'error' */
 
-${rules.map(({ name, identifier }) => `import ${identifier} from './${name}.js';`).join('\n')}
+${rules.map(({ name, identifier }) => `import ${identifier}, { type Options as ${identifier}Options } from './${name}.js';`).join('\n')}
+
+/** Option tuples keyed by rule name, without the plugin namespace or severity. */
+export interface RuleOptionsMap {
+${rules.map(({ name, identifier }) => `'${name}': ${identifier}Options;`).join('\n')}
+}
 
 export default {
 ${rules.map(({ name, identifier }) => `'${name}': ${identifier},`).join('\n')}

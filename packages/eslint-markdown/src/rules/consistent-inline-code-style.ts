@@ -36,6 +36,8 @@ const trailingInlineCodeRegex =
 // Rule Definition
 // --------------------------------------------------------------------------------
 
+export type Options = RuleOptions;
+
 export default {
   meta: {
     type: 'layout',

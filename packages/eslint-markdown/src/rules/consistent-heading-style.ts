@@ -12,7 +12,7 @@
 import type { Heading } from 'mdast';
 import { HEADING_STYLE, getHeadingStyle, getNewline } from '../core/utils/index.js';
 import { URL_RULE_DOCS, trailingAtxHeadingHashRegex } from '../core/constants.js';
-import type { RuleModule } from '../core/types.js';
+import type { PartialOptions, RuleModule } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
 // Typedef
@@ -62,6 +62,8 @@ function getSetextMarker(depth: Heading['depth']): string {
 // --------------------------------------------------------------------------------
 // Rule Definition
 // --------------------------------------------------------------------------------
+
+export type Options = PartialOptions<RuleOptions>;
 
 export default {
   meta: {

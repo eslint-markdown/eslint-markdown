@@ -91,6 +91,8 @@ function hasTrailingSlash(url: string): boolean {
 // Rule Definition
 // --------------------------------------------------------------------------------
 
+export type Options = RuleOptions;
+
 export default {
   meta: {
     type: 'problem',
