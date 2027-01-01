@@ -36,6 +36,7 @@ type RuleOptions = [
      * When `allow` is specified, the listed two-character punctuation patterns are ignored by this rule.
      *
      * This is useful when punctuation such as `!!` or `?!` is intentionally used for tone or emphasis instead of being treated as a typo.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-double-punctuation#allow
      * @default []
      */
     allow: string[];
@@ -43,6 +44,7 @@ type RuleOptions = [
      * When `allowTerms` is specified, text matching the listed patterns is ignored by this rule.
      * This is useful when terms such as `etc.;` are intentionally used instead of being treated as a typo.
      * String patterns must be non-empty.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-double-punctuation#allowterms
      * @default []
      */
     allowTerms: (RegExp | string)[];
@@ -52,6 +54,7 @@ type RuleOptions = [
      * The configured array replaces the default punctuation characters. Each item must be a single character, and at least one character is required.
      *
      * NOTE: Spaces, tabs, line feeds, carriage returns, and backslashes are not allowed.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-double-punctuation#punctuation
      * @default ['.', ',', ';', ':', '!', '?']
      */
     punctuation: string[];

@@ -23,11 +23,13 @@ type RuleOptions = [
      * An array of code block language identifiers to allow.
      *
      * Each value must be the full, unabridged language identifier.
+     * @see https://eslint-markdown.lumir.page/docs/rules/code-lang-shorthand#allow
      * @default []
      */
     allow: string[];
     /**
      * An object where the **key** is the full, unabridged language identifier and the **value** is the abbreviated form.
+     * @see https://eslint-markdown.lumir.page/docs/rules/code-lang-shorthand#override
      * @default {}
      */
     override: Record<string, string>;

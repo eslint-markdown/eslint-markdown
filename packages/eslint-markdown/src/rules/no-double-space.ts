@@ -21,6 +21,7 @@ type RuleOptions = [
   {
     /**
      * When `checkMultipleSpace` is set to `true`, this rule will also check for multiple consecutive spaces (more than two) within a sentence.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-double-space#checkmultiplespace
      * @default false
      */
     checkMultipleSpace: boolean;

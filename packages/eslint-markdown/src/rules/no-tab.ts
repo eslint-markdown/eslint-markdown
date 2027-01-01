@@ -22,26 +22,31 @@ type RuleOptions = [
   {
     /**
      * `true` allows tabs in all code blocks, while `string[]` allows tabs only in code blocks for the specified languages.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-tab#skipcode
      * @default true
      */
     skipCode: boolean | string[];
     /**
      * `true` allows tabs in all inline code.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-tab#skipinlinecode
      * @default true
      */
     skipInlineCode: boolean;
     /**
      * `true` allows tabs in all math blocks.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-tab#skipmath
      * @default true
      */
     skipMath: boolean;
     /**
      * `true` allows tabs in all inline math.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-tab#skipinlinemath
      * @default true
      */
     skipInlineMath: boolean;
     /**
      * Number of spaces to replace each tab with when applying an autofix.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-tab#tabwidth
      * @default 4
      */
     tabWidth: number;

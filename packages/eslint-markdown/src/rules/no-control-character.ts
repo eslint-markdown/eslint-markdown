@@ -24,26 +24,31 @@ type RuleOptions = [
      * When specified, specific control characters are allowed if they match one of the characters in this array.
      *
      * This is useful for ignoring certain control characters that are intentionally used in the document.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-control-character#allow
      * @default []
      */
     allow: string[];
     /**
      * `true` allows control characters in all code blocks, while `string[]` allows control characters only in code blocks for the specified languages.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-control-character#skipcode
      * @default true
      */
     skipCode: boolean | string[];
     /**
      * `true` allows control characters in all inline code.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-control-character#skipinlinecode
      * @default true
      */
     skipInlineCode: boolean;
     /**
      * `true` allows control characters in all math blocks.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-control-character#skipmath
      * @default false
      */
     skipMath: boolean;
     /**
      * `true` allows control characters in all inline math.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-control-character#skipinlinemath
      * @default false
      */
     skipInlineMath: boolean;

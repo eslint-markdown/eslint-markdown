@@ -27,6 +27,7 @@ type RuleOptions = [
   {
     /**
      * An array of code block language identifiers to skip.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-shell-dollar#skipcode
      * @default []
      */
     skipCode: string[];

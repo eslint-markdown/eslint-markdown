@@ -30,6 +30,7 @@ type RuleOptions = [
      * - `'setext'`: Require Setext headings at levels 1 and 2. Headings at levels 3 through 6 are reported because Setext does not support those levels.
      * - `'setext-with-atx'`: Require Setext headings at levels 1 and 2, and ATX headings at levels 3 through 6.
      * - `'setext-with-atx-closed'`: Require Setext headings at levels 1 and 2, and closed ATX headings at levels 3 through 6.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-heading-style#style
      * @default 'consistent'
      */
     style: (typeof EXTENDED_HEADING_STYLE)[number];

@@ -22,11 +22,13 @@ type RuleOptions = [
   {
     /**
      * `true` allows Git conflict markers in all code blocks, while `string[]` allows Git conflict markers only in code blocks for the specified languages.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-git-conflict-marker#skipcode
      * @default true
      */
     skipCode: boolean | string[];
     /**
      * `true` allows Git conflict markers in all math blocks.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-git-conflict-marker#skipmath
      * @default true
      */
     skipMath: boolean;

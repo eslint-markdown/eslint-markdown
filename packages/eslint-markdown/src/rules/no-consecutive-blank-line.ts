@@ -25,22 +25,26 @@ type RuleOptions = [
      * Set the maximum number of consecutive blank lines to allow.
      *
      * This value must be an integer greater than or equal to `1`.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-consecutive-blank-line#max
      * @default 1
      */
     max: number;
     /**
      * `false` allows consecutive blank lines in all blockquotes.
      * The `skipCode` and `skipMath` options also apply inside blockquotes.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-consecutive-blank-line#checkinblockquote
      * @default true
      */
     checkInBlockquote: boolean;
     /**
      * `true` allows consecutive blank lines in all code blocks, while `string[]` allows consecutive blank lines only in code blocks for the specified languages.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-consecutive-blank-line#skipcode
      * @default true
      */
     skipCode: boolean | string[];
     /**
      * `true` allows consecutive blank lines in all math blocks.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-consecutive-blank-line#skipmath
      * @default true
      */
     skipMath: boolean;

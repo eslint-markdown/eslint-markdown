@@ -29,6 +29,7 @@ type RuleOptions = [
      * When `style` is set to `'ordered'`, the rule requires prefixes to increase sequentially, starting from `1` or from `0` when the list has two or more items.
      *
      * When `style` is set to `'zero'`, the rule requires every prefix to be `0`.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-ordered-list-style#style
      * @default 'one-or-ordered'
      */
     style: 'one-or-ordered' | OrderedListStyle;
