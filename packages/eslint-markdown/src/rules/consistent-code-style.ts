@@ -23,7 +23,7 @@ import {
   isBlankLine,
   type CodeStyle,
 } from '../core/utils/index.js';
-import { URL_RULE_DOCS } from '../core/constants.js';
+import { URL_RULE_DOCS, lineEndingRegex } from '../core/constants.js';
 import type { RuleModule } from '../core/types.js';
 
 // --------------------------------------------------------------------------------
@@ -212,52 +212,82 @@ export default {
               style: codeStyle,
             },
 
+            /*
+             * We intentionally limit autofixes to the safest cases,
+             * even if this means skipping some valid conversions.
+             */
             *fix(fixer) {
-              /*
-               * We intentionally limit autofixes to the safest cases,
-               * even if this means skipping some valid conversions.
-               */
+              if (codeStyle === 'indent') return;
 
-              if (codeStyle === 'indent' || currentCodeStyle === 'indent') {
-                return;
-              }
-
-              /*
-               * At this point, only the following code style conversions are possible:
-               * - Converting `fence-backtick` to `fence-tilde`.
-               * - Converting `fence-tilde` to `fence-backtick`.
-               */
-
-              const codeFenceLength = leadingCodeFenceLoc.end.column - start.column;
               const targetCodeFenceChar = codeStyle === 'fence-backtick' ? '`' : '~';
 
-              /*
-               * Only switch between backtick and tilde fences if all three conditions hold.
-               * 1. The block is at the top level and starts in the first column.
-               * 2. The closing line contains only the same fence as the opener (character and length).
-               * 3. The target character is absent from the entire block, including the info string.
-               */
-              if (
-                sourceCode.getParent(node)?.type !== 'root' ||
-                start.column !== 1 ||
-                start.line === end.line ||
-                nodeEndLineText !== currentCodeFenceChar.repeat(codeFenceLength) ||
-                sourceCode.getText(node).includes(targetCodeFenceChar)
-              ) {
-                return;
+              if (currentCodeStyle === 'indent') {
+                /*
+                 * At this point, only the following code style conversions are possible:
+                 * - Converting `indent` to `fence-backtick`.
+                 * - Converting `indent` to `fence-tilde`.
+                 */
+
+                const codeLines = node.value.split(lineEndingRegex);
+
+                /*
+                 * Only convert indented code to fenced code if all four conditions hold.
+                 * 1. The block is at the top level.
+                 * 2. The source and parsed code have the same number of lines.
+                 * 3. Each source line matches the corresponding parsed line prefixed with four spaces.
+                 * 4. The target fence character is absent from the entire code block.
+                 */
+                if (
+                  sourceCode.getParent(node)?.type !== 'root' ||
+                  codeLines.length !== end.line - start.line + 1 ||
+                  codeLines.some(
+                    (line, i) => lines[nodeStartLineIndex + i] !== `    ${line}`,
+                  ) ||
+                  node.value.includes(targetCodeFenceChar)
+                ) {
+                  return;
+                }
+
+                const fence = targetCodeFenceChar.repeat(3);
+
+                yield fixer.replaceText(node, `${fence}\n${node.value}\n${fence}`);
+              } else {
+                /*
+                 * At this point, only the following code style conversions are possible:
+                 * - Converting `fence-backtick` to `fence-tilde`.
+                 * - Converting `fence-tilde` to `fence-backtick`.
+                 */
+
+                const codeFenceLength = leadingCodeFenceLoc.end.column - start.column;
+
+                /*
+                 * Only switch between backtick and tilde fences if all three conditions hold.
+                 * 1. The block is at the top level and starts in the first column.
+                 * 2. The closing line contains only the same fence as the opener (character and length).
+                 * 3. The target character is absent from the entire block, including the info string.
+                 */
+                if (
+                  sourceCode.getParent(node)?.type !== 'root' ||
+                  start.column !== 1 ||
+                  start.line === end.line ||
+                  nodeEndLineText !== currentCodeFenceChar.repeat(codeFenceLength) ||
+                  sourceCode.getText(node).includes(targetCodeFenceChar)
+                ) {
+                  return;
+                }
+
+                const targetCodeFence = targetCodeFenceChar.repeat(codeFenceLength);
+
+                yield fixer.replaceTextRange(
+                  [nodeStartOffset, nodeStartOffset + codeFenceLength],
+                  targetCodeFence,
+                );
+
+                yield fixer.replaceTextRange(
+                  [nodeEndOffset - codeFenceLength, nodeEndOffset],
+                  targetCodeFence,
+                );
               }
-
-              const targetCodeFence = targetCodeFenceChar.repeat(codeFenceLength);
-
-              yield fixer.replaceTextRange(
-                [nodeStartOffset, nodeStartOffset + codeFenceLength],
-                targetCodeFence,
-              );
-
-              yield fixer.replaceTextRange(
-                [nodeEndOffset - codeFenceLength, nodeEndOffset],
-                targetCodeFence,
-              );
             },
           });
         }

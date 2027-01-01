@@ -261,7 +261,7 @@ For compatibility with `markdownlint`'s [`MD031` - Fenced code blocks should be 
 
 ## Fix
 
-This rule switches between backtick and tilde fences to match the configured style when possible.
+This rule switches between backtick and tilde fences or replaces indentation with fences to match the configured style when possible.
 
 ## Prior Art
 

@@ -426,6 +426,14 @@ code block 1
 \`\`\`
 
     code block 2`,
+      output: `
+\`\`\`
+code block 1
+\`\`\`
+
+\`\`\`
+code block 2
+\`\`\``,
       errors: [
         {
           messageId: 'style',
@@ -474,6 +482,14 @@ code block 1
 ~~~
 
     code block 2`,
+      output: `
+~~~
+code block 1
+~~~
+
+~~~
+code block 2
+~~~`,
       errors: [
         {
           messageId: 'style',
@@ -629,7 +645,9 @@ code block 1
 code block 2
 ~~~`,
       output: `
-    code block 1
+\`\`\`
+code block 1
+\`\`\`
 
 \`\`\`
 code block 2
@@ -655,10 +673,95 @@ code block 2
       ],
     },
     {
+      name: '`fence-backtick` style - indented code with CRLF and trailing spaces',
+      code: '    code  \r\n      more\r\n',
+      output: '```\ncode  \r\n  more\n```\r\n',
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 11,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - indented code immediately after a heading',
+      code: '# Heading\n    code',
+      output: '# Heading\n```\ncode\n```',
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 2,
+          column: 1,
+          endLine: 2,
+          endColumn: 9,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - second line indented with a tab',
+      code: '    code\n\tmore',
+      output: null,
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - trailing indented blank line omitted from the code value',
+      code: '    code\n    \n',
+      output: null,
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
+      name: '`fence-backtick` style - extra indentation and a tab in the code',
+      code: '     a\tb',
+      output: '```\n a\tb\n```',
+      options: [{ style: 'fence-backtick' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 9,
+          data: { style: 'fence-backtick' },
+        },
+      ],
+    },
+    {
       name: '`fence-backtick` style - multiline indented code',
       code: `
     code block 1
     code block 2`,
+      output: `
+\`\`\`
+code block 1
+code block 2
+\`\`\``,
       options: [{ style: 'fence-backtick' }],
       errors: [
         {
@@ -778,7 +881,9 @@ code block 2
 code block 2
 \`\`\``,
       output: `
-    code block 1
+~~~
+code block 1
+~~~
 
 ~~~
 code block 2
@@ -799,6 +904,38 @@ code block 2
           column: 1,
           endLine: 4,
           endColumn: 4,
+          data: { style: 'fence-tilde' },
+        },
+      ],
+    },
+    {
+      name: '`fence-tilde` style - blockquoted indented code',
+      code: '>     code',
+      output: null,
+      options: [{ style: 'fence-tilde' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 3,
+          endLine: 1,
+          endColumn: 11,
+          data: { style: 'fence-tilde' },
+        },
+      ],
+    },
+    {
+      name: '`fence-tilde` style - indented code containing a single tilde',
+      code: '    cd ~/projects',
+      output: null,
+      options: [{ style: 'fence-tilde' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 18,
           data: { style: 'fence-tilde' },
         },
       ],
