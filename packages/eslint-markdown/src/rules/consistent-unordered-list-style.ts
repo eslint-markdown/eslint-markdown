@@ -27,6 +27,7 @@ type RuleOptions = [
      * When `style` is set to `'sublist'`, the rule enforces that all unordered list markers in sublists use a consistent symbol that differs from that of their parent list, depending on the nesting depth.
      *
      * You can also specify a particular style by setting style to `'-'`, `'*'`, or `'+'`, which will enforce that all unordered list markers use the specified style.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-unordered-list-style#style
      * @default 'consistent'
      */
     style: 'consistent' | 'sublist' | UnorderedListStyle;

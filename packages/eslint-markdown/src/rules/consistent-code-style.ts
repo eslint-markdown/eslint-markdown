@@ -38,6 +38,7 @@ type RuleOptions = [
   {
     /**
      * When `style` is set to `'consistent'`, the rule enforces that all code blocks in the document use the same style as the first one encountered.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-code-style#style
      * @default 'consistent'
      */
     style: (typeof EXTENDED_CODE_STYLE)[number];
@@ -45,6 +46,7 @@ type RuleOptions = [
      * Require a specific number of blank lines above each fenced code block.
      * @deprecated Use `above` with `selector: 'code'` in `md/require-blank-line-around`.
      * This option will be removed in either the v0.35.0 or v1.0.0 release.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-code-style#blanklineabove
      * @default false
      */
     blankLineAbove: number | false;
@@ -52,6 +54,7 @@ type RuleOptions = [
      * Require a specific number of blank lines below each fenced code block.
      * @deprecated Use `below` with `selector: 'code'` in `md/require-blank-line-around`.
      * This option will be removed in either the v0.35.0 or v1.0.0 release.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-code-style#blanklinebelow
      * @default false
      */
     blankLineBelow: number | false;

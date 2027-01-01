@@ -22,6 +22,7 @@ type RuleOptions = [
   {
     /**
      * When `style` is set to `'consistent'`, the rule enforces that all deletes in the document use the same style as the first one encountered.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-delete-style#style
      * @default 'consistent'
      */
     style: 'consistent' | DeleteStyle;

@@ -22,6 +22,7 @@ type RuleOptions = [
   {
     /**
      * When `style` is set to `'consistent'`, the rule enforces that all strong in the document use the same style as the first one encountered.
+     * @see https://eslint-markdown.lumir.page/docs/rules/consistent-strong-style#style
      * @default 'consistent'
      */
     style: 'consistent' | StrongStyle;

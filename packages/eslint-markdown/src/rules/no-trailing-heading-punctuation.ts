@@ -31,6 +31,7 @@ type RuleOptions = [
      * Specifies the characters that are not allowed at the end of headings.
      *
      * NOTE: Spaces, tabs, line feeds, carriage returns, and backslashes are not allowed.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-trailing-heading-punctuation#punctuation
      * @default ['.', ',', ';', ':', '!', '。', '，', '；', '：', '！']
      */
     punctuation: string[];

@@ -26,6 +26,7 @@ type RuleOptions = [
      *
      * The rule's `newline` option takes precedence over `context.settings.md.newline`.
      * If neither is set, the rule uses `'LF'`.
+     * @see https://eslint-markdown.lumir.page/docs/rules/require-eol-last#newline
      * @default 'LF'
      */
     newline?: Newline;

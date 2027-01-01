@@ -29,20 +29,24 @@ type RuleOptions = (
   | {
       /**
        * An AST selector matching the Markdown nodes to check.
+       * @see https://eslint-markdown.lumir.page/docs/rules/require-blank-line-around#options
        */
       selector: Selector;
       /**
        * Require a specific number of blank lines above each selected element.
+       * @see https://eslint-markdown.lumir.page/docs/rules/require-blank-line-around#options
        * @default 1
        */
       above?: number | false;
       /**
        * Require a specific number of blank lines below each selected element.
+       * @see https://eslint-markdown.lumir.page/docs/rules/require-blank-line-around#options
        * @default 1
        */
       below?: number | false;
       /**
        * Check for blank lines between front matter and the selected element.
+       * @see https://eslint-markdown.lumir.page/docs/rules/require-blank-line-around#options
        * @default false
        */
       checkAfterFrontmatter?: boolean;

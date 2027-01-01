@@ -24,26 +24,31 @@ type RuleOptions = [
      * When specified, specific irregular whitespaces are allowed if they match one of the characters in this array.
      *
      * This is useful for ignoring certain irregular whitespaces that are intentionally used in the document.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-irregular-whitespace#allow
      * @default []
      */
     allow: string[];
     /**
      * `true` allows irregular whitespaces in all code blocks, while `string[]` allows irregular whitespaces only in code blocks for the specified languages.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-irregular-whitespace#skipcode
      * @default true
      */
     skipCode: boolean | string[];
     /**
      * `true` allows irregular whitespaces in all inline code.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-irregular-whitespace#skipinlinecode
      * @default true
      */
     skipInlineCode: boolean;
     /**
      * `true` allows irregular whitespaces in all math blocks.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-irregular-whitespace#skipmath
      * @default true
      */
     skipMath: boolean;
     /**
      * `true` allows irregular whitespaces in all inline math.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-irregular-whitespace#skipinlinemath
      * @default true
      */
     skipInlineMath: boolean;

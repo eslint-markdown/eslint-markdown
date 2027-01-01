@@ -28,11 +28,13 @@ type RuleOptions = [
   {
     /**
      * The left delimiter to use for heading IDs.
+     * @see https://eslint-markdown.lumir.page/docs/rules/require-heading-id#leftdelimiter
      * @default '{'
      */
     leftDelimiter: string;
     /**
      * The right delimiter to use for heading IDs.
+     * @see https://eslint-markdown.lumir.page/docs/rules/require-heading-id#rightdelimiter
      * @default '}'
      */
     rightDelimiter: string;
@@ -40,12 +42,14 @@ type RuleOptions = [
      * An array of heading depths to ignore.
      *
      * For example, `[1, 2]` would ignore level 1 and level 2 headings.
+     * @see https://eslint-markdown.lumir.page/docs/rules/require-heading-id#allowdepths
      * @default []
      */
     allowDepths: Heading['depth'][];
     /**
      * Set to `false` to skip HTML headings (`<h1>` through `<h6>`) in both modes.
      * Markdown headings are still checked.
+     * @see https://eslint-markdown.lumir.page/docs/rules/require-heading-id#checkhtml
      * @default true
      */
     checkHtml: boolean;

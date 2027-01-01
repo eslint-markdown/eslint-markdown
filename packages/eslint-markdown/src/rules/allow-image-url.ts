@@ -31,6 +31,7 @@ type RuleOptions = [
      * Allowed URLs act like a ***whitelist***.
      *
      * Only those written on the whitelist **can** pass through.
+     * @see https://eslint-markdown.lumir.page/docs/rules/allow-image-url#allowurls
      * @default [new RegExp('.*', 'u')] // But as a regex literal.
      */
     allowUrls: (RegExp | string)[];
@@ -38,6 +39,7 @@ type RuleOptions = [
      * On the contrary, disallowed URLs act like a ***blacklist***.
      *
      * Only those written on the blacklist **cannot** pass through.
+     * @see https://eslint-markdown.lumir.page/docs/rules/allow-image-url#disallowurls
      * @default []
      */
     disallowUrls: (RegExp | string)[];
@@ -45,6 +47,7 @@ type RuleOptions = [
      * When specified, specific definitions are allowed if they match one of the identifiers in this array.
      *
      * This is useful for ignoring definitions that are intentionally left, such as comments or placeholders.
+     * @see https://eslint-markdown.lumir.page/docs/rules/allow-image-url#allowdefinitions
      * @default ['//']
      */
     allowDefinitions: string[];

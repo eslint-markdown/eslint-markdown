@@ -27,6 +27,7 @@ type RuleOptions = [
      * When specified, specific definitions are allowed if they match one of the identifiers in this array.
      *
      * This is useful for ignoring definitions that are intentionally left without titles, such as comments or placeholders.
+     * @see https://eslint-markdown.lumir.page/docs/rules/require-image-title#allowdefinitions
      * @default ['//']
      */
     allowDefinitions: string[];

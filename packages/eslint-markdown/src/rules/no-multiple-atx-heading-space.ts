@@ -23,6 +23,7 @@ type RuleOptions = [
     /**
      * When `checkClosedHeading` is set to `false`, this rule stops checking for multiple
      * consecutive spaces or tabs before the closing hash characters in closed ATX headings.
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-multiple-atx-heading-space#checkclosedheading
      * @default true
      */
     checkClosedHeading: boolean;

@@ -21,21 +21,25 @@ type RuleOptions = [
   {
     /**
      * When `checkLeftDoubleQuotationMark` is set to `false`, this rule will not check for the left double quotation mark (`“`).
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-curly-quote#checkleftdoublequotationmark
      * @default true
      */
     checkLeftDoubleQuotationMark: boolean;
     /**
      * When `checkRightDoubleQuotationMark` is set to `false`, this rule will not check for the right double quotation mark (`”`).
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-curly-quote#checkrightdoublequotationmark
      * @default true
      */
     checkRightDoubleQuotationMark: boolean;
     /**
      * When `checkLeftSingleQuotationMark` is set to `false`, this rule will not check for the left single quotation mark (`‘`).
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-curly-quote#checkleftsinglequotationmark
      * @default true
      */
     checkLeftSingleQuotationMark: boolean;
     /**
      * When `checkRightSingleQuotationMark` is set to `false`, this rule will not check for the right single quotation mark (`’`).
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-curly-quote#checkrightsinglequotationmark
      * @default true
      */
     checkRightSingleQuotationMark: boolean;

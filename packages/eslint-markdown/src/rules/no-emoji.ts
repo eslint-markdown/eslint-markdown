@@ -24,6 +24,7 @@ type RuleOptions = [
      *
      * This is useful when a document intentionally uses a small set of raw Unicode emojis or shortcode style emojis
      * while still disallowing all others. When `style` is `'gemoji'`, list shortcodes instead (e.g. `':smiley:'`).
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-emoji#allow
      * @default []
      */
     allow: string[];
@@ -32,6 +33,7 @@ type RuleOptions = [
      *
      * - `'emoji'`: Raw Unicode emojis (`😃`).
      * - `'gemoji'`: Shortcode style emojis (`:smiley:`).
+     * @see https://eslint-markdown.lumir.page/docs/rules/no-emoji#style
      * @default 'emoji'
      */
     style: 'emoji' | 'gemoji';

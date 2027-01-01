@@ -24,11 +24,13 @@ type RuleOptions = (
   | {
       /**
        * An AST selector matching the Markdown nodes to check.
+       * @see https://eslint-markdown.lumir.page/docs/rules/require-capitalization#options
        */
       selector: string;
       /**
        * A non-empty custom message to report when the selected node requires capitalization.
        * When omitted, the default capitalization message is used.
+       * @see https://eslint-markdown.lumir.page/docs/rules/require-capitalization#options
        */
       message?: string;
     }

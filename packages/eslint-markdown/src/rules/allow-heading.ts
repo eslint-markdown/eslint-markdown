@@ -21,11 +21,13 @@ type HeadingLevel = `h${Heading['depth']}`;
 type HeadingOptions = {
   /**
    * Allowed heading patterns. Only headings matching at least one pattern are allowed.
+   * @see https://eslint-markdown.lumir.page/docs/rules/allow-heading#options
    * @default [new RegExp('.*', 'u')] // But as a regex literal.
    */
   allow: (RegExp | string)[];
   /**
    * Disallowed heading patterns. Headings matching any pattern are reported.
+   * @see https://eslint-markdown.lumir.page/docs/rules/allow-heading#options
    * @default []
    */
   disallow: (RegExp | string)[];
