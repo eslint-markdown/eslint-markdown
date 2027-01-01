@@ -634,6 +634,144 @@ code block 1
         },
       ],
     },
+    {
+      name: '`indent` style - suggest indentation for a backtick fence',
+      code: '```js meta\ncode\n```',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'indent' },
+          suggestions: [
+            {
+              messageId: 'suggestFenceToIndent',
+              output: '    code',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: '`indent` style - preserve CRLF between code lines',
+      code: '~~~js meta\r\na\r\nb\r\n~~~',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'indent' },
+          suggestions: [
+            {
+              messageId: 'suggestFenceToIndent',
+              output: '    a\r\n    b',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      name: '`indent` style - paragraph before the fence',
+      code: 'Before\n\n~~~js meta\ncode\n~~~',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 3,
+          column: 1,
+          endLine: 3,
+          endColumn: 4,
+          data: { style: 'indent' },
+          suggestions: [],
+        },
+      ],
+    },
+    {
+      name: '`indent` style - trailing whitespace that would become part of the code',
+      code: '~~~js meta\ncode\n~~~\n\n    \t',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'indent' },
+          suggestions: [],
+        },
+      ],
+    },
+    {
+      name: '`indent` style - indented opening fence',
+      code: ' ~~~js meta\ncode\n~~~',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 2,
+          endLine: 1,
+          endColumn: 5,
+          data: { style: 'indent' },
+          suggestions: [],
+        },
+      ],
+    },
+    {
+      name: '`indent` style - longer closing fence',
+      code: '~~~js meta\ncode\n~~~~',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'indent' },
+          suggestions: [],
+        },
+      ],
+    },
+    {
+      name: '`indent` style - blank line inside fenced code',
+      code: '~~~js meta\na\n\nb\n~~~',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'indent' },
+          suggestions: [],
+        },
+      ],
+    },
+    {
+      name: '`indent` style - source differs from the parsed code due to a null character',
+      code: '~~~js meta\na\0b\n~~~',
+      options: [{ style: 'indent' }],
+      errors: [
+        {
+          messageId: 'style',
+          line: 1,
+          column: 1,
+          endLine: 1,
+          endColumn: 4,
+          data: { style: 'indent' },
+          suggestions: [],
+        },
+      ],
+    },
 
     // option: `style` - `fence-backtick` style
     {
