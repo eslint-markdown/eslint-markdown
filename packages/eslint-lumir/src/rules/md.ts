@@ -171,6 +171,12 @@ export const mdRules = {
   'md/no-multiple-atx-heading-space': ['error', { checkClosedHeading: true }],
 
   /**
+   * Disallow multiple spaces after blockquote markers.
+   * @see https://eslint-markdown.lumir.page/docs/rules/no-multiple-blockquote-space
+   */
+  'md/no-multiple-blockquote-space': ['error', { checkListItem: true }],
+
+  /**
    * Disallow multiple spaces around link text.
    * @see https://eslint-markdown.lumir.page/docs/rules/no-multiple-link-space
    */

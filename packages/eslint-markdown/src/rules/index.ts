@@ -66,6 +66,9 @@ import noIrregularWhitespace, {
 import noMultipleAtxHeadingSpace, {
   type Options as noMultipleAtxHeadingSpaceOptions,
 } from './no-multiple-atx-heading-space.js';
+import noMultipleBlockquoteSpace, {
+  type Options as noMultipleBlockquoteSpaceOptions,
+} from './no-multiple-blockquote-space.js';
 import noMultipleLinkSpace, {
   type Options as noMultipleLinkSpaceOptions,
 } from './no-multiple-link-space.js';
@@ -123,6 +126,7 @@ export interface RuleOptionsMap {
   'no-irregular-dash': noIrregularDashOptions;
   'no-irregular-whitespace': noIrregularWhitespaceOptions;
   'no-multiple-atx-heading-space': noMultipleAtxHeadingSpaceOptions;
+  'no-multiple-blockquote-space': noMultipleBlockquoteSpaceOptions;
   'no-multiple-link-space': noMultipleLinkSpaceOptions;
   'no-shell-dollar': noShellDollarOptions;
   'no-tab': noTabOptions;
@@ -160,6 +164,7 @@ export default {
   'no-irregular-dash': noIrregularDash,
   'no-irregular-whitespace': noIrregularWhitespace,
   'no-multiple-atx-heading-space': noMultipleAtxHeadingSpace,
+  'no-multiple-blockquote-space': noMultipleBlockquoteSpace,
   'no-multiple-link-space': noMultipleLinkSpace,
   'no-shell-dollar': noShellDollar,
   'no-tab': noTab,
