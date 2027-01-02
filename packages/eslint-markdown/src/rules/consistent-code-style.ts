@@ -140,9 +140,9 @@ export default {
     messages: {
       style: 'Code style should be `{{ style }}`.',
       blankLineAbove:
-        'Code should be surrounded by {{ blankLineAbove }} blank line(s) above.',
+        'Code should be surrounded by {{ blankLineAbove }} blank line{{ s }} above.',
       blankLineBelow:
-        'Code should be surrounded by {{ blankLineBelow }} blank line(s) below.',
+        'Code should be surrounded by {{ blankLineBelow }} blank line{{ s }} below.',
     },
   },
 
@@ -332,6 +332,7 @@ export default {
 
               data: {
                 blankLineAbove,
+                s: blankLineAbove === 1 ? '' : 's',
               },
             });
 
@@ -381,6 +382,7 @@ export default {
 
               data: {
                 blankLineBelow,
+                s: blankLineBelow === 1 ? '' : 's',
               },
             });
 
