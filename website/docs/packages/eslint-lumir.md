@@ -6,12 +6,6 @@ description: "Package documentation for the `eslint-lumir` ESLint configuration 
 
 > Lumir's ESLint configuration presets.
 
-::: warning Internal Workspace
-
-This package is currently marked as private and excluded from npm publishing. It will be made public once it's ready for release.
-
-:::
-
 `eslint-lumir` provides shared ESLint configurations for JavaScript, TypeScript, React, Next.js, JSON, and Markdown. Its presets are inspired by the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript?tab=readme-ov-file#airbnb-javascript-style-guide-). All rules are configured as either `error` or `off`, never `warn`.
 
 ## Config Inspector
@@ -48,6 +42,7 @@ The package provides subpath exports primarily for individual configurations and
 ::: tip NOTE
 
 - `eslint-lumir` requires ESLint `{{ $version['eslint-lumir'].eslint }}` for compatibility with [`@eslint-react/eslint-plugin`](https://eslint-react.xyz/), which is used by its React configurations.
+- If you use TypeScript 7 with `ts`, `jsx`, `tsx`, or `next`, [install TypeScript 6 alongside it](https://typescript-eslint.io/users/dependency-versions/#typescript-7) so that ESLint plugins can load the TypeScript 6 compiler API from `typescript`.
 
 :::
 

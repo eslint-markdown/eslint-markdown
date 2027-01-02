@@ -1,5 +1,4 @@
 {
-  "private": true,
   "name": "eslint-lumir",
   "version": "0.28.0",
   "type": "module",

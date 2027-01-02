@@ -86,10 +86,6 @@ A blazing fast Markdown parser for ESLint.⚡
 [![npm package eslint-lumir next version](https://img.shields.io/npm/v/eslint-lumir/next?label=eslint-lumir@next&color=341bab&labelColor=1a1a1a&logo=npm)](https://www.npmjs.com/package/eslint-lumir)
 [![npm package eslint-lumir downloads per month](https://img.shields.io/npm/dm/eslint-lumir?label=downloads&color=341bab&labelColor=1a1a1a&logo=npm)](https://www.npmjs.com/package/eslint-lumir)
 
-> [!NOTE]
->
-> This package is currently marked as private and excluded from npm publishing. It will be made public once it's ready for release.
-
 Lumir's ESLint config preset.
 
 ## Code of Conduct
