@@ -118,7 +118,7 @@ export default {
 
     messages: {
       noConsecutiveBlankLine:
-        'More than {{ max }} consecutive blank line(s) are not allowed.',
+        'More than {{ max }} consecutive blank line{{ s }} {{ verb }} not allowed.',
     },
   },
 
@@ -194,6 +194,8 @@ export default {
 
               data: {
                 max,
+                s: max === 1 ? '' : 's',
+                verb: max === 1 ? 'is' : 'are',
               },
 
               messageId: 'noConsecutiveBlankLine',
