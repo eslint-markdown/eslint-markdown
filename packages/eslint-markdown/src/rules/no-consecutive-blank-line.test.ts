@@ -299,7 +299,7 @@ bar`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -314,7 +314,7 @@ bar`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -339,7 +339,7 @@ baz`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -347,7 +347,7 @@ baz`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 6,
           column: 1,
           endLine: 7,
@@ -367,7 +367,7 @@ baz`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 2,
           column: 1,
           endLine: 3,
@@ -375,7 +375,7 @@ baz`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -383,7 +383,7 @@ baz`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -391,7 +391,7 @@ baz`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 5,
           column: 1,
           endLine: 6,
@@ -399,7 +399,7 @@ baz`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 6,
           column: 1,
           endLine: 7,
@@ -417,7 +417,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 2,
           column: 1,
           endLine: 3,
@@ -436,7 +436,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -444,7 +444,7 @@ foo`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -463,7 +463,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -471,7 +471,7 @@ foo`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -491,7 +491,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -499,7 +499,7 @@ foo`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -507,7 +507,7 @@ foo`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 5,
           column: 1,
           endLine: 6,
@@ -529,7 +529,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -549,7 +549,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -564,7 +564,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -587,7 +587,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 2 },
+          data: { max: 2, s: 's', verb: 'are' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -607,7 +607,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -627,7 +627,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -650,7 +650,7 @@ foo`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 2 },
+          data: { max: 2, s: 's', verb: 'are' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -677,7 +677,7 @@ bar
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -693,7 +693,7 @@ bar
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -718,7 +718,7 @@ bar
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -734,7 +734,7 @@ bar
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -759,7 +759,7 @@ bar
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -789,7 +789,7 @@ $$`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -815,7 +815,7 @@ $$`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 3,
           column: 1,
           endLine: 4,
@@ -841,7 +841,7 @@ $$`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -888,7 +888,7 @@ $$`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 11,
           column: 1,
           endLine: 12,
@@ -933,7 +933,7 @@ $$`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -941,7 +941,7 @@ $$`,
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 13,
           column: 1,
           endLine: 14,
@@ -974,7 +974,7 @@ $$
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 8,
           column: 1,
           endLine: 9,
@@ -982,7 +982,7 @@ $$
         },
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 9,
           column: 1,
           endLine: 10,
@@ -1007,7 +1007,7 @@ $$`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 1 },
+          data: { max: 1, s: '', verb: 'is' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -1032,7 +1032,7 @@ bar`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 2 },
+          data: { max: 2, s: 's', verb: 'are' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -1048,7 +1048,7 @@ bar`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 2 },
+          data: { max: 2, s: 's', verb: 'are' },
           line: 4,
           column: 1,
           endLine: 5,
@@ -1077,7 +1077,7 @@ bar`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 5 },
+          data: { max: 5, s: 's', verb: 'are' },
           line: 7,
           column: 1,
           endLine: 8,
@@ -1112,7 +1112,7 @@ $$`,
       errors: [
         {
           messageId: 'noConsecutiveBlankLine',
-          data: { max: 2 },
+          data: { max: 2, s: 's', verb: 'are' },
           line: 5,
           column: 1,
           endLine: 6,
