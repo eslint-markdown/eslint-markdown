@@ -123,8 +123,10 @@ export default {
     defaultOptions: [],
 
     messages: {
-      above: '`{{ selector }}` should be surrounded by {{ above }} blank line(s) above.',
-      below: '`{{ selector }}` should be surrounded by {{ below }} blank line(s) below.',
+      above:
+        '`{{ selector }}` should be surrounded by {{ above }} blank line{{ s }} above.',
+      below:
+        '`{{ selector }}` should be surrounded by {{ below }} blank line{{ s }} below.',
     },
   },
 
@@ -258,6 +260,7 @@ export default {
               data: {
                 selector,
                 above,
+                s: above === 1 ? '' : 's',
               },
             });
 
@@ -302,6 +305,7 @@ export default {
               data: {
                 selector,
                 below,
+                s: below === 1 ? '' : 's',
               },
             });
 
